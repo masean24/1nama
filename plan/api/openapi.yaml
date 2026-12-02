@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Satu Nama API
-  version: 1.0.0-draf
+  version: 1.0.0
   summary: Data kantor, checklist berkas, dan laporan warga anonim untuk Satu Nama.
   description: |
     Kontrak antara frontend (Next.js, tim frontend) dan backend (teman backend).

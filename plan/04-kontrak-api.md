@@ -298,3 +298,4 @@ Data awal kantor, berkas, dan laporan simulasi diambil dari `prototype/js/data.j
 | Tanggal | Versi | Perubahan | Disetujui |
 | --- | --- | --- | --- |
 | 2026-12-02 | 1.0-draf | Versi pertama | Menunggu frontend + backend |
+| 2026-12-02 | 1.0.0 | Kontrak dibekukan: konfirmasi K-02 (`lamaHari` opsional untuk `pungli`, wajib untuk `lambat` & `baik`) | Frontend + backend |

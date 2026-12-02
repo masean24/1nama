@@ -9,7 +9,7 @@ Putaran keputusan 2 Des 2026: K-01, K-03 sampai K-09, K-11, K-13, K-14 diputuska
 | ID | Topik | Desain teman (Figma) | Dokumen lama | Keputusan | Status |
 | --- | --- | --- | --- | --- | --- |
 | K-01 | Ambang tampil indeks | "Indeks baru tampil setelah minimal 3 laporan"; legenda "< 3 laporan" | [docs/04](../docs/04-arsitektur-teknis.md): `n ≥ 5` | **5 laporan.** Nilai ini konfigurasi backend (`indeksMinLaporan` di `/v1/meta`). Frontend menampilkan angka dari API, jadi teks Tentang dan legenda Peta Transparansi menjadi "minimal 5 laporan" dan "< 5 laporan", bukan teks tetap dari Figma | Diputuskan |
-| K-02 | Lama proses di laporan pungli | Form pungli hanya menanyakan layanan, jumlah, bulan | docs/04: `lama_hari not null` | `lamaHari` opsional untuk pungli, wajib untuk lambat dan baik (sudah di kontrak) | Usulan (konfirmasi teman backend saat membaca kontrak) |
+| K-02 | Lama proses di laporan pungli | Form pungli hanya menanyakan layanan, jumlah, bulan | docs/04: `lama_hari not null` | **Dikonfirmasi:** `lamaHari` opsional untuk `pungli`, wajib untuk `lambat` dan `baik` (sesuai kontrak `openapi.yaml` 1.0.0) | Diputuskan |
 | K-03 | Font | Foundations menulis Inter, frame memakai Onest | Prototipe v2: Atkinson Hyperlegible | **Onest** + JetBrains Mono, mengikuti frame | Diputuskan |
 | K-04 | Warna tombol primary | Deskripsi komponen: "Primary (oranye)"; frame: kuning `#f6d46b` | — | **Ikuti frame: kuning aksen.** Pemilik proyek mengabari teman desainer | Diputuskan |
 | K-05 | Anti-spam laporan | Tidak digambar | docs/04: Cloudflare Turnstile | **Pakai Turnstile**, ditambah batas harian dan batas per jam di server sesuai kontrak. Akun Cloudflare dibuat tim, bukan agen. Kunci rahasia hanya di backend; site key publik di env frontend | Diputuskan |
@@ -26,7 +26,7 @@ Putaran keputusan 2 Des 2026: K-01, K-03 sampai K-09, K-11, K-13, K-14 diputuska
 | ID | Pertanyaan | Siapa menjawab | Status |
 | --- | --- | --- | --- |
 | K-10 | Tanggal tenggat pengumpulan Techcomfest 2027, siapa saja anggota tim, dan siapa memegang jalur FE, DATA, DEMO | Pemilik proyek | Terbuka |
-| K-12 | Stack backend, lokasi kodenya (repositori terpisah atau folder `api/`), dan tempat hosting | Teman backend | Terbuka |
+| K-12 | Stack backend, lokasi kodenya (repositori terpisah atau folder `api/`), dan tempat hosting | Teman backend | **Diputuskan:** TypeScript + Hono + Zod + Drizzle ORM + Postgres (Neon/Supabase, dengan PGlite in-process untuk dev/test lokal); kode di folder `api/` repositori ini; hosting di Vercel atau VPS Coolify |
 | K-15 | Kota ketiga untuk data demo | — | Gugur: K-11 mencakup lima kota DKI |
 | K-16 | Nama domain dan apakah memakai subdomain Vercel saja | Pemilik proyek | Terbuka |
 
