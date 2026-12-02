@@ -9,8 +9,9 @@ import { Chip } from "@/components/ui/Chip";
 import { LaporDialog } from "@/features/lapor/LaporDialog";
 import { KOTA, type KotaId } from "@/lib/data/kantor";
 import { useCekHydrated } from "@/stores/use-hydrated";
-import { FILTER_JENIS, labelKota, muatKantorPeta, urutkanTerbaik, type FilterJenis, type KantorPeta } from "./data";
+import { FILTER_JENIS, gabungKantorPeta, labelKota, urutkanTerbaik, type FilterJenis, type KantorPeta } from "./data";
 import { KartuKantor } from "./KartuKantor";
+import { useIndeksKantor } from "./useIndeksKantor";
 
 const PetaLeaflet = dynamic(() => import("./PetaLeaflet"), {
   ssr: false,
@@ -46,8 +47,13 @@ export function PetaTransparansi() {
   const [lapor, setLapor] = useState<string | null>(null);
   const [versi, setVersi] = useState(0);
 
-  // Indeks mock dibaca dari localStorage, jadi hanya setelah hidrasi. `versi` naik setelah laporan terkirim.
-  const semua = useMemo(() => (ready ? muatKantorPeta() : []), [ready, versi]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Indeks dimuat setelah hidrasi dan dimuat ulang (`versi`) setelah laporan terkirim.
+  const muat = useIndeksKantor(ready, versi);
+  // Bila server gagal, kantor tetap tampil tanpa indeks dan pesan galat muncul di atas peta.
+  const semua = useMemo(
+    () => (muat.status === "siap" ? gabungKantorPeta(muat.indeks) : muat.status === "galat" ? gabungKantorPeta({}) : []),
+    [muat],
+  );
   const tampak = useMemo(
     () => semua.filter((k) => (jenis === "semua" || k.jenis === jenis) && (kota === "semua" || k.kota === kota)),
     [semua, jenis, kota],
@@ -87,7 +93,8 @@ export function PetaTransparansi() {
     />
   );
 
-  if (!ready) return <div className="h-[calc(100dvh-65px-64px-env(safe-area-inset-bottom))] md:h-[calc(100dvh-73px)]" aria-busy="true" />;
+  if (!ready || muat.status === "memuat")
+    return <div className="h-[calc(100dvh-65px-64px-env(safe-area-inset-bottom))] md:h-[calc(100dvh-73px)]" aria-busy="true" />;
 
   return (
     <>
@@ -168,6 +175,15 @@ export function PetaTransparansi() {
                   </AnimatePresence>
                 </div>
               </>
+            )}
+
+            {muat.status === "galat" && (
+              <p
+                role="alert"
+                className="absolute top-[104px] left-1/2 z-[600] w-[min(360px,calc(100%-32px))] -translate-x-1/2 rounded-card border border-line bg-warn-soft px-4 py-3 text-[14px] text-warn shadow-card md:top-auto md:bottom-4"
+              >
+                Indeks laporan warga gagal dimuat. Data kantor tetap tampil; coba muat ulang halaman.
+              </p>
             )}
 
             {!tampak.length && (

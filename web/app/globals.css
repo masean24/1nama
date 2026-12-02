@@ -462,6 +462,35 @@ html.lenis body {
   color: var(--c-text) !important;
   border-color: var(--c-line) !important;
 }
+/* ---------- Rute kunjungan (/cek/rute) ---------- */
+/* Pin bernomor sesuai urutan langkah; Pengadilan memakai warna jalur sidang. */
+.pin-nomor {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: var(--c-brand-strong);
+  color: var(--c-bg);
+  border: 3px solid var(--c-panel);
+  box-shadow: 0 2px 6px color-mix(in oklab, var(--c-text) 30%, transparent);
+  font: 600 14px/1 var(--font-onest), system-ui, sans-serif;
+  transition: transform 180ms ease-out;
+}
+[data-tema="gelap"] .pin-nomor { background: var(--c-text); color: var(--c-bg); }
+.pin-nomor-pn { background: var(--c-court) !important; color: var(--c-on-photo) !important; }
+.pin-nomor-aktif { background: var(--c-accent) !important; color: var(--c-on-accent) !important; transform: scale(1.2); }
+.leaflet-marker-icon:hover .pin-nomor { transform: scale(1.15); }
+
+/* Garis jalan: lapisan bawah selebar 8 px memisahkan garis dari ubin, lapisan atas warna teks. */
+.garis-alas { stroke: var(--c-panel); }
+.garis-alas-aktif { stroke: var(--c-brand-strong); }
+[data-tema="gelap"] .garis-alas-aktif { stroke: var(--c-bg); }
+.garis-rute { stroke: var(--c-text); }
+.garis-rute-aktif { stroke: var(--c-accent); }
+.garis-redup { stroke-opacity: 0.35; }
+
 @media (prefers-reduced-motion: reduce) {
   .pin, .pin-aktif { animation: none; transition: none; }
+  .pin-nomor { transition: none; }
 }

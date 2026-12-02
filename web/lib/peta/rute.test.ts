@@ -1,0 +1,78 @@
+import { describe, expect, it } from "vitest";
+import { dekodePolyline, formatDurasi, formatJarak, ruasAntara, ruteUrut, tautanGoogleMaps } from "./rute";
+
+describe("dekodePolyline", () => {
+  it("mendekode contoh resmi algoritme polyline", () => {
+    expect(dekodePolyline("_p~iF~ps|U_ulLnnqC_mqNvxq`@")).toEqual([
+      [38.5, -120.2],
+      [40.7, -120.95],
+      [43.252, -126.453],
+    ]);
+  });
+
+  it("string kosong menghasilkan daftar kosong", () => {
+    expect(dekodePolyline("")).toEqual([]);
+  });
+});
+
+describe("ruasAntara", () => {
+  it("arah sebaliknya memakai garis yang sama dibalik", () => {
+    const maju = ruasAntara("jakarta-timur-dukcapil", "jakarta-timur-sekolah")!;
+    const balik = ruasAntara("jakarta-timur-sekolah", "jakarta-timur-dukcapil")!;
+    expect(maju.jarakM).toBe(balik.jarakM);
+    expect(balik.titik).toEqual([...maju.titik].reverse());
+  });
+
+  it("garis dimulai dekat kantor asal dan berakhir dekat kantor tujuan", () => {
+    const r = ruasAntara("jakarta-timur-dukcapil", "jakarta-timur-sekolah")!;
+    const [awalLat, awalLng] = r.titik[0]!;
+    const [akhirLat, akhirLng] = r.titik.at(-1)!;
+    // Koordinat kantor: Dukcapil [-6.2129, 106.944], Sekolah [-6.215, 106.8695]; OSRM menempel ke jalan terdekat.
+    expect(Math.abs(awalLat + 6.2129) + Math.abs(awalLng - 106.944)).toBeLessThan(0.01);
+    expect(Math.abs(akhirLat + 6.215) + Math.abs(akhirLng - 106.8695)).toBeLessThan(0.01);
+  });
+
+  it("null untuk kantor yang sama atau pasangan tanpa data", () => {
+    expect(ruasAntara("jakarta-timur-dukcapil", "jakarta-timur-dukcapil")).toBeNull();
+    expect(ruasAntara("jakarta-timur-dukcapil", "jakarta-selatan-mpp")).toBeNull();
+  });
+});
+
+describe("ruteUrut", () => {
+  it("membuat ruas berurutan dan melewati kantor yang sama berturut-turut", () => {
+    const r = ruteUrut(["jakarta-timur-dukcapil", "jakarta-timur-dukcapil", "jakarta-timur-sekolah", "jakarta-timur-bpjs"]);
+    expect(r.map((x) => `${x.dari}>${x.ke}`)).toEqual([
+      "jakarta-timur-dukcapil>jakarta-timur-sekolah",
+      "jakarta-timur-sekolah>jakarta-timur-bpjs",
+    ]);
+    expect(r.every((x) => x.ruas !== null)).toBe(true);
+  });
+
+  it("satu kantor tidak punya ruas", () => {
+    expect(ruteUrut(["jakarta-selatan-mpp"])).toEqual([]);
+  });
+});
+
+describe("format", () => {
+  it("jarak dan durasi", () => {
+    expect(formatJarak(740)).toBe("740 m");
+    expect(formatJarak(11_634)).toBe("11,6 km");
+    expect(formatDurasi(60)).toBe("5 menit");
+    expect(formatDurasi(847)).toBe("15 menit");
+    expect(formatDurasi(4500)).toBe("1 jam 15 menit");
+  });
+});
+
+describe("tautanGoogleMaps", () => {
+  it("kantor terakhir jadi tujuan, sisanya titik singgah, tanpa titik awal", () => {
+    const url = new URL(tautanGoogleMaps([[-6.2129, 106.944], [-6.215, 106.8695]])!);
+    expect(url.origin + url.pathname).toBe("https://www.google.com/maps/dir/");
+    expect(url.searchParams.get("destination")).toBe("-6.215,106.8695");
+    expect(url.searchParams.get("waypoints")).toBe("-6.2129,106.944");
+    expect(url.searchParams.has("origin")).toBe(false);
+  });
+
+  it("null bila tidak ada kantor", () => {
+    expect(tautanGoogleMaps([])).toBeNull();
+  });
+});
