@@ -87,7 +87,7 @@ export function PetaTransparansi() {
     />
   );
 
-  if (!ready) return <div className="h-[calc(100dvh-65px)] md:h-[calc(100dvh-73px)]" aria-busy="true" />;
+  if (!ready) return <div className="h-[calc(100dvh-65px-64px-env(safe-area-inset-bottom))] md:h-[calc(100dvh-73px)]" aria-busy="true" />;
 
   return (
     <>
@@ -106,7 +106,7 @@ export function PetaTransparansi() {
             />
           </motion.div>
         ) : (
-          <motion.div key="peta" {...geser(1)} className="relative h-[calc(100dvh-65px)] overflow-hidden md:h-[calc(100dvh-73px)]">
+          <motion.div key="peta" {...geser(1)} className="relative isolate h-[calc(100dvh-65px-64px-env(safe-area-inset-bottom))] overflow-hidden md:h-[calc(100dvh-73px)]">
             <div className="absolute inset-0" data-lenis-prevent>
               <PetaLeaflet kantor={tampak} terpilih={terpilih} onPilih={setTerpilih} ruang={desktop ? RUANG_DESKTOP : RUANG_HP} />
             </div>

@@ -9,7 +9,7 @@ export default function PetaPage() {
   return (
     <PageTransition>
       <main id="isi" tabIndex={-1} className="outline-none">
-        <Suspense fallback={<div className="h-[calc(100dvh-65px)] md:h-[calc(100dvh-73px)]" aria-busy="true" />}>
+        <Suspense fallback={<div className="h-[calc(100dvh-65px-64px-env(safe-area-inset-bottom))] md:h-[calc(100dvh-73px)]" aria-busy="true" />}>
           <PetaTransparansi />
         </Suspense>
       </main>
