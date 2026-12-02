@@ -30,7 +30,25 @@ export interface Kantor {
   verified: false;
   sumber: string;
   dicekPada: string;
+  /** [lat, lng] dari prototype/js/data.js; simulasi sampai diverifikasi lewat OpenStreetMap (docs/05). */
+  lokasi: [number, number];
 }
+
+type KantorTanpaLokasi = Omit<Kantor, "lokasi">;
+
+const LOKASI: Record<string, [number, number]> = {
+  "jakarta-timur-dukcapil": [-6.2129, 106.944],
+  "jakarta-timur-sekolah": [-6.215, 106.8695],
+  "jakarta-timur-pn": [-6.211, 106.9395],
+  "jakarta-timur-bpjs": [-6.2253, 106.869],
+  "jakarta-selatan-dukcapil": [-6.2487, 106.8078],
+  "jakarta-selatan-sekolah": [-6.2612, 106.8104],
+  "jakarta-selatan-pn": [-6.2858, 106.8206],
+  "jakarta-selatan-bpjs": [-6.244, 106.8],
+  "jakarta-selatan-mpp": [-6.2236, 106.831],
+};
+
+const denganLokasi = (daftar: KantorTanpaLokasi[]): Kantor[] => daftar.map((k) => ({ ...k, lokasi: LOKASI[k.id]! }));
 
 export const JENIS_LABEL: Record<OfficeKind, string> = {
   dukcapil: "Dukcapil",
@@ -43,7 +61,7 @@ export const JENIS_LABEL: Record<OfficeKind, string> = {
 const SUMBER = "Data simulasi prototipe";
 const CEK = "2026-11-30";
 
-const MPP: Kantor = {
+const MPP: KantorTanpaLokasi = {
   id: "jakarta-selatan-mpp",
   jenis: "mpp",
   nama: "Mal Pelayanan Publik DKI Jakarta",
@@ -60,7 +78,7 @@ const MPP: Kantor = {
 };
 
 function kantorKota(slug: string, label: string, alamatDukcapil: string, alamatPn: string): Kantor[] {
-  return [
+  return denganLokasi([
     {
       id: `${slug}-dukcapil`,
       jenis: "dukcapil",
@@ -118,7 +136,7 @@ function kantorKota(slug: string, label: string, alamatDukcapil: string, alamatP
       dicekPada: CEK,
     },
     MPP,
-  ];
+  ]);
 }
 
 const KANTOR: Partial<Record<KotaId, Kantor[]>> = {

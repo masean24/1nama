@@ -68,6 +68,16 @@ function tulis(kunci: string, nilai: unknown) {
   }
 }
 
+/**
+ * Indeks satu kantor dari data mock (seed simulasi + laporan yang dikirim di perangkat ini).
+ * Nanti diganti kolom `indeks` dari GET /v1/kantor. Hanya dipanggil di klien.
+ */
+export function indeksKantor(kantorId: string): Indeks {
+  const k = kantorById(kantorId);
+  const agregat = baca<Record<string, Agregat>>(KUNCI_MOCK, {})[kantorId] ?? agregatAwal(kantorId);
+  return hitungIndeks(agregat, !k || k.jenis === "pn" ? null : k.slaHari[1]);
+}
+
 async function mockPost(body: LaporanBaru): Promise<HasilLaporan> {
   await new Promise((r) => setTimeout(r, 700));
   const k = kantorById(body.kantorId);
