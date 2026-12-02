@@ -1,0 +1,48 @@
+import type { Cell } from "@/lib/rules";
+
+/*
+ * Satu baris nama sebagai sel huruf (Char Highlight di Figma).
+ *   same -> sel abu    sub -> sel kuning (huruf beda)
+ *   gap  -> sel kuning bergaris putus berisi ␣ (huruf/spasi acuan yang hilang)
+ *   ins  -> sel kuning bergaris bawah (huruf tambahan)
+ * Spasi yang sama di kedua nama tampil sebagai celah kosong. Sel bersifat hiasan; makna dibacakan lewat label baris.
+ */
+export function BarisHuruf({ cells, size = "lg" }: { cells: Cell[]; size?: "lg" | "md" }) {
+  const box =
+    size === "lg"
+      ? "h-[clamp(34px,4.7vw,60px)] w-[clamp(24px,4.05vw,52px)] text-[clamp(15px,1.9vw,24px)]"
+      : "h-9 w-[clamp(18px,2.6vw,30px)] text-[clamp(13px,1.4vw,17px)]";
+  return (
+    <span className="flex flex-nowrap gap-[clamp(3px,0.45vw,6px)] font-mono font-medium" aria-hidden="true" data-cells>
+      {cells.map((c, i) => {
+        const shown = c.st === "gap" ? (c.ref === " " ? "␣" : c.ref) : c.ch;
+        if (c.st === "same" && c.ch === " ") return <span key={i} className={`${box} shrink-0`} />;
+        const tone =
+          c.st === "same"
+            ? "bg-panel-2 text-text"
+            : c.st === "gap"
+              ? "border-[1.5px] border-dashed border-on-accent bg-accent text-on-accent"
+              : c.st === "ins"
+                ? "bg-accent text-on-accent underline decoration-bad decoration-2 underline-offset-4"
+                : "bg-accent text-on-accent";
+        return (
+          <span key={i} className={`${box} grid shrink-0 place-items-center rounded-cell ${tone}`} data-cell={c.st}>
+            {shown}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+/** Kalimat pembaca layar untuk satu baris: huruf mana yang beda. */
+export function labelSelisih(cells: Cell[]): string {
+  const parts: string[] = [];
+  cells.forEach((c, i) => {
+    const pos = `posisi ${i + 1}`;
+    if (c.st === "sub") parts.push(`${pos} tertulis ${c.ch}, acuan ${c.ref === " " ? "spasi" : c.ref}`);
+    if (c.st === "gap") parts.push(`${pos} kurang ${c.ref === " " ? "spasi" : `huruf ${c.ref}`}`);
+    if (c.st === "ins") parts.push(`${pos} ada tambahan ${c.ch === " " ? "spasi" : `huruf ${c.ch}`}`);
+  });
+  return parts.length ? parts.join("; ") : "sama dengan acuan";
+}

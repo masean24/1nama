@@ -1,0 +1,62 @@
+/*
+ * Satu Nama — token desain bersama (beranda + alat).
+ * Sumber kebenaran: design/DESIGN-SYSTEM.md. Komponen hanya boleh memakai token, bukan hex mentah.
+ *
+ * Satu typeface: Atkinson Hyperlegible Next (Braille Institute) — dirancang agar huruf yang mirip
+ * (I l 1, O 0, rn m) tidak tertukar. Untuk produk yang mempersoalkan satu huruf, ini keputusan isi, bukan hiasan.
+ * Atkinson Hyperlegible Mono hanya dipakai di sel huruf komparator (data per-karakter yang harus sejajar).
+ */
+:root {
+  /* Warna dasar */
+  --green-black: #161c1a;   /* tinta utama & latar beranda */
+  --green-black-2: #1f2725; /* satu langkah lebih terang di beranda */
+  --green-black-3: #2a3431;
+  --bone: #e3e2da;          /* tinta di atas latar gelap */
+  --bone-soft: #a9ada6;     /* tinta sekunder di atas gelap (7.6:1 pada #161c1a, 6.7:1 pada #1f2725) */
+  --paper: #f2f3f1;         /* latar alat, satu tingkat dari putih, abu-hijau rendah kroma */
+  --surface: #ffffff;
+  --raised: #e9ebe8;
+
+  /* Satu-satunya warna "brand": stabilo pada huruf yang berbeda */
+  --mark: #f2d24b;
+  --mark-ink: #161c1a;
+
+  /* Satu hue data: garis rute di peta */
+  --route: #1d5fbf;
+
+  /* Status */
+  --positive: #2e7d32;
+  --negative: #c4242a;
+  --warning: #92400e;
+  --pill-positive-bg: #dcfae5; --pill-positive-ink: #04250e;
+  --pill-negative-bg: #ffedea; --pill-negative-ink: #831c1e;
+  --pill-warning-bg: #fffbeb;  --pill-warning-ink: #92400e;
+  --pill-neutral-bg: #e9ebe8;  --pill-neutral-ink: #3a403d;
+
+  /* Alat (terang) */
+  --text: #161c1a;
+  --muted: #565d59;         /* 6.8:1 pada putih, 6.1:1 pada --paper */
+  --border: #e2e4e1;
+  --rule: #eef0ed;
+  --control: #c9ccc8;
+  --primary: #161c1a;       /* tombol utama hampir hitam */
+  --focus: #1d5fbf;
+
+  /* Tipografi */
+  --font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-letters: "Atkinson Hyperlegible Mono", "Atkinson Hyperlegible Next", ui-monospace, monospace;
+
+  /* Ruang & bentuk */
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --radius-chip: 999px;
+  --gap: 16px;
+  --pad: 24px;
+  --control-height: 40px;
+  --touch: 44px;
+
+  /* Gerak */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 260ms;
+}

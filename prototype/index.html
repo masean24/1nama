@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satu Nama — cek beda nama di KTP, KK, Akta, Ijazah dan BPJS</title>
+  <meta name="description" content="Satu huruf beda bisa menahan lamaran kerja atau klaim BPJS. Satu Nama menunjukkan huruf yang beda, jalur yang benar, urutan kantor, dan tarif resminya. Gratis, diproses di perangkatmu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <meta name="theme-color" content="#161c1a">
+  <script>
+    // Tema dipasang sebelum halaman dilukis: pilihan tersimpan, lalu preferensi sistem.
+    (function () {
+      var d = document.documentElement, t = null;
+      var q = (location.search.match(/[?&]tema=(terang|gelap)/) || [])[1];
+      if (q) t = q === "terang" ? "light" : "dark";
+      if (!t) { try { t = localStorage.getItem("satunama.theme"); } catch (e) {} }
+      if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      d.setAttribute("data-theme", t);
+      d.classList.add("js");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#isi">Lewati ke konten</a>
+
+  <!-- HERO: satu kata dipotong layar -->
+  <header class="hero" id="atas">
+    <div class="hero-top">
+      <a class="wordmark" href="index.html">Satu Nama</a>
+      <div class="hero-tools">
+        <nav class="hero-links" aria-label="Utama">
+          <a href="#cara">Cara kerja</a>
+          <a href="#biaya">Biaya</a>
+          <a href="#tanya">Tanya jawab</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
+          <span data-theme-label>Mode terang</span>
+        </button>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <h1>Cek beda nama di KTP, KK, Akta, Ijazah, BPJS.</h1>
+      <p class="hero-sub">Satu huruf beda bisa menahan lamaran kerja atau klaim BPJS. Kami tunjukkan hurufnya, jalurnya, dan urutan kantornya.</p>
+      <a class="btn" href="app.html#cek">Cek namaku, gratis</a>
+    </div>
+    <figure class="hero-docs" data-ui aria-labelledby="hero-docs-cap">
+      <figcaption id="hero-docs-cap" class="sr-only">Contoh: nama Nur Hidayah di lima dokumen. KTP-el kehilangan satu spasi, ijazah berakhiran t.</figcaption>
+      <div class="doc-card" style="--i:0">
+        <p class="doc-head"><span>Akta Kelahiran</span><span class="tag tag-neutral">Acuan</span></p>
+        <p class="doc-name" aria-hidden="true"><b>N</b><b>U</b><b>R</b><i></i><b>H</b><b>I</b><b>D</b><b>A</b><b>Y</b><b>A</b><b>H</b></p>
+      </div>
+      <div class="doc-card" style="--i:1">
+        <p class="doc-head"><span>Kartu Keluarga</span><span class="tag tag-ok">Cocok</span></p>
+        <p class="doc-name" aria-hidden="true"><b>N</b><b>U</b><b>R</b><i></i><b>H</b><b>I</b><b>D</b><b>A</b><b>Y</b><b>A</b><b>H</b></p>
+      </div>
+      <div class="doc-card is-off" style="--i:2">
+        <p class="doc-head"><span>KTP-el</span><span class="tag tag-warn">Spasi hilang</span></p>
+        <p class="doc-name" aria-hidden="true"><b>N</b><b>U</b><b>R</b><b class="hl">␣</b><b>H</b><b>I</b><b>D</b><b>A</b><b>Y</b><b>A</b><b>H</b></p>
+      </div>
+      <div class="doc-card is-off" style="--i:3">
+        <p class="doc-head"><span>Ijazah SMA</span><span class="tag tag-warn">Salah huruf</span></p>
+        <p class="doc-name" aria-hidden="true"><b>N</b><b>U</b><b>R</b><i></i><b>H</b><b>I</b><b>D</b><b>A</b><b>Y</b><b>A</b><b class="hl">T</b></p>
+      </div>
+      <div class="doc-card" style="--i:4">
+        <p class="doc-head"><span>BPJS Kesehatan</span><span class="tag tag-ok">Cocok</span></p>
+        <p class="doc-name" aria-hidden="true"><b>N</b><b>U</b><b>R</b><i></i><b>H</b><b>I</b><b>D</b><b>A</b><b>Y</b><b>A</b><b>H</b></p>
+      </div>
+    </figure>
+    <p class="hero-word" aria-hidden="true"><span class="hero-word-inner">Hidaya<mark>t</mark></span></p>
+  </header>
+
+  <main id="isi">
+
+    <!-- WARGA: ilustrasi kerumunan dari desain v1 -->
+    <section class="people" aria-labelledby="h-people">
+      <div class="people-head">
+        <h2 id="h-people" class="reveal">Satu huruf bisa menahan siapa saja.</h2>
+        <p class="reveal">Pelamar CPNS, calon mahasiswa, orang tua yang mengurus akta anak, peserta BPJS. Banyak warga memegang lima dokumen yang namanya seharusnya sama persis.</p>
+      </div>
+      <div class="people-band">
+        <img class="crowd-light" src="assets/img/v1/warga-terang.png" width="2560" height="386" alt="Ilustrasi garis kerumunan warga beragam: berkacamata, berkerudung, bertopi, berkumis, muda dan tua.">
+        <img class="crowd-dark" src="assets/img/v1/warga-gelap.png" width="2560" height="386" alt="Ilustrasi garis kerumunan warga beragam: berkacamata, berkerudung, bertopi, berkumis, muda dan tua." loading="lazy">
+      </div>
+      <ul class="people-docs" aria-label="Lima dokumen yang dicocokkan">
+        <li class="reveal">Akta Kelahiran<span>acuan nama</span></li>
+        <li class="reveal">Kartu Keluarga<span>Dukcapil</span></li>
+        <li class="reveal">KTP-el<span>Dukcapil</span></li>
+        <li class="reveal">Ijazah<span>sekolah asal</span></li>
+        <li class="reveal">BPJS Kesehatan<span>data peserta</span></li>
+      </ul>
+    </section>
+
+    <!-- CARA KERJA: garis menurun bertangga -->
+    <section class="steps-stair" id="cara" aria-labelledby="h-cara">
+      <div class="stair">
+        <div class="stair-line s1 reveal">
+          <h2 id="h-cara" class="stair-text">Ketik nama di tiap dokumen.</h2>
+          <p>Akta, KK, KTP-el, Ijazah, BPJS. Persis seperti tertulis, termasuk spasinya.</p>
+        </div>
+        <div class="stair-line s2 reveal">
+          <p class="stair-text">Lihat huruf yang beda.</p>
+          <p>Spasi hilang, ejaan lama, singkatan, salah ketik, atau beda kata. Masing-masing punya jalur sendiri.</p>
+        </div>
+        <div class="stair-line s3 reveal">
+          <p class="stair-text">Datangi kantor sesuai urutan.</p>
+          <p>Pin bernomor di peta, berkas per loket, dan draf surat permohonan siap cetak.</p>
+        </div>
+        <div class="stair-line s4 reveal">
+          <p class="stair-text is-accent">Diminta bayar? Laporkan.</p>
+          <p>Tanpa nama. Laporanmu ikut menghitung indeks kantor, dan drafnya siap disalin ke SP4N-LAPOR!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE: dua kata raksasa dibandingkan -->
+    <section class="compare" aria-labelledby="h-compare">
+      <div class="compare-head">
+        <h2 id="h-compare" class="reveal">Satu huruf, dua orang.</h2>
+        <p class="reveal">Sistem pencocokan data membaca nama huruf demi huruf. Bagi mesin, Hidayah di akta dan Hidayat di ijazah adalah dua orang berbeda, dan berkasmu berhenti di situ.</p>
+      </div>
+      <div class="specimens" aria-hidden="true">
+        <figure class="specimen">
+          <span class="specimen-word">Hidaya<mark>h</mark></span>
+        </figure>
+        <figure class="specimen">
+          <span class="specimen-word">Hidaya<mark>t</mark></span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LIVE THING: coba dua nama -->
+    <section class="try" id="coba" aria-labelledby="h-try">
+      <div class="try-head">
+        <h2 id="h-try" class="reveal">Coba dua nama.</h2>
+        <p class="reveal">Diproses di perangkatmu. Tidak ada yang dikirim ke mana pun.</p>
+      </div>
+      <form class="try-form" data-try novalidate>
+        <label>
+          <span>Nama di Akta Kelahiran</span>
+          <input name="a" value="Nur Hidayah" autocomplete="off" spellcheck="false" maxlength="60">
+        </label>
+        <label>
+          <span>Nama di dokumen lain</span>
+          <input name="b" value="Nurhidayah" autocomplete="off" spellcheck="false" maxlength="60">
+        </label>
+      </form>
+      <div class="try-out" aria-live="polite">
+        <p class="try-letters" data-try-a></p>
+        <p class="try-letters" data-try-b></p>
+        <p class="try-verdict" data-try-verdict>Hanya beda spasi. Ini pembetulan di Dukcapil, tanpa sidang, Rp 0.</p>
+      </div>
+      <figure class="try-photo reveal">
+        <img src="assets/img/v1/foto-dokumen.jpg" width="1024" height="1280" loading="lazy" decoding="async"
+             alt="Ilustrasi: dua tangan di meja memegang lembar ijazah dan dokumen, di samping map dan kartu identitas.">
+        <figcaption>Ilustrasi: mencocokkan nama di lembar dokumen.</figcaption>
+      </figure>
+      <noscript><p class="try-verdict">Aktifkan JavaScript untuk mencoba, atau buka <a href="app.html">alat cek nama</a>.</p></noscript>
+    </section>
+
+    <!-- SIMULASI PENYURATAN: surat ikut dua nama di atas -->
+    <section class="letter-sec" id="surat" aria-labelledby="h-letter">
+      <div class="letter-head">
+        <h2 id="h-letter" class="reveal">Suratnya ikut jadi.</h2>
+        <p class="reveal">Dari dua nama di atas, Satu Nama menyusun draf surat permohonan ke kantor yang tepat. Centang lampiran yang sudah siap; surat ikut berubah. Tinggal isi NIK, cetak, dan tanda tangan.</p>
+      </div>
+      <article class="paper reveal" data-ui aria-label="Contoh draf surat permohonan" data-letter>
+        <p class="paper-tag">Draf · belum ditandatangani</p>
+        <p class="paper-line" data-l="hal">Hal: Permohonan pembetulan nama</p>
+        <div class="paper-gap"></div>
+        <p class="paper-line">Kepada Yth.</p>
+        <p class="paper-line" data-l="to">Kepala Suku Dinas Kependudukan dan Pencatatan Sipil</p>
+        <p class="paper-line" data-l="office">Sudin Dukcapil Jakarta Timur</p>
+        <p class="paper-line">di tempat</p>
+        <div class="paper-gap"></div>
+        <p class="paper-line">Dengan hormat, saya yang bertanda tangan di bawah ini:</p>
+        <p class="paper-line paper-field"><span>Nama</span><span data-l="name">NUR HIDAYAH</span></p>
+        <p class="paper-line paper-field"><span>NIK</span><span class="blank"></span></p>
+        <div class="paper-gap"></div>
+        <p class="paper-line" data-l="body">mengajukan pembetulan nama pada dokumen yang tertulis <mark>NURHIDAYAH</mark>, seharusnya <b>NUR HIDAYAH</b>, sesuai Akta Kelahiran.</p>
+        <div class="paper-gap"></div>
+        <p class="paper-line">Lampiran:</p>
+        <ul class="paper-list" data-l="att"></ul>
+        <div class="paper-gap"></div>
+        <p class="paper-line paper-sign"><span data-l="date">Jakarta, 2 Desember 2026</span><span>Hormat saya,</span><span class="sign-space"></span><span data-l="sign">( NUR HIDAYAH )</span></p>
+      </article>
+      <div class="letter-side">
+        <div class="kit reveal" data-ui>
+          <p class="kit-title" data-l="kit-title">Lampiran untuk Sudin Dukcapil</p>
+          <ul class="kit-list" data-kit></ul>
+          <div class="kit-bar" aria-hidden="true"><span data-kit-bar></span></div>
+          <p class="kit-note" data-kit-note aria-live="polite">0 dari 5 berkas siap.</p>
+        </div>
+        <a class="btn" href="app.html#berkas">Buka draf lengkap</a>
+      </div>
+    </section>
+
+    <!-- BUKTI ARSIP: ejaan lama -->
+    <section class="archive" aria-labelledby="h-archive">
+      <figure class="archive-photo reveal">
+        <img src="assets/img/copy-ijazah-prof-mr-soemantri-praptokoesoemo.jpg" width="1920" height="2536" loading="lazy" decoding="async"
+             alt="Salinan ijazah doktoral dari Fakultas Hukum di Batavia, 1942, atas nama R. M. Soemantri Praptokoesoemo, dengan tanda tangan dan stempel.">
+      </figure>
+      <div class="archive-text">
+        <h2 id="h-archive" class="reveal">Ejaan pun bisa beda.</h2>
+        <p class="reveal">Ijazah tahun 1942 dari Batavia ini menulis <em>Soemantri</em>. Dalam ejaan sekarang, orang yang sama menulis <em>Sumantri</em>. Akta lama dengan oe, dj, atau tj masih banyak dipakai, dan sistem membacanya sebagai nama lain.</p>
+        <p class="reveal">Satu Nama mengenali beda ejaan, beda spasi, singkatan, dan salah ketik sebagai kesalahan tulis: cukup dibetulkan, tidak perlu sidang.</p>
+      </div>
+    </section>
+
+    <!-- BIAYA: total dan struknya -->
+    <section class="cost" id="biaya" aria-labelledby="h-cost">
+      <div class="cost-left">
+        <div>
+          <h2 id="h-cost" class="reveal">Biaya resmi di Dukcapil.</h2>
+          <p class="reveal">Pengurusan dan penerbitan dokumen kependudukan tidak dipungut biaya. UU 24/2013, Pasal 79A.</p>
+        </div>
+        <div class="cost-total">
+          <p class="total reveal">Rp 0</p>
+          <p class="reveal">Yang meminta lebih, bisa kamu laporkan tanpa nama.</p>
+        </div>
+      </div>
+      <div class="slip reveal" role="table" aria-label="Rincian biaya resmi">
+        <div role="rowgroup">
+          <p class="slip-group" role="row"><span role="columnheader">Pembetulan nama</span></p>
+          <p class="slip-row" role="row"><span role="cell">Pembetulan Kartu Keluarga</span><span class="dots" aria-hidden="true"></span><span role="cell">Rp 0</span></p>
+          <p class="slip-row" role="row"><span role="cell">Cetak ulang KTP-el</span><span class="dots" aria-hidden="true"></span><span role="cell">Rp 0</span></p>
+          <p class="slip-row" role="row"><span role="cell">Pembetulan Akta Kelahiran</span><span class="dots" aria-hidden="true"></span><span role="cell">Rp 0</span></p>
+        </div>
+        <div role="rowgroup">
+          <p class="slip-group" role="row"><span role="columnheader">Di loket</span></p>
+          <p class="slip-row" role="row"><span role="cell">Formulir permohonan</span><span class="dots" aria-hidden="true"></span><span role="cell">Rp 0</span></p>
+          <p class="slip-row" role="row"><span role="cell">Nomor antrean</span><span class="dots" aria-hidden="true"></span><span role="cell">Rp 0</span></p>
+          <p class="slip-row" role="row"><span role="cell">Uang percepatan</span><span class="dots" aria-hidden="true"></span><span role="cell">Rp 0</span></p>
+          <p class="slip-row" role="row"><span role="cell">Uang map atau materai loket</span><span class="dots" aria-hidden="true"></span><span role="cell">Rp 0</span></p>
+        </div>
+        <p class="slip-total" role="row"><span role="cell">Total</span><span role="cell">Rp 0</span></p>
+      </div>
+    </section>
+
+    <!-- LAPOR: ponsel dengan laporan tiga ketukan -->
+    <section class="report" id="lapor" aria-labelledby="h-report">
+      <div class="report-text">
+        <h2 id="h-report" class="reveal">Pungli, dilaporkan tanpa nama.</h2>
+        <p class="reveal">Tiga ketukan: apa yang terjadi, layanan apa, berapa yang diminta. Tidak ada kolom nama petugas atau cerita bebas, jadi laporan tetap objektif dan pelapor terlindungi.</p>
+        <ul class="report-facts">
+          <li class="reveal"><b>Indeks per kantor</b>Rata-rata lama proses dan persentase warga yang tidak diminta bayar, dihitung dari laporan.</li>
+          <li class="reveal"><b>Satu laporan per kantor per hari</b>Mencegah satu orang membanjiri indeks.</li>
+          <li class="reveal"><b>Draf SP4N-LAPOR!</b>Tersusun otomatis, siap disalin ke kanal pengaduan nasional.</li>
+        </ul>
+      </div>
+      <div class="phone reveal" data-ui aria-label="Contoh layar lapor di ponsel">
+        <div class="phone-screen">
+          <p class="phone-title">Lapor pengalaman</p>
+          <p class="phone-office">Sudin Dukcapil Jakarta Timur</p>
+          <p class="phone-label" id="ph-kind">Apa yang terjadi?</p>
+          <div class="phone-chips" role="radiogroup" aria-labelledby="ph-kind" data-ph="kind">
+            <button type="button" role="radio" aria-checked="true" data-v="pungli">Diminta bayar</button>
+            <button type="button" role="radio" aria-checked="false" data-v="lambat">Lebih lama</button>
+            <button type="button" role="radio" aria-checked="false" data-v="baik">Layanan baik</button>
+          </div>
+          <p class="phone-label" id="ph-svc">Layanan</p>
+          <div class="phone-chips" role="radiogroup" aria-labelledby="ph-svc" data-ph="svc">
+            <button type="button" role="radio" aria-checked="true" data-v="pembetulan KTP-el">KTP-el</button>
+            <button type="button" role="radio" aria-checked="false" data-v="pembetulan Kartu Keluarga">KK</button>
+            <button type="button" role="radio" aria-checked="false" data-v="pembetulan Akta Kelahiran">Akta</button>
+          </div>
+          <p class="phone-label" id="ph-amt" data-ph-amt-label>Berapa yang diminta?</p>
+          <div class="phone-chips" role="radiogroup" aria-labelledby="ph-amt" data-ph="amt">
+            <button type="button" role="radio" aria-checked="false" data-v="kurang dari Rp 50.000">&lt; 50 rb</button>
+            <button type="button" role="radio" aria-checked="true" data-v="Rp 50.000–150.000">50–150 rb</button>
+            <button type="button" role="radio" aria-checked="false" data-v="lebih dari Rp 150.000">&gt; 150 rb</button>
+          </div>
+          <p class="phone-label">Draf SP4N-LAPOR!</p>
+          <p class="phone-draft" data-ph-draft aria-live="polite">Pada Desember 2026 saya mengurus pembetulan KTP-el di Sudin Dukcapil Jakarta Timur. Saya diminta membayar Rp 50.000–150.000 di luar tarif resmi (Rp 0). Mohon ditindaklanjuti.</p>
+          <a class="phone-btn" href="app.html#lapor?kantor=dukcapil">Lanjut di alat</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KANTOR: foto dunia nyata, besar dan sedikit -->
+    <section class="places" aria-labelledby="h-places">
+      <div class="places-head">
+        <h2 id="h-places" class="reveal">Kantor yang benar, urutan yang benar.</h2>
+        <p class="reveal">Salah urutan berarti datang dua kali. Peta di Satu Nama memberi nomor pada tiap kantor sesuai domisilimu, lengkap dengan jam layanan, tarif resmi, dan rata-rata lama proses versi warga.</p>
+      </div>
+      <figure class="route-frag reveal" data-ui aria-labelledby="route-cap">
+        <div class="route-map">
+          <img class="map-light" src="assets/img/peta-rute-terang.jpg" width="1200" height="760" loading="lazy" decoding="async" alt="">
+          <img class="map-dark" src="assets/img/peta-rute-gelap.jpg" width="1200" height="760" loading="lazy" decoding="async" alt="">
+          <svg class="route-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M31.92 50.81 L68.08 49.19" pathLength="100"/></svg>
+          <span class="map-pin is-next" style="left:68.08%;top:49.19%">1</span>
+          <span class="map-pin" style="left:31.92%;top:50.81%">2</span>
+          <p class="map-credit">© kontributor OpenStreetMap · data kantor simulasi</p>
+        </div>
+          <div class="office-card">
+            <p class="office-name">Sudin Dukcapil Jakarta Timur</p>
+            <p class="office-addr">Kantor Walikota Jakarta Timur, Jl. Dr. Sumarno No. 1</p>
+            <p class="office-tags"><span class="tag tag-neutral">Langkah 1 · Dukcapil</span><span class="tag tag-ok">Bisa dimulai</span></p>
+            <dl class="office-kv">
+              <div><dt>Tarif resmi</dt><dd>Rp 0</dd></div>
+              <div><dt>Janji proses</dt><dd>1–3 hari</dd></div>
+              <div><dt>Versi warga</dt><dd>4,0 hari</dd></div>
+            </dl>
+          </div>
+        <figcaption id="route-cap">Rute untuk kasus "KTP tanpa spasi, ijazah salah huruf": Sudin Dukcapil dulu, lalu sekolah asal. Garis biru adalah urutan kunjungan.</figcaption>
+      </figure>
+      <figure class="place place-b reveal">
+        <img src="assets/img/v1/foto-aula-antre.jpg" width="1536" height="1024" loading="lazy" decoding="async"
+             alt="Ilustrasi: warga duduk berderet di ruang tunggu layanan publik, sebagian memegang map dan berkas, petugas melayani di loket.">
+        <figcaption>Ilustrasi suasana ruang tunggu layanan. Berkas lengkap berarti cukup sekali antre.</figcaption>
+      </figure>
+      <figure class="place place-c reveal">
+        <img src="assets/img/papan-nama-halte-walikota-jakarta-timur.jpg" width="1920" height="1080" loading="lazy" decoding="async"
+             alt="Papan nama biru Halte Transjakarta Walikota Jakarta Timur, koridor 11.">
+        <figcaption>Halte Walikota Jakarta Timur, dekat kantor wali kota tempat loket kependudukan berada.</figcaption>
+      </figure>
+    </section>
+
+    <!-- PERBANDINGAN: tabel sebagai teks -->
+    <section class="versus" aria-labelledby="h-versus">
+      <h2 id="h-versus" class="reveal">Tiga cara mengurus nama.</h2>
+      <div class="vs-table" role="table" aria-label="Perbandingan cara mengurus nama">
+        <div class="vs-row vs-headrow" role="row">
+          <span role="columnheader"><span class="sr-only">Hal</span></span>
+          <span role="columnheader" class="vs-feat">Satu Nama</span>
+          <span role="columnheader">Tanya di loket</span>
+          <span role="columnheader">Lewat calo</span>
+        </div>
+        <div class="vs-row" role="row"><span role="rowheader">Tahu perlu sidang atau tidak</span><span role="cell" data-col="Satu Nama" class="vs-feat">Sebelum berangkat</span><span role="cell" data-col="Tanya di loket">Setelah antre</span><span role="cell" data-col="Lewat calo">Kata mereka</span></div>
+        <div class="vs-row" role="row"><span role="rowheader">Urutan kantor</span><span role="cell" data-col="Satu Nama" class="vs-feat">Bernomor di peta</span><span role="cell" data-col="Tanya di loket">Satu kantor per kunjungan</span><span role="cell" data-col="Lewat calo">Tidak tahu</span></div>
+        <div class="vs-row" role="row"><span role="rowheader">Biaya di Dukcapil</span><span role="cell" data-col="Satu Nama" class="vs-feat">Rp 0, tertulis</span><span role="cell" data-col="Tanya di loket">Rp 0</span><span role="cell" data-col="Lewat calo">Ratusan ribu</span></div>
+        <div class="vs-row" role="row"><span role="rowheader">Berkas per loket</span><span role="cell" data-col="Satu Nama" class="vs-feat">Checklist sebelum datang</span><span role="cell" data-col="Tanya di loket">Diberi tahu di loket</span><span role="cell" data-col="Lewat calo">Diurus orang lain</span></div>
+        <div class="vs-row" role="row"><span role="rowheader">Surat permohonan</span><span role="cell" data-col="Satu Nama" class="vs-feat">Draf siap cetak</span><span role="cell" data-col="Tanya di loket">Tulis tangan di tempat</span><span role="cell" data-col="Lewat calo">Tidak kamu lihat</span></div>
+        <div class="vs-row" role="row"><span role="rowheader">Data pribadimu</span><span role="cell" data-col="Satu Nama" class="vs-feat">Tetap di perangkatmu</span><span role="cell" data-col="Tanya di loket">Di petugas resmi</span><span role="cell" data-col="Lewat calo">Di tangan orang lain</span></div>
+        <div class="vs-row" role="row"><span role="rowheader">Kalau ada pungutan</span><span role="cell" data-col="Satu Nama" class="vs-feat">Lapor tanpa nama</span><span role="cell" data-col="Tanya di loket">Cari kanal sendiri</span><span role="cell" data-col="Lewat calo">Bagian dari harga</span></div>
+      </div>
+    </section>
+
+    <!-- FOTO BERGERAK -->
+    <figure class="band" aria-labelledby="band-cap">
+      <div class="band-frame">
+        <img class="band-img" src="assets/img/busway-in-bundaran-hi.jpg" width="1920" height="1147" loading="lazy" decoding="async"
+             alt="Bus Transjakarta melintas di Bundaran HI di antara gedung tinggi, saat hari bebas kendaraan.">
+      </div>
+      <figcaption id="band-cap"><span>Bundaran HI, Jakarta. Satu Nama dimulai di Jakarta Timur dan Jakarta Selatan.</span><span>Foto: Om khonjin, CC BY-SA 4.0, Wikimedia Commons</span></figcaption>
+    </figure>
+
+    <!-- TANYA JAWAB -->
+    <section class="faq" id="tanya" aria-labelledby="h-faq">
+      <h2 id="h-faq" class="reveal">Yang paling sering ditanyakan.</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Apakah memperbaiki nama harus lewat pengadilan?</summary>
+          <p>Tidak selalu. Kesalahan tulis seperti beda huruf, spasi, ejaan lama, atau singkatan cukup dibetulkan di Dukcapil tanpa sidang. Penetapan Pengadilan Negeri dibutuhkan untuk perubahan nama, misalnya menambah atau mengganti kata.</p>
+        </details>
+        <details>
+          <summary>Berapa biayanya?</summary>
+          <p>Layanan dokumen kependudukan di Dukcapil tidak dipungut biaya (UU 24/2013 Pasal 79A). Permohonan di Pengadilan Negeri memiliki biaya panjar perkara yang ditetapkan pengadilan; minta rinciannya tertulis.</p>
+        </details>
+        <details>
+          <summary>Dokumen mana yang dipakai sebagai acuan?</summary>
+          <p>Akta Kelahiran, karena menjadi dasar pencatatan nama. Bila kamu tidak memilikinya, acuan pindah ke Kartu Keluarga, lalu KTP-el.</p>
+        </details>
+        <details>
+          <summary>Nama di ijazahku yang salah. Ijazahnya diganti?</summary>
+          <p>Ijazah yang sudah terbit tidak dicoret atau diganti. Sekolah atau dinas pendidikan menerbitkan surat keterangan yang menjelaskan kesalahan penulisan, sesuai pedoman pengelolaan ijazah.</p>
+        </details>
+        <details>
+          <summary>Apakah namaku disimpan?</summary>
+          <p>Tidak. Pencocokan berjalan di browser perangkatmu. Nama yang kamu ketik hilang saat tab ditutup, dan laporan dikirim tanpa nama.</p>
+        </details>
+        <details>
+          <summary>Bagaimana kalau diminta bayar di loket?</summary>
+          <p>Jangan bayar. Catat loket dan jamnya, lalu laporkan di Satu Nama tanpa menyebut nama petugas. Draf pengaduannya siap disalin ke SP4N-LAPOR! untuk tindak lanjut resmi.</p>
+        </details>
+      </div>
+      <figure class="faq-photo reveal">
+        <img src="assets/img/v1/foto-warga-ponsel.jpg" width="1280" height="1024" loading="lazy" decoding="async"
+             alt="Ilustrasi: seorang pria duduk di kursi ruang tunggu, memegang map dan membaca ponsel.">
+        <figcaption>Ilustrasi: menunggu antrean sambil mengecek berkas di ponsel.</figcaption>
+      </figure>
+    </section>
+
+    <!-- AJAKAN: pertanyaan di kedua tepi -->
+    <section class="ask" aria-labelledby="h-ask">
+      <h2 id="h-ask">Namamu sudah sama semua?</h2>
+      <div class="ask-body">
+        <div class="ask-actions">
+          <a class="btn" href="app.html#cek">Cek namaku</a>
+          <span class="ask-or">atau</span>
+          <a class="btn btn-bone" href="app.html#lapor">Lapor pengalaman</a>
+        </div>
+        <p class="ask-note">Keduanya gratis, tanpa akun, dan selesai di perangkatmu.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-cols">
+      <div>
+        <p class="foot-head">Satu Nama</p>
+        <p>Penyelarasan nama dokumen dan peta instansi publik untuk warga.</p>
+        <p>Prototipe Techcomfest 2027. Bukan situs resmi pemerintah.</p>
+      </div>
+      <div>
+        <p class="foot-head">Alat</p>
+        <ul>
+          <li><a href="app.html#cek">Cek nama</a></li>
+          <li><a href="app.html#rute">Rute &amp; peta</a></li>
+          <li><a href="app.html#berkas">Berkas &amp; surat</a></li>
+          <li><a href="app.html#lapor">Lapor pengalaman</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot-head">Sumber resmi</p>
+        <ul>
+          <li><a href="https://dukcapil.kemendagri.go.id/blog/read/pembetulan-nama-karena-kesalahan-redaksional-tak-perlu-sidang-pengadilan-begini-cara-mudah-mengurusnya" rel="noopener" target="_blank">Dukcapil: pembetulan nama</a></li>
+          <li><a href="https://peraturan.bpk.go.id/Details/210274/permendagri-no-73-tahun-2022" rel="noopener" target="_blank">Permendagri 73/2022</a></li>
+          <li><a href="https://www.kpk.go.id/id/layanan/pengaduan-layanan-publik-nasional" rel="noopener" target="_blank">SP4N-LAPOR!</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot-head">Foto</p>
+        <p class="credits">Wikimedia Commons: Qibbor (CC BY-SA 4.0); Irvan Cahyo N (CC BY-SA 4.0); Om khonjin (CC BY-SA 4.0). Peta: © kontributor OpenStreetMap (ODbL).</p>
+        <p class="credits">Ilustrasi kerumunan warga dan foto ilustrasi suasana layanan: aset desain v1 tim Satu Nama.</p>
+      </div>
+    </div>
+    <p class="foot-word" aria-hidden="true">
+      <svg viewBox="0 0 1000 150" preserveAspectRatio="xMinYMax meet"><text x="0" y="128" textLength="1000" lengthAdjust="spacingAndGlyphs">Satu Nama</text></svg>
+    </p>
+    <p class="foot-legal">© 2026 Tim Satu Nama · Peta © kontributor OpenStreetMap · Diagnosis berbasis aturan, bukan nasihat hukum.</p>
+  </footer>
+
+  <script src="js/rules.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

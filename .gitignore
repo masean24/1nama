@@ -1,0 +1,23 @@
+# Berkas kerja inspeksi desain (taste-skill)
+.taste-skill/
+
+# Dependensi & build (bila nanti memakai framework)
+node_modules/
+dist/
+.next/
+.vercel/
+
+# Lingkungan & rahasia
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code lokal
+.claude/settings.local.json
+*.tsbuildinfo

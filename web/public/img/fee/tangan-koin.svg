@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ilustrasi tangan &#38; koin">
+<path id="Vector" d="M32 62C48.5685 62 62 48.5685 62 32C62 15.4315 48.5685 2 32 2C15.4315 2 2 15.4315 2 32C2 48.5685 15.4315 62 32 62Z" fill="white" fill-opacity="0.7"/>
+<path id="Vector_2" d="M18 44C18 38 21 35 24 34L26 22C26 21.2044 26.3161 20.4413 26.8787 19.8787C27.4413 19.3161 28.2044 19 29 19C29.7956 19 30.5587 19.3161 31.1213 19.8787C31.6839 20.4413 32 21.2044 32 22V30L33 20C33 19.2044 33.3161 18.4413 33.8787 17.8787C34.4413 17.3161 35.2044 17 36 17C36.7956 17 37.5587 17.3161 38.1213 17.8787C38.6839 18.4413 39 19.2044 39 20L38.5 30L40 23C40.254 22.3343 40.7367 21.7808 41.3616 21.4385C41.9866 21.0962 42.7129 20.9875 43.4107 21.1319C44.1084 21.2762 44.732 21.6642 45.1698 22.2264C45.6075 22.7885 45.831 23.4882 45.8 24.2L44 36C43 43 39 48 31 48H28C23 48 18 47 18 44Z" fill="#FFFDF6" stroke-width="2" stroke-linejoin="round" stroke="#16222A"/>
+<path id="Vector_3" d="M22 27C25.866 27 29 23.866 29 20C29 16.134 25.866 13 22 13C18.134 13 15 16.134 15 20C15 23.866 18.134 27 22 27Z" fill="#F6D46B" stroke-width="2" stroke="#16222A"/>
+<g id="Vector_4">
+<path d="M22 16.5V23.5Z" fill="black"/>
+<path d="M22 16.5V23.5" stroke-width="1.8" stroke-linecap="round" stroke="#16222A"/>
+</g>
+<g id="Vector_5">
+<path d="M12 12L52 52Z" fill="black"/>
+<path d="M12 12L52 52" stroke-width="4" stroke-linecap="round" stroke="#C0392B"/>
+</g>
+</g>
+</svg>

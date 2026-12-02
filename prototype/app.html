@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek nama — Satu Nama</title>
+  <meta name="description" content="Bandingkan nama di Akta, KK, KTP-el, Ijazah dan BPJS, lalu dapatkan urutan kantor, berkas, dan kanal lapor. Diproses di perangkatmu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <meta name="theme-color" content="#f2f3f1">
+  <script>
+    // Tema sama dengan beranda: ?tema=terang|gelap, lalu pilihan tersimpan, lalu preferensi sistem.
+    (function () {
+      var d = document.documentElement, t = null;
+      var q = (location.search.match(/[?&]tema=(terang|gelap)/) || [])[1];
+      if (q) t = q === "terang" ? "light" : "dark";
+      if (!t) { try { t = localStorage.getItem("satunama.theme"); } catch (e) {} }
+      if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke konten</a>
+
+  <!-- Bilah atas khusus ponsel: nama layar, menu, satu aksi -->
+  <header class="phonebar">
+    <a class="brand" href="index.html" aria-label="Satu Nama, ke beranda">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="var(--mark)"/><path d="M13.2 9.6 17.4 7h2.6v18h-3.4V11.4l-3.4 2.1z" fill="var(--green-black)"/></svg>
+    </a>
+    <span class="phonebar-title" data-phone-title>Cek nama</span>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" data-menu>Menu</button>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="var(--mark)"/><path d="M13.2 9.6 17.4 7h2.6v18h-3.4V11.4l-3.4 2.1z" fill="var(--green-black)"/></svg>
+        <span class="brand-name">Satu Nama</span>
+      </a>
+
+      <label class="scope">
+        <span class="scope-label">Domisili</span>
+        <select data-city aria-label="Pilih domisili">
+          <option value="jakarta-timur">Jakarta Timur</option>
+          <option value="jakarta-selatan">Jakarta Selatan</option>
+        </select>
+      </label>
+
+      <nav class="nav" aria-label="Langkah">
+        <p class="nav-group">Urus nama</p>
+        <a href="#cek" data-nav="cek"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3.5h12M2 8h12M2 12.5h7"/></svg>Cek nama</a>
+        <a href="#diagnosis" data-nav="diagnosis"><svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>Diagnosis<span class="nav-count" data-count-off hidden></span></a>
+        <a href="#rute" data-nav="rute"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8Z"/><circle cx="8" cy="6.5" r="1.5"/></svg>Rute &amp; peta</a>
+        <a href="#berkas" data-nav="berkas"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5z"/><path d="m6 9 1.5 1.5L10.5 7.5"/></svg>Berkas &amp; progres</a>
+        <p class="nav-group">Awasi layanan</p>
+        <a href="#lapor" data-nav="lapor"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 14.5V2h9l-1.5 3L12 8H3"/></svg>Lapor pengalaman</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z"/></svg>
+          <span data-theme-label>Mode gelap</span>
+        </button>
+        <p>Nama yang kamu ketik diproses di perangkat ini saja dan hilang saat tab ditutup.</p>
+        <p>Prototipe Techcomfest 2027. Bukan situs resmi pemerintah.</p>
+        <a href="index.html">Tentang Satu Nama</a>
+      </div>
+    </aside>
+
+    <main class="canvas" id="main" tabindex="-1">
+
+      <!-- 1 · CEK NAMA -->
+      <section class="view" data-view="cek" aria-labelledby="h-cek">
+        <header class="title-row">
+          <div>
+            <h1 id="h-cek">Cek nama di dokumenmu</h1>
+            <p class="subline">Ketik nama persis seperti tertulis, termasuk spasi. Kosongkan dokumen yang tidak kamu punya.</p>
+          </div>
+          <div class="examples" role="group" aria-label="Isi contoh">
+            <span class="examples-label">Isi contoh</span>
+            <button type="button" class="btn-ghost" data-scenario="a">Salah 1 huruf</button>
+            <button type="button" class="btn-ghost" data-scenario="b">Beda kata</button>
+            <button type="button" class="btn-ghost" data-scenario="c">Ejaan lama</button>
+          </div>
+        </header>
+
+        <div class="grid-5-7">
+          <form class="panel" data-form novalidate>
+            <h2 class="panel-title">Nama di tiap dokumen</h2>
+            <div class="fields" data-fields></div>
+            <div class="field-pair deadline-fields" data-deadline-fields>
+              <label class="field">
+                <span class="field-label">Untuk keperluan <span class="tag">opsional</span></span>
+                <select name="purpose">
+                  <option value="">Pilih</option>
+                  <option>CPNS</option>
+                  <option>Kuliah</option>
+                  <option>Kerja</option>
+                  <option>BPJS</option>
+                  <option>Lainnya</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">Tenggat <span class="tag">opsional</span></span>
+                <input type="date" name="deadline">
+              </label>
+            </div>
+            <p class="fineprint">Akta Kelahiran dipakai sebagai acuan karena menjadi dasar pencatatan nama. Bila tidak ada, acuan pindah ke KK, lalu KTP-el.</p>
+          </form>
+
+          <section class="panel compare" aria-labelledby="h-compare">
+            <div class="panel-head">
+              <h2 class="panel-title" id="h-compare">Huruf demi huruf</h2>
+              <span class="legend"><span class="legend-swatch" aria-hidden="true"></span>berbeda dari acuan</span>
+            </div>
+            <div class="compare-rows" data-compare aria-live="polite"></div>
+            <div class="compare-foot">
+              <p class="tally" data-tally>Isi minimal dua dokumen untuk membandingkan.</p>
+              <a class="btn-primary" href="#diagnosis" data-to-diagnosis aria-disabled="true">Lihat diagnosis</a>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 2 · DIAGNOSIS -->
+      <section class="view" data-view="diagnosis" aria-labelledby="h-diag" hidden>
+        <header class="title-row">
+          <div>
+            <h1 id="h-diag" data-diag-title>Diagnosis</h1>
+            <p class="subline" data-diag-sub></p>
+          </div>
+          <a class="btn-secondary" href="#cek">Ubah nama</a>
+        </header>
+        <div class="grid-7-5">
+          <div class="stack">
+            <section class="panel" data-needs hidden></section>
+            <section class="panel" aria-labelledby="h-perdoc">
+              <h2 class="panel-title" id="h-perdoc">Per dokumen</h2>
+              <ol class="doc-list" data-doc-list></ol>
+              <p class="fineprint">Diagnosis berbasis aturan untuk membantu persiapan, bukan nasihat hukum. Keputusan akhir ada pada petugas instansi.</p>
+            </section>
+          </div>
+          <div class="stack">
+            <section class="panel" aria-labelledby="h-next">
+              <h2 class="panel-title" id="h-next">Langkah berikutnya</h2>
+              <p class="figure" data-next-figure>—</p>
+              <p class="muted" data-next-note></p>
+              <a class="btn-primary block" href="#rute" data-to-route>Lihat rute &amp; peta</a>
+            </section>
+            <section class="panel" aria-labelledby="h-format">
+              <div class="panel-head">
+                <h2 class="panel-title" id="h-format">Format nama acuan</h2>
+                <span class="meta">Permendagri 73/2022</span>
+              </div>
+              <ul class="checks" data-format></ul>
+              <p class="fineprint">Aturan ini berlaku untuk pencatatan nama baru. Dokumen lama yang tidak memenuhinya tetap sah.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · RUTE & PETA -->
+      <section class="view" data-view="rute" aria-labelledby="h-rute" hidden>
+        <header class="title-row">
+          <div>
+            <h1 id="h-rute" data-route-title>Rute</h1>
+            <p class="subline" data-route-sub></p>
+            <p class="deadline" data-deadline hidden></p>
+          </div>
+          <label class="switch" data-mpp-wrap hidden>
+            <input type="checkbox" data-mpp>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>Rute hemat lewat MPP</span>
+          </label>
+        </header>
+        <div class="route-grid">
+          <div class="map-wrap">
+            <div class="map" data-map role="region" aria-label="Peta kantor tujuan"></div>
+          </div>
+          <div class="stack">
+            <section class="panel" aria-labelledby="h-steps">
+              <h2 class="panel-title" id="h-steps">Urutan kunjungan</h2>
+              <ol class="steps" data-steps></ol>
+            </section>
+            <section class="panel office" data-office aria-live="polite"></section>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · BERKAS & PROGRES -->
+      <section class="view" data-view="berkas" aria-labelledby="h-berkas" hidden>
+        <header class="title-row">
+          <div>
+            <h1 id="h-berkas">Berkas &amp; progres</h1>
+            <p class="subline" data-berkas-sub></p>
+          </div>
+          <button class="btn-secondary" type="button" data-print>Cetak checklist</button>
+        </header>
+        <div class="grid-7-5">
+          <div class="stack" data-checklists></div>
+          <div class="stack">
+            <section class="panel" aria-labelledby="h-progress">
+              <h2 class="panel-title" id="h-progress">Progres</h2>
+              <p class="figure" data-progress-figure>0 dari 0</p>
+              <div class="bar" role="progressbar" aria-valuemin="0" data-progress-bar><span></span></div>
+              <p class="muted" data-progress-note></p>
+            </section>
+            <section class="panel" aria-labelledby="h-letter">
+              <div class="panel-head">
+                <h2 class="panel-title" id="h-letter">Draf surat permohonan</h2>
+                <select data-letter-office aria-label="Pilih kantor untuk surat"></select>
+              </div>
+              <textarea class="letter" data-letter rows="14" aria-label="Isi draf surat"></textarea>
+              <div class="row-actions">
+                <button class="btn-primary" type="button" data-copy-letter>Salin surat</button>
+                <span class="stamp" data-letter-stamp aria-live="polite"></span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · LAPOR -->
+      <section class="view" data-view="lapor" aria-labelledby="h-lapor" hidden>
+        <header class="title-row">
+          <div>
+            <h1 id="h-lapor">Lapor pengalaman layanan</h1>
+            <p class="subline">Tanpa nama, tanpa akun. Laporanmu ikut menghitung indeks kantor di peta.</p>
+          </div>
+        </header>
+        <div class="grid-7-5">
+          <form class="panel" data-report-form>
+            <h2 class="panel-title">Apa yang terjadi?</h2>
+            <label class="field">
+              <span class="field-label">Kantor</span>
+              <select name="office" data-report-office required></select>
+            </label>
+            <fieldset class="field">
+              <legend class="field-label">Jenis pengalaman</legend>
+              <div class="choice-row">
+                <label class="choice"><input type="radio" name="cat" value="pungli" required> Diminta bayar di luar tarif</label>
+                <label class="choice"><input type="radio" name="cat" value="lambat"> Lebih lama dari janji</label>
+                <label class="choice"><input type="radio" name="cat" value="baik"> Layanan baik</label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend class="field-label">Layanan yang diurus</legend>
+              <div class="chip-row">
+                <label class="chip"><input type="radio" name="service" value="Pembetulan KTP-el" required> KTP-el</label>
+                <label class="chip"><input type="radio" name="service" value="Pembetulan Kartu Keluarga"> KK</label>
+                <label class="chip"><input type="radio" name="service" value="Pembetulan Akta Kelahiran"> Akta</label>
+                <label class="chip"><input type="radio" name="service" value="Surat keterangan ijazah"> Ijazah</label>
+                <label class="chip"><input type="radio" name="service" value="Perubahan data BPJS"> BPJS</label>
+                <label class="chip"><input type="radio" name="service" value="Permohonan ganti nama"> Ganti nama</label>
+              </div>
+            </fieldset>
+            <fieldset class="field" data-amount-wrap hidden>
+              <legend class="field-label">Berapa yang diminta?</legend>
+              <div class="chip-row">
+                <label class="chip"><input type="radio" name="amount" value="kurang dari Rp 50.000"> &lt; Rp 50 rb</label>
+                <label class="chip"><input type="radio" name="amount" value="Rp 50.000–150.000"> Rp 50–150 rb</label>
+                <label class="chip"><input type="radio" name="amount" value="Rp 150.000–500.000"> Rp 150–500 rb</label>
+                <label class="chip"><input type="radio" name="amount" value="lebih dari Rp 500.000"> &gt; Rp 500 rb</label>
+              </div>
+            </fieldset>
+            <div class="field-pair">
+              <label class="field">
+                <span class="field-label">Bulan kunjungan</span>
+                <input type="month" name="month" required>
+              </label>
+              <label class="field">
+                <span class="field-label">Lama proses (hari kerja)</span>
+                <input type="number" name="days" min="0" max="365" inputmode="numeric" required>
+              </label>
+            </div>
+            <p class="info">Tidak ada kolom nama petugas atau cerita bebas. Laporan tetap objektif, pelapor terlindungi, dan tidak ada risiko fitnah. Satu laporan per kantor per hari.</p>
+            <p class="error" data-report-error role="alert" hidden></p>
+            <button class="btn-primary" type="submit">Kirim laporan anonim</button>
+          </form>
+
+          <div class="stack">
+            <section class="panel" aria-labelledby="h-index">
+              <div class="panel-head">
+                <h2 class="panel-title" id="h-index">Indeks kantor ini</h2>
+                <span class="meta">data simulasi</span>
+              </div>
+              <div data-report-index></div>
+            </section>
+            <section class="panel" aria-labelledby="h-sp4n">
+              <h2 class="panel-title" id="h-sp4n">Draf untuk SP4N-LAPOR!</h2>
+              <p class="muted">Untuk tindak lanjut resmi, salin draf ini ke kanal pengaduan nasional. Kamu boleh menambah detail di sini; draf tidak disimpan Satu Nama.</p>
+              <textarea class="letter" data-sp4n rows="9" aria-label="Draf pengaduan"></textarea>
+              <div class="row-actions">
+                <button class="btn-primary" type="button" data-copy-sp4n>Salin draf</button>
+                <a class="btn-secondary" href="https://www.lapor.go.id" target="_blank" rel="noopener">Buka lapor.go.id</a>
+                <span class="stamp" data-sp4n-stamp aria-live="polite"></span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
+  <script src="js/rules.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

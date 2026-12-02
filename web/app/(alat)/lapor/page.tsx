@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { PageTransition } from "@/components/motion/PageTransition";
+import { LaporHalaman } from "@/features/lapor/LaporHalaman";
+
+export const metadata: Metadata = { title: "Lapor pengalaman" };
+
+export default function LaporPage() {
+  return (
+    <PageTransition>
+      <main id="isi" tabIndex={-1} className="outline-none">
+        <h1 className="sr-only">Lapor pengalaman di kantor layanan, tanpa nama</h1>
+        <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+          <LaporHalaman />
+        </Suspense>
+      </main>
+    </PageTransition>
+  );
+}

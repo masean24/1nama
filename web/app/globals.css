@@ -1,0 +1,390 @@
+@import "tailwindcss";
+
+/*
+ * Token warna Satu Nama (plan/05 §2). Nilai mentah hidup di --c-*; Tailwind membaca lewat @theme inline.
+ * Tema dipilih oleh atribut data-tema="terang|gelap" di <html>, dipasang skrip sebelum halaman dilukis.
+ */
+:root,
+[data-tema="terang"] {
+  --c-bg: #f7fbfd;
+  --c-panel: #ffffff;
+  --c-panel-2: #eef5f9;
+  --c-line: #d6e6ef;
+  --c-text: #2a3e4b;
+  --c-muted: #587282;
+  --c-steel: #7fa6b8;
+  --c-accent: #f6d46b;
+  --c-on-accent: #16222a;
+  --c-accent-text: #8a5d12;
+  --c-ok: #2a7354;
+  --c-ok-soft: #e3f1ea;
+  --c-warn: #8a5d12;
+  --c-warn-soft: #f7eedc;
+  --c-bad: #b04a3e;
+  --c-brand-soft: #d6e6ef;
+  --c-brand-strong: #1d2c36;
+  --c-on-photo: #f7fbfd;
+  --c-on-photo-muted: #c9d8e0;
+  --c-court: #5b4b8a;
+  --c-court-soft: #ece8f6;
+  --c-court-text: #4b3d78;
+  --c-band: #f6d46b;
+  --c-on-band: #16222a;
+  --c-paper: #fffcf3;
+  --c-paper-ink: #16222a;
+  --c-band-card: #f9e6ad;
+  --peep-fill: var(--c-bg);
+  color-scheme: light;
+}
+
+[data-tema="gelap"] {
+  --c-bg: #121d24;
+  --c-panel: #1a2832;
+  --c-panel-2: #22333f;
+  --c-line: #2e4150;
+  --c-text: #f7fbfd;
+  --c-muted: #a8beca;
+  --c-steel: #7fa6b8;
+  --c-accent: #f6d46b;
+  --c-on-accent: #16222a;
+  --c-accent-text: #f6d46b;
+  --c-ok: #6fd1a5;
+  --c-ok-soft: #173a2e;
+  --c-warn: #f2c66b;
+  --c-warn-soft: #3a2f14;
+  --c-bad: #f28b7e;
+  --c-brand-soft: #22333f;
+  --c-brand-strong: #f7fbfd;
+  --c-court: #8f7fd0;
+  --c-court-soft: #2c2640;
+  --c-court-text: #c9bdf0;
+  --c-band: #2b2716;
+  --c-on-band: #f7fbfd;
+  --c-paper: #fffcf3;
+  --c-paper-ink: #16222a;
+  --c-band-card: #3a3418;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-panel: var(--c-panel);
+  --color-panel-2: var(--c-panel-2);
+  --color-line: var(--c-line);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-steel: var(--c-steel);
+  --color-accent: var(--c-accent);
+  --color-on-accent: var(--c-on-accent);
+  --color-accent-text: var(--c-accent-text);
+  --color-ok: var(--c-ok);
+  --color-ok-soft: var(--c-ok-soft);
+  --color-warn: var(--c-warn);
+  --color-warn-soft: var(--c-warn-soft);
+  --color-bad: var(--c-bad);
+  --color-brand-soft: var(--c-brand-soft);
+  --color-brand-strong: var(--c-brand-strong);
+  --color-on-photo: var(--c-on-photo);
+  --color-on-photo-muted: var(--c-on-photo-muted);
+  --color-court: var(--c-court);
+  --color-court-soft: var(--c-court-soft);
+  --color-court-text: var(--c-court-text);
+  --color-band: var(--c-band);
+  --color-on-band: var(--c-on-band);
+  --color-paper: var(--c-paper);
+  --color-paper-ink: var(--c-paper-ink);
+  --color-band-card: var(--c-band-card);
+
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jb), ui-monospace, monospace;
+
+  --radius-card: 16px;
+  --radius-cell: 8px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-pin: 0 2px 4px rgb(42 62 75 / 0.2);
+  --shadow-card: 0 1px 2px rgb(42 62 75 / 0.06), 0 8px 24px rgb(42 62 75 / 0.08);
+  --shadow-sn: 0 10px 30px -8px rgb(29 44 54 / 0.6);
+  --shadow-accent: 0 6px 18px -6px rgb(246 212 107 / 0.9);
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  html {
+    background: var(--c-bg);
+    color: var(--c-text);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--c-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  [data-tema="terang"] :focus-visible {
+    outline-color: var(--c-text);
+  }
+  ::selection {
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+}
+
+/* Lenis: gulir halus. Dimatikan sepenuhnya bila gerak dikurangi (lihat SmoothScroll). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ---------- Transisi antarhalaman (React <ViewTransition>, plan/05 §7) ---------- */
+
+::view-transition {
+  pointer-events: none;
+}
+
+/* Header tetap di tempat; isinya berganti dengan pudar singkat. */
+::view-transition-group(site-header) {
+  animation-duration: 260ms;
+  z-index: 100;
+}
+
+/* Elemen bersama (logo, judul, komparator, langkah aktif) memakai pegas yang sama. */
+::view-transition-group(*) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-slide-x {
+  from {
+    translate: var(--vt-from, 0) 0;
+  }
+  to {
+    translate: var(--vt-to, 0) 0;
+  }
+}
+@keyframes vt-rise {
+  from {
+    translate: 0 28px;
+    opacity: 0;
+  }
+}
+@keyframes vt-sink {
+  to {
+    translate: 0 -16px;
+    opacity: 0;
+  }
+}
+
+/* Maju di alur /cek: halaman lama bergeser ke kiri, halaman baru datang dari kanan. */
+::view-transition-old(.nav-forward) {
+  --vt-to: -64px;
+  animation: 200ms ease-in both vt-fade-out, 420ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-x;
+}
+::view-transition-new(.nav-forward) {
+  --vt-from: 96px;
+  animation: 380ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in, 520ms 40ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-x;
+}
+::view-transition-old(.nav-back) {
+  --vt-to: 64px;
+  animation: 200ms ease-in both vt-fade-out, 420ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-x;
+}
+::view-transition-new(.nav-back) {
+  --vt-from: -96px;
+  animation: 380ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in, 520ms 40ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-x;
+}
+
+/* Pindah antarbagian situs (menu): halaman lama tenggelam, halaman baru naik. */
+::view-transition-old(.page-out) {
+  animation: 220ms ease-in both vt-sink;
+}
+::view-transition-new(.page-in) {
+  animation: 560ms 100ms cubic-bezier(0.22, 1, 0.36, 1) both vt-rise;
+}
+
+/* Konten yang menunggu data muncul dari bawah. */
+::view-transition-new(.slide-up) {
+  animation: 420ms cubic-bezier(0.22, 1, 0.36, 1) both vt-rise;
+}
+::view-transition-old(.slide-down) {
+  animation: 160ms ease-in both vt-fade-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ---------- Utilitas kecil ---------- */
+
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page-gutter {
+  padding-inline: 16px;
+}
+@media (min-width: 768px) {
+  .page-gutter {
+    padding-inline: 32px;
+  }
+}
+@media (min-width: 1280px) {
+  .page-gutter {
+    padding-inline: 56px;
+  }
+}
+.page-max {
+  max-width: 1168px;
+  margin-inline: auto;
+}
+
+.text-display {
+  font-size: clamp(40px, 6.2vw, 66px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+}
+.text-section {
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+}
+
+/* Stabilo kuning di bawah judul hero; lebarnya dianimasikan dengan scaleX. */
+.stabilo {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.stabilo::before {
+  content: "";
+  position: absolute;
+  inset: 52% -0.04em 4% -0.04em;
+  background: var(--c-accent);
+  z-index: -1;
+  transform-origin: left center;
+  transform: scaleX(var(--stabilo, 1));
+}
+
+/* Marquee nama dokumen. Berhenti saat diarahkan atau difokus. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Kerumunan: tiap figur bergoyang 2.5 px dalam putaran 10 detik. */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+.peep-bob {
+  animation: bob 10s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: caret 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .peep-bob,
+  .caret {
+    animation: none !important;
+  }
+}
+
+@media print {
+  [data-no-print] {
+    display: none !important;
+  }
+}
+
+/* ---------- Beranda: masuk awal (CSS, jalan tanpa JavaScript) ---------- */
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes hero-stabilo {
+  from {
+    transform: scaleX(0);
+  }
+}
+.hero-in {
+  animation: hero-rise 0.9s var(--d, 0s) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-in .stabilo::before {
+  animation: hero-stabilo 0.7s 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero-in .stabilo::before {
+    animation: none;
+  }
+}
+
+/* Garis benang antarseksi: digambar GSAP saat digulir; tanpa JS tampil penuh. */
+.seg-line {
+  transform-origin: top;
+}
+
+/* Di tema gelap teks hero terang; stabilo diredupkan agar huruf putih di atasnya tetap terbaca. */
+[data-tema="gelap"] .stabilo::before {
+  opacity: 0.45;
+}
