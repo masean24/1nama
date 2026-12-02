@@ -307,7 +307,7 @@ function CatatanData({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>
       <Chip tone="simulasi">Data simulasi</Chip>
-      <Link href="/tentang" className="text-[13px] text-accent-text underline underline-offset-4">
+      <Link href="/tentang#metodologi" className="text-[13px] text-accent-text underline underline-offset-4">
         Cara hitung di Tentang &amp; Sumber
       </Link>
     </div>
