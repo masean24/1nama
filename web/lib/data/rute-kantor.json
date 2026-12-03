@@ -1,8 +1,28 @@
 {
   "sumber": "OSRM (router.project-osrm.org), data © kontributor OpenStreetMap, profil mobil",
-  "dibuat": "2026-12-02",
+  "dibuat": "2026-12-03",
   "catatan": "Kunci 'a|b' dengan a < b; arah sebaliknya memakai garis yang sama dibalik. Garis: polyline terenkode presisi 5.",
   "rute": {
+    "jakarta-selatan-mpp|jakarta-timur-bpjs": {
+      "jarakM": 6677,
+      "durasiS": 481,
+      "garis": "fq~d@{l`kSKcA[BC@C?CAAAAC?IAE`Cc@x@IZCbBGvB?H?BoB@gA?E?EDEf@ADFDN?RA`@E|ACRCTCRSbBOdAQ|@SjAWrAMp@YtA_@bBEPGXMRC@A?]IAA?C@Ud@yB@A`@gBBOLm@DYJm@Ha@?AF]RgAH_@F]FOVy@BYFu@@s@BiBC}BOeCEq@G{@Qw@A[QkCWwE?GAI]sF?KAC?WC]?KASAa@ASGy@Co@?]OeBACE_@AWCeA?CAMA{AAG?IAM?K?EAYGoAKgBA]AQAYEmACUIw@QaAACKe@EUEOCOACEOEICII]GUIUsAiDGUEQEMAKAMEo@Am@?u@?w@?c@?O?s@?G?K?_A@w@D_A@]HwCBoA@a@NiADMHYLk@JYDQLe@BONu@DYL_Ad@uCVcBHe@f@uDF_@BKHk@Jo@HWFW?AV{AJm@Jy@Hw@LqA?Y?oB?mDEcDAq@WqDK}@K}@Aq@K_EMUCy@AKAQAYAUEgB?IAUIs@YiCKiAG}@Iq@Io@CGECECGAMAAGAMMLIBGBE@sARmAVu@L{@NKBmATi@LqCj@OqFK{F?K`BB^?T?p@AX?hA@N@r@BX@VFpAh@j@XfA`@NBD?V@z@`@v@\\ZJZDC]Ai@EcAG{A?s@EsB"
+    },
+    "jakarta-selatan-mpp|jakarta-timur-dukcapil": {
+      "jarakM": 17316,
+      "durasiS": 1117,
+      "garis": "fq~d@{l`kSKcA[BC@C?CAAAAC?IAE`Cc@x@IZCbBGvB?H?BoB@gA?E?EDEf@ADFDN?RA`@E|ACRCTCRSbBOdAQ|@SjAWrAMp@YtA_@bBEPGXMRC@A?]IAA?C@Ud@yB@A`@gBBOLm@DYJm@Ha@?AF]RgAH_@F]FOVy@BYFu@@s@BiBC}BOeCEq@G{@Qw@A[QkCWwE?GAI]sF?KAC?WC]?KASAa@ASGy@Co@?]OeBACE_@AWCeA?CAMA{AAG?IAM?K?EAYGoAKgBA]AQAYEmACUIw@QaAACKe@EUEOCOACEOEICII]GUIUsAiDGUEQEMAKAMEo@Am@?u@?w@?c@?O?s@?G?K?_A@w@D_A@]HwCBoA@a@NiADMHYLk@JYDQLe@BONu@DYL_Ad@uCVcBHe@f@uDF_@BKHk@Jo@HWFW?AV{AJm@Jy@Hw@LqA?Y?oB?mDEcDAq@WqDK}@K}@Aq@K_EI{CImCGk@]sCE]U}CGm@Cs@Cu@?qBN_I?oBEaBCoACe@Eu@AIIyA?{@Bu@?K@c@@c@BYBK??L_AHq@B]@e@Ae@Co@OkAI[OQQIYCI@mAFS@{@FE?y@HMASIE?I?yERyDHq@@{CBaBBq@HA?UBy@Ds@BQ@_@BWFKFg@^_@\\eAdAKLKJQPGDGDOH[B[D_@@kCByA@I?E?G?I?AM?MGq@EcAAe@A{BG}C?MASAIAI?OAMYcKCq@KqDQiHEmBIwDAa@E{AEqAAe@Aa@Ec@A}@KmDAWAYEuA?_@EgACeAC}AAS?a@Aa@AOAQAa@?_@CYEm@Gk@M{@Q{@I[[{Aa@mBG_@CIQcAESCSKu@Cc@Cc@Ac@Cy@Ay@@{@Bq@@_BAkD?YBm@?w@D_F@eABwB@kA@iAF{B@g@Bq@@m@@wDA_@?EAO?IByC@mA?yB?K@M?G@mB@mG?M@o@@aB?]BcEJaBLuB@W?AFeA\\sFFu@`@kG@M@[LsBHiAFoABST_DXkEPsC`@wGJuAPuCB_@RmDDg@Bc@LyBHiA@YReDBSLaBFiA@W`@{FBc@Fy@J}ADo@@OBm@@E@W@IHaBDa@?CBOFe@NmC@KBe@LaCBYHaCXeFJ{ABUXwEDi@Bu@?IDeABo@VsEFiAT_DBk@JmAPiBPoAJaBr@_LFqAMu@Ke@Yg@KQECg@e@c@Ua@OuAOu@CqBEuBEw@AUAkBCm@CeBGe@EW?UAQ?_@CKAIAIIIKCI?Q@W?S?W?A?k@?O@{@?k@?A?k@?I@_@?uB?C@oA@qBBqB@wC@cA@]Ak@?W?[?G?E?]AWIk@SoAGWU{AUwAEMAAKSKUa@w@ACSUWq@O[SSWUUY??][m@i@SQ[[QMAKAG?M@I??@KDQ@EXKZMTKVKXMDALGHAH?L???F@D@NFFFNNVl@Th@N`@DH?@@F???@?D?FA@?BCJ?@MZCHENA@AFCLCL?@?B?J???B?J@DBF@DDL@?BFd@bADFTn@BFDP@?FVNp@Ln@H`@TtAHd@Fh@@BFp@@F@X?B?f@X?\\??N?D?h@?J?XE`D"
+    },
+    "jakarta-selatan-mpp|jakarta-timur-pn": {
+      "jarakM": 15377,
+      "durasiS": 942,
+      "garis": "fq~d@{l`kSKcA[BC@C?CAAAAC?IAE`Cc@x@IZCbBGvB?H?BoB@gA?E?EDEf@ADFDN?RA`@E|ACRCTCRSbBOdAQ|@SjAWrAMp@YtA_@bBEPGXMRC@A?]IAA?C@Ud@yB@A`@gBBOLm@DYJm@Ha@?AF]RgAH_@F]FOVy@BYFu@@s@BiBC}BOeCEq@G{@Qw@A[QkCWwE?GAI]sF?KAC?WC]?KASAa@ASGy@Co@?]OeBACE_@AWCeA?CAMA{AAG?IAM?K?EAYGoAKgBA]AQAYEmACUIw@QaAACKe@EUEOCOACEOEICII]GUIUsAiDGUEQEMAKAMEo@Am@?u@?w@?c@?O?s@?G?K?_A@w@D_A@]HwCBoA@a@NiADMHYLk@JYDQLe@BONu@DYL_Ad@uCVcBHe@f@uDF_@BKHk@Jo@HWFW?AV{AJm@Jy@Hw@LqA?Y?oB?mDEcDAq@WqDK}@K}@Aq@K_EI{CImCGk@]sCE]U}CGm@Cs@Cu@?qBN_I?oBEaBCoACe@Eu@AIIyA?{@Bu@?K@c@@c@BYBK??L_AHq@B]@e@Ae@Co@OkAI[OQQIYCI@mAFS@{@FE?y@HMASIE?I?yERyDHq@@{CBaBBq@HA?UBy@Ds@BQ@_@BWFKFg@^_@\\eAdAKLKJQPGDGDOH[B[D_@@kCByA@I?E?G?I?AM?MGq@EcAAe@A{BG}C?MASAIAI?OAMYcKCq@KqDQiHEmBIwDAa@E{AEqAAe@Aa@Ec@A}@KmDAWAYEuA?_@EgACeAC}AAS?a@Aa@AOAQAa@?_@CYEm@Gk@M{@Q{@I[[{Aa@mBG_@CIQcAESCSKu@Cc@Cc@Ac@Cy@Ay@@{@Bq@@_BAkD?YBm@?w@D_F@eABwB@kA@iAF{B@g@Bq@@m@@wDA_@?EAO?IByC@mA?yB?K@M?G@mB@mG?M@o@@aB?]BcEJaBLuB@W?AFeA\\sFFu@`@kG@M@[LsBHiAFoABST_DXkEPsC`@wGJuAPuCB_@RmDDg@Bc@LyBHiA@YReDBSLaBFiA@W`@{FBc@Fy@J}ADo@@OBm@@E@W@IHaBDa@?CBOFe@NmC@KBe@LaCBYHaCXeFJ{ABUXwEDi@Bu@?IDeABo@VsEFiAT_DBk@JmAPiBPoAJaBr@_LFqAMu@Ke@Yg@KQECg@e@c@Ua@OuAOu@CqBEuBEw@AUAkBCm@CeBGe@EW?UAQ?_@CKAIAO@C?WD}AVQBuAPWH"
+    },
+    "jakarta-selatan-mpp|jakarta-timur-sekolah": {
+      "jarakM": 7610,
+      "durasiS": 488,
+      "garis": "fq~d@{l`kSKcA[BC@C?CAAAAC?IAE`Cc@x@IZCbBGvB?H?BoB@gA?E?EDEf@ADFDN?RA`@E|ACRCTCRSbBOdAQ|@SjAWrAMp@YtA_@bBEPGXMRC@A?]IAA?C@Ud@yB@A`@gBBOLm@DYJm@Ha@?AF]RgAH_@F]FOVy@BYFu@@s@BiBC}BOeCEq@G{@Qw@A[QkCWwE?GAI]sF?KAC?WC]?KASAa@ASGy@Co@?]OeBACE_@AWCeA?CAMA{AAG?IAM?K?EAYGoAKgBA]AQAYEmACUIw@QaAACKe@EUEOCOACEOEICII]GUIUsAiDGUEQEMAKAMEo@Am@?u@?w@?c@?O?s@?G?K?_A@w@D_A@]HwCBoA@a@NiADMHYLk@JYDQLe@BONu@DYL_Ad@uCVcBHe@f@uDF_@BKHk@Jo@HWFW?AV{AJm@Jy@Hw@LqA?Y?oB?mDEcDAq@WqDK}@K}@Aq@K_EMUCy@AKAQAYAUEgB?IAUIs@YiCKiAG}@Iq@Io@CGECECGAMAGB{Bd@mAXg@HC@C@w@P_Cb@QD_@Hu@No@Pi@LOFi@Rq@VGBIBGBkA`@q@VKDy@XKDE@IB_AXaB^IBkAJgAJk@DO@s@DaBFU@YBUFA@cAr@oAxAc@h@ABKLCBi@j@aAhA}@v@OJWLkBt@OHMBOMEGCM?AAKBO@[`@iA?CB[ZkAt@wBVs@J[pAuDFQFMBKr@sBr@iBPk@Rm@HYH_@@_@EiAO_D]gFAa@"
+    },
     "jakarta-timur-bpjs|jakarta-timur-dukcapil": {
       "jarakM": 12529,
       "durasiS": 847,
@@ -82,6 +102,156 @@
       "jarakM": 4251,
       "durasiS": 402,
       "garis": "rvje@ok~jSUnB?FE`@C`@ABKpAKfA???BIAiAKmAKc@ESCYEk@GiBQUCk@Gg@GcFg@UCg@GA?]EcAK[EIA]EMAu@IC?IAE?cAMs@GMrF?v@Ax@?P?tA?^AlB?XC`BEl@CXG\\Kn@ETEFEDGBG@I?s@K?JANEb@IjAEZGl@ShBE^S~AMbAS`BANADKbAOjBKtACh@Eb@AD?DCt@GdBAXALCr@?HAt@EdB?H?^MEg@Oi@Iq@K_@BYAkAIeDIE?_F[OAu@CuDK[AoBEKA_B@mC@U?uCFsBBgDFeDDk@B{@@sBDsFJC?I?M@oA@s@@{BB?E?I?E?QAQ@o@e@Ce@CSAOAe@CKA{AI{@Ec@Am@EO@s@?{ACA_@GiA?CUyBAEC?i@BCCCE?CAQ"
+    },
+    "jakarta-pusat-bpjs|jakarta-pusat-dukcapil": {
+      "jarakM": 6658,
+      "durasiS": 481,
+      "garis": "xizd@mhdkSQj@`BtC@@LRBDBDDLDL@LDN@P@L@N?VAZAXA`@CZMdBCTQxBYvC?TBNBDBHDFFHRPzBdBNHDDHFDJCNGTIXYP{BvAgAr@cAp@IDgDnBMHC@LXZz@FPJXH^@BJd@@DBPJn@Hn@LlA?PEx@AJOnBYlDi@pGALCVEp@UBUB}ATq@H_@DOBK@wEf@c@DE@G?G@SBs@FgFd@SBI?YBI?Y@oADI?G?uADO@k@D_AJA?_@Fs@JWDcAPG@yBXq@FiBNgBFG@eACeB@Q?c@?c@?M?U?gCBS@yBBc@Ak@A[?KA{@EUA[CGAa@Ci@Co@CYAOA_@A}@@U@_@JWHIDg@VSLe@Vy@f@QLSJSNMFc@TEB}@d@CBA?MHs@^[Po@\\]RULg@XWNC@SDYVGJIJGPWv@MNILA@MNWVWRKHMFa@Ta@P_@LUHKBcEdAKBKDuDx@c@HE@GBE?cAR}@NkAVUDmBb@qAXcB\\[F]DG?G@YD_APaARWD_BZ_@JMBUDE@SDI@u@NWFi@J[HENMb@GRAH[hAIPILKHMFMDM@I@SAMA}@O{@MQAMAK@KBIDGFKLGJEJCJALANAfE?p@?d@?~@?HCdG?V?bI?h@Cf@G^Q~@AP?LC`@ANCf@CLAJBvA@VDNFHJBL?PChAOt@KZCH@T?f@D\\F\\DTFCJENc@rB_AzDELVH\\HLB@@ADAFAFENCNMj@Ml@rARF@BFER"
+    },
+    "jakarta-pusat-bpjs|jakarta-pusat-pn": {
+      "jarakM": 6422,
+      "durasiS": 428,
+      "garis": "xizd@mhdkSQj@`BtC@@LRBDBDDLDL@LDN@P@L@N?VAZAXA`@CZMdBCTQxBYvC?TBNC@E@E?EANeBBO@SJ_APiCNcBBg@@g@@S?Q?QAOAOAKCKEMEKKOU_@U]e@y@U_@Uc@MWCIWo@_@y@GMe@w@k@u@IEKKSQYYwAgBIMKK[_@qA_BMIIEIAG?OFw@|@OPm@r@A@}@`A_@`@o@t@OPONUTs@t@C@OP_@XKHEDONONiAhAg@b@g@`@o@b@qAr@OFKDkAd@]N}B|@oAf@q@Xc@Pw@Z[LMFo@XGBg@T_@NsB`Am@Z[Ng@RWJGBc@RUJwAn@u@Zo@V{@`@u@^KFE@mAl@e@Tq@ZGDOFkB~@eAh@a@R{@b@KDuAn@q@X[Nc@PC@wAt@WLm@Xc@VKDSJWNo@\\SLw@`@_@RULUHg@RKBKBQFG@i@HIBE?u@JG@UBmCXiAX}B^s@LkBXcBRs@L_@DE@K@KBE@IBIOKQS]AACCSYKOk@k@k@{@KOGGIIUW{@q@o@i@WSOPOHQHMDE@k@LOBMBaANWFq@Hk@JI@QBcAPOB_@B{@B_@@{@DE?C?I?[@g@Bm@B}@By@BQ@K@kADq@BI?C?w@D{ADK?yCFO@aCBK@mADI@IBKBC@q@R[JIBKB]JSFA?IBE@KDa@J{A`@]Js@RUFkBh@E@QDkD`AC?uDdAaAVYHcAXWHSFODE@i@NMDa@LUH}Ab@o@Pg@L}@XMBEBkA\\eAZE@c@LBHFP?@A@o@P"
+    },
+    "jakarta-pusat-bpjs|jakarta-pusat-sekolah": {
+      "jarakM": 6759,
+      "durasiS": 504,
+      "garis": "xizd@mhdkSQj@`BtC@@LRBDBDDLDL@LDN@P@L@N?VAZAXA`@CZMdBCTQxBYvC?TBNBDBHDFFHRPzBdBNHDDHFDJCNGTIXYP{BvAgAr@cAp@IDgDnBMHC@LXZz@FPJXH^@BJd@@DBPJn@Hn@LlA?PEx@AJOnBYlDi@pGALCVEp@UBUB}ATq@H_@DOBK@wEf@c@DE@G?G@SBs@FgFd@SBI?YBI?Y@oADI?G?uADO@k@D_AJA?_@Fs@JWDcAPG@yBXq@FiBNgBFG@eACeB@Q?c@?c@?M?U?gCBS@yBBc@Ak@A[?KA{@EUA[CGAa@Ci@Co@CYAOA_@A}@@U@_@JWHIDg@VSLe@Vy@f@QLSJSNMFc@TEB}@d@CBA?MHs@^[Po@\\]RULg@XWNC@SDYVGJIJGPWv@MNILA@MNWVWRKHMFa@Ta@P_@LUHKBcEdAKBKDuDx@c@HE@GBE?cAR}@NkAVUDmBb@qAXcB\\[F]DG?G@YD_APaARWD_BZ_@JMBUDE@SDI@u@NWFi@J[HENMb@GRAH[hAIPILKHMFMDM@I@SAMA}@O{@MQAMAK@KBIDGFKLGJEJCJALANAfE?p@?d@?~@?HCdG?V?bI?h@Cf@G^Q~@AP?LC`@ANCf@CLAJBvA@VDNFHJBL?PChAOt@KZCH@T?f@D\\F\\DTFCJENc@rB_AzDELVH\\HLB@@ADAFAFENJBb@J^JVFtB^@@@B?@?Bm@`D"
+    },
+    "jakarta-pusat-bpjs|jakarta-selatan-mpp": {
+      "jarakM": 6592,
+      "durasiS": 455,
+      "garis": "xizd@mhdkSQj@`BtC@@LRBDBDDLDL@LDN@P@L@N?VAZAXA`@CZMdBCTQxBYvC?TBNBDBHDFFHRPzBdBNHDDHFDJCNGTIXYP{BvAgAr@cAp@IDgDnBMHC@LXZz@FPJXH^@BJd@@DBPJn@Hn@LlA?PEx@AJOnBYlDi@pGALCVEp@Eb@]lFIjA[lEg@pHAN@JBTCZ?TG~@SpAE\\GNEPQvBGp@YrDi@|HANXBlBNf@Dn@DF?b@@lA@zADh@BvBJ~B@lCBL?XATAFA\\GB?`@MFE\\MNIv@c@NIPId@[tA{@jAk@bAc@zAk@~By@l@S|@Yb@Kl@Mf@IdAOdAKn@EpAGf@CVAfAA|ACn@?p@@\\?l@@DAR@r@?\\A\\?t@CLAz@CN?t@Cd@AFA`@APAt@CTApBIXAfACb@Cb@C`AG|ASb@GdAMDApAQnAUt@QjAUNE`AWTGpBs@\\MRGRGZIRETE\\GpAUb@GTENCJCXEt@KZGXEDALADAt@KrASVCbAQXCLC`@C\\APAT?l@C@L?T?NiBDs@Fe@D]D_C\\eAPaANgDh@QBgAPWDq@PAF?L\\dBXvAJChBa@j@Kp@MxAQz@OFA|@MREZE@D?H@B@@B@B?BAZCJbA"
+    },
+    "jakarta-pusat-dukcapil|jakarta-pusat-pn": {
+      "jarakM": 3751,
+      "durasiS": 313,
+      "garis": "xttd@o`~jSDSCGGAsASLm@Lk@BODO@G@GAAk@KWIOE@GBMlAoFP}@DQ[G_@Gc@EUAI?YBu@JSBk@H]DE@mANK@QBc@De@FI@eBVe@Fk@Fs@F_AJ_ALaC^ODE?IBE@GBSFAAMIMIKEOMIGGQCQAQ@]DcA@u@A}AGkACUQiCGeAK}DCg@?u@?Y?ODu@@MJaAFa@Fm@BKLgADYVcC@IBSFg@D[NiAJs@VaBZcBH_A@]Ag@E[C[Mq@?EIc@G_@KUKO_@q@OSKQKWWi@c@cA_@y@AAQ_@eA{Bk@wAEIQc@i@eAMUQ]aAoBg@aAsByDSa@_AoBg@aAACACUc@ACISCGCGGKAKScAuAeHACOIE@i@NMDa@LUH}Ab@o@Pg@L}@XMBEBkA\\eAZE@c@LBHFP?@A@o@P"
+    },
+    "jakarta-pusat-dukcapil|jakarta-pusat-sekolah": {
+      "jarakM": 231,
+      "durasiS": 56,
+      "garis": "xttd@o`~jSAHIVED]~AAF?@?@@@D@|Bh@@?@?@A@ADWVoA"
+    },
+    "jakarta-pusat-dukcapil|jakarta-selatan-mpp": {
+      "jarakM": 7743,
+      "durasiS": 536,
+      "garis": "xttd@o`~jSDSCGGAsASLm@Lk@BODO@G@GAAk@KWIOE@GBMlAoFP}@DQBMTFH@l@Lv@THJb@LLDRFJB~@XXJ`@LPHj@T\\NHBXLTJJD`A^RHH?D@zAr@FLRJRJn@\\JDd@VDBNFNHZPPHbAf@n@\\LHh@VDBfAh@h@VXLL@`B|@B@dBx@FL\\Pz@h@jAj@f@RRFv@`@NHLFDB@@NHLFBBB@HBPJTJDDVJLH`@RPHLFNHXNPHNJj@VTLB@B@LFl@\\NFRJLFRHJFRDHBRFLBLBD@P@L?LCLINMFCr@q@PIRGRGZEnAC`@?`@?^?R?X?L@D?x@@~BPB@P?b@BD?D?xALN@p@FfBPpALd@P`BPNB@?ZD\\D\\Dl@HJ@J@~ARL@d@F\\Fn@Jr@FpAJxBJd@@L?X@b@@bABT?t@B`@?zEFr@@V?R@\\?p@@H?V?N@J?XELEPAREd@QrBw@pFyAnA[dAUdAUhAStGgAf@Ib@Mj@Mv@Mz@Or@Ir@MXEjAOXEFA|AWrAU^IXGXGXIx@WJElA_@d@MlASp@If@EtBUXCZCNALGLCRC`@?~@A^?N?f@?~@?V@vBBzA?t@Ar@C`@E|Fy@n@KfAOxAUpASbAQn@Qr@Qr@Sl@O`AWlCkA|AWREd@Ib@Ip@Mb@Of@SPIZOFCf@W\\Qh@YBA|@_@^Ox@Y@ARIPGTKZQn@e@X[t@aAf@m@DKDEXs@\\iAH[Je@FW^}APu@FU~@gEPw@TeAViA@GZoADSReA\\cBLk@Li@FYFYFYd@yB@A`@gBBOLm@DYJm@Ha@?AF]RgAH_@F]@QTiBI?wB?cBF[By@HaCb@@D?H@B@@B@B?BAZCJbA"
+    },
+    "jakarta-pusat-pn|jakarta-pusat-sekolah": {
+      "jarakM": 4430,
+      "durasiS": 386,
+      "garis": "`crd@u_bkSYHA??AGSAGUFIB{@TSFWFYH]HMDFRp@zCPb@JT@FBDBDJFFBH@@?f@IZGVE|@MXGLA^GLCl@IFAPErASpAS~AWFAp@Kf@If@In@KTCp@MNCREFJBFDFJN@FLVDHTb@LVDHNXTd@fAvBHLjBpDv@bB`@x@DJLRFDF@T@^CZQTKHCNGNEPGTGx@WDA~Ag@h@QBAPGNCP?J@DDJLjApCLXN^FLHRRd@^`AhAtCHVDL?P?@GLA@IJEBSFMFIBYJs@Vu@VQHe@PC@E@OVQb@IVKTCFAH?@?\\?F@`@Hh@Jv@F`@Dd@@J@@BR?@@VALa@jDEXUfBKx@CVKt@AFCLMdAKr@Ij@Gf@CL?HOhAANGd@AN@DFPBHDFDF@B@@DDHDFDHBrAEBAX?rAGlAERAVAH?f@C|HWF?D@D@JDJHFF?bI?h@Cf@G^Q~@AP?LC`@ANCf@CLAJBvA@VDNFHJBL?PChAOt@KZCH@T?f@D\\F\\DTFCJENc@rB_AzDELVH\\HLB@@ADAFAFENJBb@J^JVFtB^@@@B?@?Bm@`D"
+    },
+    "jakarta-pusat-pn|jakarta-selatan-mpp": {
+      "jarakM": 10101,
+      "durasiS": 665,
+      "garis": "`crd@u_bkSYHA??AGSAGUFIB{@TSFWFYH]HMDFRp@zCPb@JT@FBDBDJFFBH@@?f@IZGVE|@MXGLA^GLCl@IFAPErASpAS~AWFAp@Kf@If@In@KTCp@MNCREFJBFDFJN@FLVDHTb@LVDHNXTd@fAvBHLjBpDv@bB`@x@DJLRFDF@T@^CZQTKHCNGNEPGTGx@WDA~Ag@h@QBAPGNCP?J@DDJLjApCLXN^FLHRRd@^`AhAtCJJ@@HHFD@?HB@?F?F?HCtCeARIf@Q`@O??XK^Mj@UHC`@IDCPG`A[BAJ?d@?z@NTJ`A|@pA~@?@h@`@^X\\VVPRLNHVJ\\BfA?L?J?X?X?XBRF@?J?LALBLDDDBDDHNjAVdCLLNFLBL?NCRE\\GhAUfB[RGDAJAx@SXGn@MNEj@IBABAD?@AREJCPGb@Id@K`B_@|@Sh@On@SPInAc@ZKHCZOt@]POPO??RU@ARYLU?ABK@O?IC[Ga@G[Uy@I]CICM?G?C@CHOJMJIJCLCFAH?VDNPZZJJXRJJRPHFFBH?J?NEpAq@h@YNI\\QVOHGFC^URKNKHCDE\\S`@UDEBAb@YPK`@WNG\\MVGHCHA`@Cb@AP?ZABV?H?f@?FAdA?VAj@A`A@^DXPr@Pj@JTVl@HLDHb@l@HLBBPTDFF@D@X?FDBD@B@B?B@FGJ?N@H@FB@X^bAdAPRFFd@f@@@^^TTb@h@FDzA`BJLJJpAtAf@h@HHFH|A`B~@`APPDDFHHFHHLFLBL?L@`E@xCAhB@Z?~BAN?@?d@@D?L@j@Dl@FrALH@bAFh@DJ@h@DdDRv@FdAHfCPJ@VBVBXBlBNf@Dn@DF?b@@lA@zADh@BvBJ~B@lCBL?XATAFA\\GB?`@MFE\\MNIv@c@NIPId@[tA{@jAk@bAc@zAk@~By@l@S|@Yb@Kl@Mf@IdAOdAKn@EpAGf@CVAfAA|ACn@?p@@\\?l@@DAR@r@?\\A\\?t@CLAz@CN?t@Cd@AFA`@APAt@CTApBIXAfACb@Cb@C`AG|ASb@GdAMDApAQnAUt@QjAUNE`AWTGpBs@\\MRGRGZIRETE\\GpAUb@GTENCJCXEt@KZGXEDALADAt@KrASVCbAQXCLC`@C\\APAT?l@C@L?T?NiBDs@Fe@D]D_C\\eAPaANgDh@QBgAPWDq@PAF?L\\dBXvAJChBa@j@Kp@MxAQz@OFA|@MREZE@D?H@B@@B@B?BAZCJbA"
+    },
+    "jakarta-pusat-sekolah|jakarta-selatan-mpp": {
+      "jarakM": 7975,
+      "durasiS": 565,
+      "garis": "rxtd@y}}jSWnAVDF@rAqG?A?E?AAAAAkAYqBa@GAC?k@MK@AAk@KWIOE@GBMlAoFP}@DQBMTFH@l@Lv@THJb@LLDRFJB~@XXJ`@LPHj@T\\NHBXLTJJD`A^RHH?D@zAr@FLRJRJn@\\JDd@VDBNFNHZPPHbAf@n@\\LHh@VDBfAh@h@VXLL@`B|@B@dBx@FL\\Pz@h@jAj@f@RRFv@`@NHLFDB@@NHLFBBB@HBPJTJDDVJLH`@RPHLFNHXNPHNJj@VTLB@B@LFl@\\NFRJLFRHJFRDHBRFLBLBD@P@L?LCLINMFCr@q@PIRGRGZEnAC`@?`@?^?R?X?L@D?x@@~BPB@P?b@BD?D?xALN@p@FfBPpALd@P`BPNB@?ZD\\D\\Dl@HJ@J@~ARL@d@F\\Fn@Jr@FpAJxBJd@@L?X@b@@bABT?t@B`@?zEFr@@V?R@\\?p@@H?V?N@J?XELEPAREd@QrBw@pFyAnA[dAUdAUhAStGgAf@Ib@Mj@Mv@Mz@Or@Ir@MXEjAOXEFA|AWrAU^IXGXGXIx@WJElA_@d@MlASp@If@EtBUXCZCNALGLCRC`@?~@A^?N?f@?~@?V@vBBzA?t@Ar@C`@E|Fy@n@KfAOxAUpASbAQn@Qr@Qr@Sl@O`AWlCkA|AWREd@Ib@Ip@Mb@Of@SPIZOFCf@W\\Qh@YBA|@_@^Ox@Y@ARIPGTKZQn@e@X[t@aAf@m@DKDEXs@\\iAH[Je@FW^}APu@FU~@gEPw@TeAViA@GZoADSReA\\cBLk@Li@FYFYFYd@yB@A`@gBBOLm@DYJm@Ha@?AF]RgAH_@F]@QTiBI?wB?cBF[By@HaCb@@D?H@B@@B@B?BAZCJbA"
+    },
+    "jakarta-selatan-mpp|jakarta-utara-bpjs": {
+      "jarakM": 20107,
+      "durasiS": 1101,
+      "garis": "fq~d@{l`kSKcA[BC@C?CAAAAC?IAE[DSD}@LG@{@NyAPq@Lk@JiB`@KBIBMo@Ki@]eB??GGMC[L{Br@o@RcB`@cB\\MDcARMBeALa@Fu@JsAPq@Fu@DcBHQ?iBF}BHO@yABaA@O@Q?c@@oABaA@i@?S?e@?aA?WBI?eA?U@_@@m@@Q?y@Dg@B]B_BJM@O@s@JYBc@Hu@LQDe@JSF[RQHODgAb@_@LSHkAf@IDSJMHGFIDK?e@DC@SJWJaCnA[NsAj@_AZiAPq@BgAAy@Aq@C{AEE?q@Eo@G}@GcEKKCyDWKAWCWC@MBOLuB@SReCFm@NqBFw@FaAJoA@KBq@EU??AOHsA@E?KLeAL_@BU@Ql@qHX}Db@wFJoAB]Fy@n@qHd@aGBm@Bg@BI?E?E@I@U?E?EIq@G_@Mu@Ms@Qq@GUKU[s@IW]cA@M@A?S@I@IDGBG@Ej@u@RYNSLSr@aAl@y@DIT[Zc@JOFIBEDG@ELa@@M@G?KBUNeBBO@SJ_APiCNcBBg@@g@@S?Q?QAOAOAKCKEMEKKOU_@U]e@y@U_@Uc@MWCIWo@_@y@GMe@w@k@u@EKY[Y]gC}CiByBAC}CkDaAsAoAmBS]AAIOa@w@a@w@QQKIa@q@a@o@c@u@CEMSQ]CEEGIQAAIMOUq@kACEIOCEMQIOMS?AaBoCWa@a@o@GMmAqBKOc@w@_@q@Ye@GWKSOUGSEOKUc@}@Ue@IUYq@Oc@IUK_@Oe@Me@Oq@WiAKg@EUSwAMcAGw@QsCEo@GoAKuBGiA?IKoBIgBOuCCc@ASAa@AIIaBCg@EqAA[A]?aA@g@?Y@YB}@Bo@P}BH}@B[Dg@Bi@@MAWAGCGEOAECGOOACOOSC}BOuCOeACs@A_@AQ?i@CI@y@A}@Ao@?M?GAu@?q@A]?OAQ?]AsACuBEi@AI?o@Ay@ASA}@?c@A_@ASAO?Y?M?W?s@?M@}@@[?u@?{ACiAGkBE}@CwAGeAEkDMy@E}@E]AgCMuBGSAG?[Aa@AOAE?e@Ae@C}AKIAo@EI?uCSWCo@Io@IOCiAQqDm@_AOc@E{@IeDa@GAi@McCg@cASYGm@MYEkB[c@GMAwB[KIGCaAQuA[}@YcBk@[KMGoBw@YMe@UaB{@wA{@eFsCYQ[QWUeAo@y@i@SOq@_@EC_@UaB{@ECs@]cCoAeCuAOGUOYOyAu@ECOIcAi@iAm@MGkBcAeFiC_@S]QMIQKcAe@YOm@YIE_@SQIEAKGo@[]KIE{@a@m@W_@QoAq@SKi@Sa@Os@YQIOKA?CCc@SECqDgBsEyBo@U}@[ICwHiCkFqAQEMCYEoDo@{@MkAQUCA?{@KkBMkBScDSY?SG_AMEAQEMAkAScAQQAUCSEkAOs@IuAS_@EgBWg@Ig@Gm@KsBYmC_@w@KgDc@QCWCOAo@CEAgA?e@@c@@g@B]DoADc@?aACi@Cq@Em@Ko@Oc@OSGwAe@y@]]OKE[Mw@_@qAe@YIC?[IaC]{AKe@A[AY?G@}@@g@Be@?U@o@@u@?cA?yAAgC@oCBO?_A@E?qCFq@@S?cEDS?y@@w@B{@@_@@sABi@B}BBeAB{ABkBDk@@O@s@?[@oABQ?E?[?E?qBCq@@q@?y@@ECCECE?G?G@EBGBCFEl@A\\Ab@?l@KtBGh@ATALAPCbAM|@Gx@C`@@~A@^Br@@Z?lAAzCAz@AV?lCChACp@A|@ChDGdACRA|@?hBI\\AzACd@AxCQf@Cn@Cd@ATCZAN?h@Bt@ADCDAHAFAV@fF`@LAFEFEDMH[Fe@@GBUHk@DEAK@Y@s@@a@?e@AaAAKUmAAIi@sDMw@CQCIKy@E]YsC?EGg@AMIuA?OA[Ce@GaBCq@CaBAE?]AUAGAeAAs@?iAGiCAe@Ag@?A?O?G?{@?[AG?}@?y@CW"
+    },
+    "jakarta-selatan-mpp|jakarta-utara-dukcapil": {
+      "jarakM": 17231,
+      "durasiS": 983,
+      "garis": "fq~d@{l`kSKcA[BC@C?CAAAAC?IAE[DSD}@LG@{@NyAPq@Lk@JiB`@KBIBMo@Ki@]eB??GGMC[L{Br@o@RcB`@cB\\MDcARMBeALa@Fu@JsAPq@Fu@DcBHQ?iBF}BHO@yABaA@O@Q?c@@oABaA@i@?S?e@?aA?WBI?eA?U@_@@m@@Q?y@Dg@B]B_BJM@O@s@JYBc@Hu@LQDe@JSF[RQHODgAb@_@LSHkAf@IDSJMHGFIDK?e@DC@SJWJaCnA[NsAj@_AZiAPq@BgAAy@Aq@C{AEE?q@Eo@G}@GcEKKCyDWKAWCWC@MBOLuB@SReCFm@NqBFw@FaAJoA@KBq@EU??AOHsA@E?KLeAL_@BU@Ql@qHX}Db@wFJoAB]Fy@n@qHd@aGBm@Bg@BI?E?E@I@U?E?EIq@G_@Mu@Ms@Qq@GUKU[s@IW]cA@M@A?S@I@IDGBG@Ej@u@RYNSLSr@aAl@y@DIT[Zc@JOFIBEDG@ELa@@M@G?KBUNeBBO@SJ_APiCNcBBg@@g@@S?Q?QAOAOAKCKEMEKKOU_@U]e@y@U_@Uc@MWCIWo@_@y@GMe@w@k@u@EKY[Y]gC}CiByBAC}CkDaAsAoAmBS]AAIOa@w@a@w@QQKIa@q@a@o@c@u@CEMSQ]CEEGIQAAIMOUq@kACEIOCEMQIOMS?AaBoCWa@a@o@GMmAqBKOc@w@_@q@Ye@GWKSOUGSEOKUc@}@Ue@IUYq@Oc@IUK_@Oe@Me@Oq@WiAKg@EUSwAMcAGw@QsCEo@GoAKuBGiA?IKoBIgBOuCCc@ASAa@AIIaBCg@EqAA[A]?aA@g@?Y@YB}@Bo@P}BH}@B[Dg@Bi@@MAWAGCGEOAECGOOACOOSC}BOuCOeACs@A_@AQ?i@CI@y@A}@Ao@?M?GAu@?q@A]?OAQ?]AsACuBEi@AI?o@Ay@ASA}@?c@A_@ASAO?Y?M?W?s@?M@}@@[?u@?{ACiAGkBE}@CwAGeAEkDMy@E}@E]AgCMuBGSAG?[Aa@AOAE?e@Ae@C}AKIAo@EI?uCSWCo@Io@IOCiAQqDm@_AOc@E{@IeDa@GAi@McCg@cASYGm@MYEkB[c@GMAwB[KIGCaAQuA[}@YcBk@[KMGoBw@YMe@UaB{@wA{@eFsCYQ[QWUeAo@y@i@SOq@_@EC_@UaB{@ECs@]cCoAeCuAOGUOYOyAu@ECOIcAi@iAm@MGkBcAeFiC_@S]QMIQKcAe@YOm@YIE_@SQIEAKGo@[]KIE{@a@m@W_@QoAq@SKi@Sa@Os@YQIOKA?CCc@SECqDgBsEyBo@U}@[ICwHiCkFqAQEMCYEoDo@{@MkAQUCA?{@KkBMkBScDSY?SG_AMEAQEMAkAScAQQAUCSEkAOs@IuAS_@EgBWg@Ig@Gm@KsBYmC_@w@KgDc@QCWCOAo@CEAgA?e@@c@@g@B]DoADc@?aACi@Cq@Em@Ko@Oc@OSGwAe@y@]]OKE[Mw@_@qAe@YIC?[IaC]{AKe@A[AY?G@}@@g@Be@?U@o@@u@?cA?yAAgC@oCBO?_A@E?qCFq@@S?cEDS?y@@w@B{@@_@@sABi@B}BBeAB{ABkBDk@@O@s@?[@@L?L?JnAGL@B@B@BBBF@PElBd@C"
+    },
+    "jakarta-selatan-mpp|jakarta-utara-pn": {
+      "jarakM": 14676,
+      "durasiS": 965,
+      "garis": "fq~d@{l`kSKcA[BC@C?CAAAAC?IAE[DSD}@LG@{@NyAPq@Lk@JiB`@KBIBMo@Ki@]eB??GGMC[L{Br@o@RcB`@cB\\MDcARMBeALa@Fu@JsAPq@Fu@DcBHQ?iBF}BHO@yABaA@O@Q?c@@oABaA@i@?S?e@?aA?WBI?eA?U@_@@m@@Q?y@Dg@B]B_BJM@O@s@JYBc@Hu@LQDe@JSF[RQHODgAb@_@LSHkAf@IDSJMHGFIDK?e@DC@SJWJaCnA[NsAj@_AZiAPq@BgAAy@Aq@C{AEE?q@Eo@G}@GcEKKCyDWKAWCWCUE}AIq@Ea@Ca@CaAIcDS_BMuBMcAIaAIMAE?c@AEAI?iC@S?oDAoDCoBA]AMCIECEGCSUECCEm@o@yBaCKIIIkBqBOOIIq@s@u@y@EE{A_Bc@e@CCGGSS}AeBKIq@w@GCI?GD]PA@i@XMBG@IEAQCIEWCKQu@UuA?CAQ?a@B}A?WBkA?A@gAB_B?ICKGGGG]MMCU@_@JWHIDg@VSLe@Vy@f@QLSJSNMFc@TEB}@d@CBA?MHs@^[Po@\\]RULg@XWNC@SDYVGJIJGPWv@MNILA@MNWVWRKHMFa@Ta@P_@LUHKBcEdAKBKDuDx@c@HE@GBE?cAR}@NkAVUDmBb@qAXcB\\[F]DG?G@YD_APaARWD_BZ_@JMBUDE@SDI@u@NWFi@J[HK@oAVS@OAKOIMe@kA[s@Yo@IWGMSm@c@iA[s@O[?A[s@IQIQ]y@Uc@[YICGCOAM@sFtBEBSFMFIBYJs@Vu@VQHe@PC@E@o@XWJE@MBMBQBO@A?AA_@KOSKQKWWi@c@cA_@y@AAQ_@eA{Bk@wAEIQc@i@eAMUQ]aAoBg@aAsByDSa@_AoBg@aAQQECYMCAICKES?qARsAR_@FqATs@Hc@Fm@HsEt@w@LsBZe@HI@WBCGCGACEK??FOuAyFKa@iA{F]oBoBqKYcACQCIAGSWIg@COK[IKGGSCiARm@Fy@N_@FWFcAJOCKE_B}@WUuBqAOKWSSOOQW_@GIGMO]ACESCQEUAUEg@EaAG{@?EDa@?C@M?M?Ik@eHQqBg@uFCWCa@k@oGI_AaAaLa@}EGg@GYQoBQu@O[WW[OMI}Aw@sAo@e@Wa@So@]e@QUMECe@SWKKEm@Y?AECCIKBSBg@Fs@HaBRqAJ_BPoALoAL_AJwCXuAN_@BG@O@UBmCXqBTi@DeANQ@sAP}@HWBaBPsALK@M@WDG@s@F_BRaAJsANsEb@_BJgBPgALcD\\uBTqCZgE`@iLlAu@Hm@HM@_BRi@B_B@{BDU?gA?k@A[Bo@FI?SCWIMMCQEMSgAOu@W_A{@gEe@qBc@oBACAG?C@A@ABAB@@?BB@B?DXlAR|@@FXlAHANAHAj@E"
+    },
+    "jakarta-selatan-mpp|jakarta-utara-sekolah": {
+      "jarakM": 20781,
+      "durasiS": 1179,
+      "garis": "fq~d@{l`kSKcA[BC@C?CAAAAC?IAE[DSD}@LG@{@NyAPq@Lk@JiB`@KBIBMo@Ki@]eB??GGMC[L{Br@o@RcB`@cB\\MDcARMBeALa@Fu@JsAPq@Fu@DcBHQ?iBF}BHO@yABaA@O@Q?c@@oABaA@i@?S?e@?aA?WBI?eA?U@_@@m@@Q?y@Dg@B]B_BJM@O@s@JYBc@Hu@LQDe@JSF[RQHODgAb@_@LSHkAf@IDSJMHGFIDK?e@DC@SJWJaCnA[NsAj@_AZiAPq@BgAAy@Aq@C{AEE?q@Eo@G}@GcEKKCyDWKAWCWC@MBOLuB@SReCFm@NqBFw@FaAJoA@KBq@EU??AOHsA@E?KLeAL_@BU@Ql@qHX}Db@wFJoAB]Fy@n@qHd@aGBm@Bg@BI?E?E@I@U?E?EIq@G_@Mu@Ms@Qq@GUKU[s@IW]cA@M@A?S@I@IDGBG@Ej@u@RYNSLSr@aAl@y@DIT[Zc@JOFIBEDG@ELa@@M@G?KBUNeBBO@SJ_APiCNcBBg@@g@@S?Q?QAOAOAKCKEMEKKOU_@U]e@y@U_@Uc@MWCIWo@_@y@GMe@w@k@u@EKY[Y]gC}CiByBAC}CkDaAsAoAmBS]AAIOa@w@a@w@QQKIa@q@a@o@c@u@CEMSQ]CEEGIQAAIMOUq@kACEIOCEMQIOMS?AaBoCWa@a@o@GMmAqBKOc@w@_@q@Ye@GWKSOUGSEOKUc@}@Ue@IUYq@Oc@IUK_@Oe@Me@Oq@WiAKg@EUSwAMcAGw@QsCEo@GoAKuBGiA?IKoBIgBOuCCc@ASAa@AIIaBCg@EqAA[A]?aA@g@?Y@YB}@Bo@P}BH}@B[Dg@Bi@@MAWAGCGEOAECGOOACOOSC}BOuCOeACs@A_@AQ?i@CI@y@A}@Ao@?M?GAu@?q@A]?OAQ?]AsACuBEi@AI?o@Ay@ASA}@?c@A_@ASAO?Y?M?W?s@?M@}@@[?u@?{ACiAGkBE}@CwAGeAEkDMy@E}@E]AgCMuBGSAG?[Aa@AOAE?e@Ae@C}AKIAo@EI?uCSWCo@Io@IOCiAQqDm@_AOc@E{@IeDa@GAi@McCg@cASYGm@MYEkB[c@GMAwB[KIGCaAQuA[}@YcBk@[KMGoBw@YMe@UaB{@wA{@eFsCYQ[QWUeAo@y@i@SOq@_@EC_@UaB{@ECs@]cCoAeCuAOGUOYOyAu@ECOIcAi@iAm@MGkBcAeFiC_@S]QMIQKcAe@YOm@YIE_@SQIEAKGo@[]KIE{@a@m@W_@QoAq@SKi@Sa@Os@YQIOKA?CCc@SECqDgBsEyBo@U}@[ICwHiCkFqAQEMCYEoDo@{@MkAQUCA?{@KkBMkBScDSY?SG_AMEAQEMAkAScAQQAUCSEkAOs@IuAS_@EgBWg@Ig@Gm@KsBYmC_@w@KgDc@QCWCOAo@CEAgA?e@@c@@g@B]DoADc@?aACi@Cq@Em@Ko@Oc@OSGwAe@y@]]OKE[Mw@_@qAe@YIC?[IaC]{AKe@A[AY?G@}@@g@Be@?U@o@@u@?cA?yAAgC@oCBO?_A@E?qCFq@@S?cEDS?y@@w@B{@@_@@sABi@B}BBeAB{ABkBDk@@O@s@?[@oABQ?E?[?E?qBCq@@q@?y@@ECCECE?G?G@EBGBCFEl@A\\Ab@?l@KtBGh@ATALAPCbAM|@Gx@C`@@~A@^Br@@Z?lAAzCAz@AV?lCChACp@A|@ChDGdACRA|@?hBI\\AzACd@AxCQf@Cn@Cd@ATCZAN?h@Bt@ADCDAHAFAV@fF`@LAFEFEDMH[Fe@@GBUHk@DEAK@Y@s@@a@?e@AaAAKUmAAIi@sDMw@CQCIKy@E]YsC?EGg@AMIuA?OA[Ce@GaBCq@CaBAE?]AUAGAeAAs@?iAGiCAe@Ag@?A?O?G?{@?[AG?}@?y@IaAg@wBAIUcACSG[Ii@COE]A_@Ci@Gm@?GCYEs@C_@bBCjCEpACrACPlBD?v@AF?"
+    },
+    "jakarta-utara-bpjs|jakarta-utara-dukcapil": {
+      "jarakM": 5265,
+      "durasiS": 322,
+      "garis": "tfld@c{nkSBV?x@?|@@F?Z?z@?F?N?@@f@@d@FhC?hA@r@@dA@F@T?\\@DB`BBp@F`BBd@@Z?NHtA@LFf@?DXrCD\\Jx@BHBPLv@h@rD@HTlA@J@`A?d@A`@Ar@AX@J@HEj@ATAFMt@AHCR?FDDFBNHr@\\fARj@J~@P~@RlC^xANVB`@@vAD`AHbAHt@LdC\\`C\\b@FrF|@PBzARtDf@pC^hBXvC`@LFFD@@BDBFBF@HAHAHCFEFEDEBG@I?kAOs@IuAS_@EgBWg@Ig@Gm@KsBYmC_@w@KgDc@QCWCOAo@CEAgA?e@@c@@g@B]DoADc@?aACi@Cq@Em@Ko@Oc@OSGwAe@y@]]OKE[Mw@_@qAe@YIC?[IaC]{AKe@A[AY?G@}@@g@Be@?U@o@@u@?cA?yAAgC@oCBO?_A@E?qCFq@@S?cEDS?y@@w@B{@@_@@sABi@B}BBeAB{ABkBDk@@O@s@?[@@L?L?JnAGL@B@B@BBBF@PElBd@C"
+    },
+    "jakarta-utara-bpjs|jakarta-utara-pn": {
+      "jarakM": 10935,
+      "durasiS": 556,
+      "garis": "tfld@c{nkSBV?x@?|@@F?Z?z@?F?N?@@f@@d@FhC?hA@r@@dA@F@T?\\@DB`BBp@F`BBd@@Z?NHtA@LFf@?DXrCD\\Jx@BHBPLv@h@rD@HTlA@J@`A?d@A`@Ar@AX@J@HEj@ATAFMt@AHCR?FDDFBNHr@\\fARj@J~@P~@RlC^xANVB`@@vAD`AHbAHt@LdC\\`C\\b@FrF|@PBzARtDf@pC^hBXvC`@LFFD@@BDBFBF@HAHAHCFEFEDEBG@I?kAOs@IuAS_@EgBWg@Ig@Gm@KsBYmC_@w@KgDc@QCWCOAo@CEAgA?e@@c@@g@B]DoADc@?aACi@Cq@Em@Ko@Oc@OSGwAe@y@]]OKE[Mw@_@qAe@YIC?[IaC]{AKe@A[AY?G@}@@g@Be@?U@o@@u@?cA?yAAgC@oCBO?_A@E?qCFq@@S?cEDS?y@@w@B{@@_@@sABi@B}BBeAB{ABkBDk@@O@s@?[@oABQ?E?[?E?qBCq@@q@?y@@q@BS?gBB{A@S???M@y@@c@@mBBI?W?cA?uA?uAAwA?{@AMGO?aCCo@A_@Au@?[DG?g@C?l@?B?HAv@CdBIhKAZ?F?\\ApAA^Ap@?F?d@C|@?r@C|@EvEG|G?RAt@CpB?TATCdB?tAAp@HNLJ^RTRPTLR@DETINUVONKPEV?LBLb@fA@JAJ_@\\s@r@Sd@FH\\d@V^x@rAZh@\\z@bAxChAhDn@vBZx@DHVr@v@~AZh@^j@\\f@rA|Ah@n@nA|Az@bAJLNTl@v@l@z@~AvBHHd@j@~@nADF~@lAzAnBpBjCHJHJ|ApB~BzC`ArAJNFFp@z@rAfBf@r@JNx@lANRV^r@fAn@jAd@bARh@j@~A`AxCbArCJV^`Bn@hBTl@Tl@h@xAf@vA`@lA\\dAt@vBHVr@nB\\x@Tt@JEVGDADAFAd@I\\IB?pCo@PETENEv@ONENCPEDPDP@D@B?DXlAR|@@FXlAHANAHAj@E"
+    },
+    "jakarta-utara-bpjs|jakarta-utara-sekolah": {
+      "jarakM": 674,
+      "durasiS": 78,
+      "garis": "tfld@c{nkSEi@g@wBAIUcACSG[Ii@COE]A_@Ci@Gm@?GCYEs@C_@bBCjCEpACrACPlBD?v@AF?"
+    },
+    "jakarta-utara-dukcapil|jakarta-utara-pn": {
+      "jarakM": 6027,
+      "durasiS": 347,
+      "garis": "nejd@iklkSe@BDmBAQCGCCCACAMAoAF?K?MAMoABQ?E?[?E?qBCq@@q@?y@@q@BS?gBB{A@S???M@y@@c@@mBBI?W?cA?uA?uAAwA?{@AMGO?aCCo@A_@Au@?[DG?g@C?l@?B?HAv@CdBIhKAZ?F?\\ApAA^Ap@?F?d@C|@?r@C|@EvEG|G?RAt@CpB?TATCdB?tAAp@HNLJ^RTRPTLR@DETINUVONKPEV?LBLb@fA@JAJ_@\\s@r@Sd@FH\\d@V^x@rAZh@\\z@bAxChAhDn@vBZx@DHVr@v@~AZh@^j@\\f@rA|Ah@n@nA|Az@bAJLNTl@v@l@z@~AvBHHd@j@~@nADF~@lAzAnBpBjCHJHJ|ApB~BzC`ArAJNFFp@z@rAfBf@r@JNx@lANRV^r@fAn@jAd@bARh@j@~A`AxCbArCJV^`Bn@hBTl@Tl@h@xAf@vA`@lA\\dAt@vBHVr@nB\\x@Tt@JEVGDADAFAd@I\\IB?pCo@PETENEv@ONENCPEDPDP@D@B?DXlAR|@@FXlAHANAHAj@E"
+    },
+    "jakarta-utara-dukcapil|jakarta-utara-sekolah": {
+      "jarakM": 3907,
+      "durasiS": 310,
+      "garis": "nejd@iklkSe@BDmBAQCGCCCACAMAoAF?K?MAMoABQ?E?[?E?qBCq@@q@?y@@ECCECE?G?G@EBGBCFEl@A\\Ab@?l@KtBGh@ATALAPCbAM|@Gx@C`@@~A@^Br@@Z?lAAzCAz@AV?lCChACp@A|@ChDGdACRA|@?hBI\\AzACd@AxCQf@Cn@Cd@ATCZAN?h@Bt@ADCDAHAFAV@fF`@LAFEFEDMH[Fe@@GBUHk@DEAK@Y@s@@a@?e@AaAAKUmAAIi@sDMw@CQCIKy@E]YsC?EGg@AMIuA?OA[Ce@GaBCq@CaBAE?]AUAGAeAAs@?iAGiCAe@Ag@?A?O?G?{@?[AG?}@?y@IaAg@wBAIUcACSG[Ii@COE]A_@Ci@Gm@?GCYEs@C_@bBCjCEpACrACPlBD?v@AF?"
+    },
+    "jakarta-utara-pn|jakarta-utara-sekolah": {
+      "jarakM": 12498,
+      "durasiS": 696,
+      "garis": "ttkd@gpekSk@DI@O@I@d@vBVnAQD{@gEe@qBc@oBACCECCCAACCAEAECKBy@Pa@JuAZoAZ_@Fe@JE@E@E@WHKBl@~A|@bCd@pAdDhJVt@LZJVFTn@nB`@jAf@xBXhALp@h@tC?@LdAJfAh@`FBTRvBBVBXLdAPhB@JD`@PbB^~CHz@DXHh@@n@AFCFWFiAHA???CAECGGEGEKEKAMCQWaBEOUs@EQUmAOwA?AUq@ESOwAAw@@k@@W?IAOIs@w@wEG]YkBGk@q@qDw@oDkBsH?CACAKCIISk@qBmBiFGMuDgKACiD_KIUwBmFS_@i@e@_@e@Sc@GYEUCSQoBAUTAVChBQH?yEyMsBsDOYUYq@aAIKu@gAsBkCU[oAgBeByBkB_CKKUYcCgDeAsAMOw@eAgB_CEEgEoFY]KO{BqCyAeBwAqBeAeBo@aBGKaBkFqA_Ea@iAUm@OYqAwBoA_BIWIMIe@A]AS@m@?OHkF@i@@Kl@aDH]BMBS@S?UBeAJyNHiGDuD?iA?G?GHaL@iB@aA?E?K@_@?EBEBCH?R?n@@rC@pA?z@@`A?POLEXKb@@xA@fA@R?L?f@@N?J?\\?lAA\\?RAx@?J???T?nAEj@AfACRAt@Cl@A\\Ab@?l@KtBGh@ATALAPCbAM|@Gx@C`@@~A@^Br@@Z?lAAzCAz@AV?lCChACp@A|@ChDGdACRA|@?hBI\\AzACd@AxCQf@Cn@Cd@ATCZAN?h@Bt@ADCDAHAFAV@fF`@LAFEFEDMH[Fe@@GBUHk@DEAK@Y@s@@a@?e@AaAAKUmAAIi@sDMw@CQCIKy@E]YsC?EGg@AMIuA?OA[Ce@GaBCq@CaBAE?]AUAGAeAAs@?iAGiCAe@Ag@?A?O?G?{@?[AG?}@?y@IaAg@wBAIUcACSG[Ii@COE]A_@Ci@Gm@?GCYEs@C_@bBCjCEpACrACPlBD?v@AF?"
+    },
+    "jakarta-barat-bpjs|jakarta-barat-dukcapil": {
+      "jarakM": 6327,
+      "durasiS": 410,
+      "garis": "jh{d@cktjSg@@GsAiCb@k@HYBK@_AF{AD[?uB@{A@]?]@gA@{@D_AHkANsAJ{@F}@DK?cCFcCJq@@gA?wC@i@@uCDQDIBEDEJCLAJ@Ht@rGDf@^hEFr@LvA\\lDh@~BBHPf@r@`B\\p@LRX`@\\f@^f@NVLVLZBLBLANALEJkCxGMZKXe@hAEJq@rAe@hAg@fAw@jB]jAIVEPAHQz@UxAEXANAP?RDbABXDVNn@Pj@`@xAX|@BJRr@FVLf@@N@TF|DCfACbAEb@ARQlBALIz@Ep@CXA^Cf@ChDB\\PlABL@HBVB\\BZ@VHfCHdB@H@V@L@TFfAB\\@f@?P?f@E`AIj@CLCT?Z@NLj@d@dBDRBLLrABT?ZKNEDIDKDKBUAq@GWCkCOo@E]Ag@Ay@CkACY?g@CaAAaCEyBBg@?I?I@I@G@UDgAPU@{@Ba@@aCDU?wA@yAAaAAe@A{@Cg@C[AKEIC}@q@SUMGQI]G]Ec@?g@@cA?g@@k@?KDKFEJCL@lB?hE?bCAP?R?DAHCREZ?~DEb@AFAFGDGBM?S@S@KDk@AgBA_B?E?G?I@CBC@EH?LAhBL@F?J?D?bB@?QrA@"
+    },
+    "jakarta-barat-bpjs|jakarta-barat-pn": {
+      "jarakM": 7403,
+      "durasiS": 407,
+      "garis": "jh{d@cktjSg@@GsAiCb@k@HYBK@_AF{AD[?uB@{A@]?]@gA@{@D_AHkANsAJ{@F}@DK?cCFcCJq@@gA?wC@i@@uCDmABY?O@_CDmC@o@@I?{@?]?oH?y@@kBBE@i@@WBG@K@KAIAg@GYEw@Ik@?c@@aFTyAHa@@EHCH?HBHDFHDx@Cv@AGBEDCHCJ?P@VBVDZ@FNFF@F@JAFGBKAc@?[?S@WHWDa@Hy@EaAIqAGu@Is@Iw@Oy@y@iE}@sD{Ogk@aCgKi@sCOeASiBKuAIqBA_AMoSE_BI}@Ks@WmAmCwJUw@Yo@_@o@]a@i@k@iBqAMKk@c@gAy@}DqCyB{A_@U{@a@i@Oe@WSa@K]ESOa@IUACGWIc@Cg@JI\\MbAc@^Kd@MRGh@Kp@OTCV?t@ETCz@Mn@GnAEn@A|AEd@A`A?nAAnACH?b@Av@CbBCxBA^?vAEb@?|@?`@?P?nACbECbAAj@Cn@ArAEP?P?p@AT?f@A^?|@A\\AfAAn@Ax@AP?x@ANAjAAV?|@AT?CuA"
+    },
+    "jakarta-barat-bpjs|jakarta-barat-sekolah": {
+      "jarakM": 6327,
+      "durasiS": 410,
+      "garis": "jh{d@cktjSg@@GsAiCb@k@HYBK@_AF{AD[?uB@{A@]?]@gA@{@D_AHkANsAJ{@F}@DK?cCFcCJq@@gA?wC@i@@uCDQDIBEDEJCLAJ@Ht@rGDf@^hEFr@LvA\\lDh@~BBHPf@r@`B\\p@LRX`@\\f@^f@NVLVLZBLBLANALEJkCxGMZKXe@hAEJq@rAe@hAg@fAw@jB]jAIVEPAHQz@UxAEXANAP?RDbABXDVNn@Pj@`@xAX|@BJRr@FVLf@@N@TF|DCfACbAEb@ARQlBALIz@Ep@CXA^Cf@ChDB\\PlABL@HBVB\\BZ@VHfCHdB@H@V@L@TFfAB\\@f@?P?f@E`AIj@CLCT?Z@NLj@d@dBDRBLLrABT?ZKNEDIDKDKBUAq@GWCkCOo@E]Ag@Ay@CkACY?g@CaAAaCEyBBg@?I?I@I@G@UDgAPU@{@Ba@@aCDU?wA@yAAaAAe@A{@Cg@C[AKEIC}@q@SUMGQI]G]Ec@?g@@cA?g@@k@?KDKFEJCL@lB?hE?bCAP?R?DAHCREZ?~DEb@AFAFGDGBM?S@S@KDk@AgBA_B?E?G?I@CBC@EH?LAhBL@F?J?D?bB@?QrA@"
+    },
+    "jakarta-barat-bpjs|jakarta-selatan-mpp": {
+      "jarakM": 12361,
+      "durasiS": 758,
+      "garis": "jh{d@cktjSg@@GsAiCb@k@HYBK@_AF{AD[?uB@{A@]?]@gA@?K?I?MlAElC?pA?rAAnACp@Gj@Gp@GtCe@zAW\\GvEeATG~@Sj@ORGd@UZKb@Q\\IhA[fCs@TIv@Y\\Ol@Un@W`A_@~@]NGn@Wh@Qf@QnAg@b@S`CqANMpDgDt@y@fAkADGDIJQZc@n@y@v@aAn@w@bAsArAoBt@oANUb@o@dAeBP]DQN]Xu@lCuGfBkEDMd@eAFMFSrA{CJYl@yA\\w@`B}C@CR[d@w@V]LQTYKU_@mAe@mAMYIMu@m@]SESEUCS@YFc@DM@c@DWRg@d@kARe@~A}DNa@N_@Rc@Re@?E?EGS{@Wc@OeCw@UGMESGe@O]K_A[QE}@YKCCA}DgAiEuAqBs@o@WsAq@eAk@y@e@u@i@k@c@o@g@GI_@]UW]_@m@o@i@q@_@c@UYuAuAQQe@[s@]o@Uo@Mm@Im@Em@Ag@?gFJoBCc@Ga@G{@WcAYe@O_A]}@[gD{@GCm@Qs@U]MYQiAs@kB{@kBy@{AeAw@cAs@oAo@eBO_@gBoEEWHc@BI?i@eAkEi@oBOy@CO?Q?WJcANs@^w@NSFIVYLQDIDI@K?KCIEGEGoAgASQ{@u@MKoBcBIIMISQk@i@MK[g@Qc@Oi@Gk@C_@Ci@Aa@CeBAg@C}@?I?E?E???KC_CEqD?_AE_@G[CUCeA?GG_CAWEqBAW?UAW@eADiAPwBB]BODe@@IPCt@MdAQpBYfAQz@MNC`@Aj@Mv@Mz@Or@Ir@MXEjAOXEFA|AWrAU^IXGXGXIx@WJElA_@d@MlASp@If@EtBUXCZCNALGLCRC`@?~@A^?N?f@?~@?V@vBBzA?t@Ar@C`@E|Fy@n@KfAOxAUpASbAQn@Qr@Qr@Sl@O`AWlCkA|AWREd@Ib@Ip@Mb@Of@SPIZOFCf@W\\Qh@YBA|@_@^Ox@Y@ARIPGTKZQn@e@X[t@aAf@m@DKDEXs@\\iAH[Je@FW^}APu@FU~@gEPw@TeAViA@GZoADSReA\\cBLk@Li@FYFYFYd@yB@A`@gBBOLm@DYJm@Ha@?AF]RgAH_@F]@QTiBI?wB?cBF[By@HaCb@@D?H@B@@B@B?BAZCJbA"
+    },
+    "jakarta-barat-dukcapil|jakarta-barat-pn": {
+      "jarakM": 10541,
+      "durasiS": 568,
+      "garis": "fewd@ahnjSsAA?PAjCuAAQAC?S?K?Av@ArA?N?BCdCAn@@nB?T?X?nD?~@?f@Dh@Nl@v@hB^x@JZPj@Rt@DXDXBV?VCj@?@TPPFXBj@Ab@INEh@KhAi@rAo@zAq@NGLAB?F?J?DBD@D?DADEfFiHpBoCHKb@m@`BsBT[P]LYPm@La@Lu@Fs@H}AHqBLwADwQ]uVQmHEmAQsGEgCi@yVeAo]GyAgAeXQiGMcI?YCcDAkBSqNG{BEaAIqAGu@Is@Iw@Oy@y@iE}@sD{Ogk@aCgKi@sCOeASiBKuAIqBA_AMoSE_BI}@Ks@WmAmCwJUw@Yo@_@o@]a@i@k@iBqAMKk@c@gAy@}DqCyB{A_@U{@a@i@Oe@WSa@K]ESOa@IUACGWIc@Cg@JI\\MbAc@^Kd@MRGh@Kp@OTCV?t@ETCz@Mn@GnAEn@A|AEd@A`A?nAAnACH?b@Av@CbBCxBA^?vAEb@?|@?`@?P?nACbECbAAj@Cn@ArAEP?P?p@AT?f@A^?|@A\\AfAAn@Ax@AP?x@ANAjAAV?|@AT?CuA"
+    },
+    "jakarta-barat-dukcapil|jakarta-barat-sekolah": {
+      "jarakM": 0,
+      "durasiS": 0,
+      "garis": "fewd@ahnjS??"
+    },
+    "jakarta-barat-dukcapil|jakarta-selatan-mpp": {
+      "jarakM": 17429,
+      "durasiS": 976,
+      "garis": "fewd@ahnjSsAA?PAjCuAAQAC?S?K?Av@ArA?N?BCdCAn@@nB?T?X?nD?~@?f@Dh@Nl@v@hB^x@JZPj@Rt@DXDXBV?VCj@?@TPPFXBj@Ab@INEh@KhAi@rAo@zAq@NGLAB?F?J?DBD@D?DADEfFiHpBoCHKb@m@`BsBT[P]LYPm@La@Lu@Fs@H}AHqBLwADwQ]uVQmHEmAQsGEgCi@yVeAo]GyAgAeXQiGMcI?YCcDAkBSqNG{BEaAIqAGu@Is@Iw@Oy@y@iE}@sD{Ogk@aCgKi@sCOeASiBKuAIqBA_AMoSE_BI}@Ks@WmAmCwJUw@Yo@_@o@]a@i@k@iBqAMKk@c@gAy@}DqCyB{A_@U{@a@i@Oe@WSa@K]ESOa@IUACGWIc@Cg@JI\\MbAc@^Kd@MRGh@Kp@OTCV?t@ETCz@Mn@GnAEn@A|AEd@A`A?nAAnACH?b@Av@CbBCxBA^?vAEb@?|@?`@?P?nACbECbAAj@Cn@ArAEP?P?p@AT?f@A^?|@A\\AfAAn@Ax@AP?x@ANAjAAV?|@AT?J?PAT?bAI|@GfAIXC~@KTCHAJ?`@EBAh@CdBSJCF?f@ITCj@Kx@KzAYPE`Ci@p@UjA_@HCn@Uv@YxAe@HCz@[\\Ob@SVIDC^OdAc@t@Yf@SEMTIJEVMtB_AxAk@DC~@]b@YHc@BI?i@eAkEi@oBOy@CO?Q?WJcANs@^w@NSFIVYLQDIDI@K?KCIEGEGoAgASQ{@u@MKoBcBIIMISQk@i@MK[g@Qc@Oi@Gk@C_@Ci@Aa@CeBAg@C}@?I?E?E???KC_CEqD?_AE_@G[CUCeA?GG_CAWEqBAW?UAW@eADiAPwBB]BODe@@IPCt@MdAQpBYfAQz@MNC`@Aj@Mv@Mz@Or@Ir@MXEjAOXEFA|AWrAU^IXGXGXIx@WJElA_@d@MlASp@If@EtBUXCZCNALGLCRC`@?~@A^?N?f@?~@?V@vBBzA?t@Ar@C`@E|Fy@n@KfAOxAUpASbAQn@Qr@Qr@Sl@O`AWlCkA|AWREd@Ib@Ip@Mb@Of@SPIZOFCf@W\\Qh@YBA|@_@^Ox@Y@ARIPGTKZQn@e@X[t@aAf@m@DKDEXs@\\iAH[Je@FW^}APu@FU~@gEPw@TeAViA@GZoADSReA\\cBLk@Li@FYFYFYd@yB@A`@gBBOLm@DYJm@Ha@?AF]RgAH_@F]@QTiBI?wB?cBF[By@HaCb@@D?H@B@@B@B?BAZCJbA"
+    },
+    "jakarta-barat-pn|jakarta-barat-sekolah": {
+      "jarakM": 11232,
+      "durasiS": 593,
+      "garis": "dtxd@y}yjS?M@CDAb@A@B@F@DDvAbAI|@GfAIXC~@KTCHAJ?`@EBAh@CdBSJCF?f@ITCj@Kx@KzAYPE`Ci@p@UjA_@HCn@Uv@YxAe@HCz@[XCXGTGL?F?B@FHDFBH@L?L?FMDUJ}B`A[NWJy@VkA^}A\\YFcAT[F{@Ry@P_@FaALG@s@HuATaC^wBRy@FeCLK?k@@g@@_ABgA@y@Bs@@gAB_ABc@@G?_@@M?e@@Y@k@A_@AQA[@a@?W@m@@U?mBBE@C@IBC?S@G?mA@gJHI?uA@wABoB@c@@cADY?aCDmBDoFPy@@o@Fu@Hq@H]Ja@FIBGDKHQHYRWZKVGXCVAT@VDVHVJTd@d@VX^d@h@`@RRt@j@pCrBbAt@l@b@VP|AbAj@n@VZRXTb@Rf@Tv@nC|JR~@NfAJdABj@BjCHhPBfAHpBL`BNvALr@^~Bj@lChB`IpOxi@^zAp@rCf@tCPdAJt@RtBFp@D~@HnCT`P\\zXhArXF|An@|O^jP\\lOBvABbAJNBNBRDzBN`EF|ADz@FzBBV@Z@x@@l@@v@BtB@vABbB?D@D@DBDBDFDDDFBDBDBF@FBF@F?H@D?J?FAHAHAHAFC@?DCBCDABEBC@GBE@E@G?C?GAEAECCACECEEECKCU@{@Ba@@aCDU?wA@yAAaAAe@A{@Cg@C[AKEIC}@q@SUMGQI]G]Ec@?g@@cA?g@@k@?KDKFEJCL@lB?hE?bCAP?R?DAHCREZ?~DEb@AFAFGDGBM?S@S@KDk@AgBA_B?E?G?I@CBC@EH?LAhBL@F?J?D?bB@?QrA@"
+    },
+    "jakarta-barat-pn|jakarta-selatan-mpp": {
+      "jarakM": 7000,
+      "durasiS": 452,
+      "garis": "dtxd@y}yjS?M@CDAb@A@B@F@DDvAbAI|@GfAIXC~@KTCHAJ?`@EBAh@CdBSJCF?f@ITCj@Kx@KzAYPE`Ci@p@UjA_@HCn@Uv@YxAe@HCz@[\\Ob@SVIDC^OdAc@t@Yf@SEMTIJEVMtB_AxAk@DC~@]b@YHc@BI?i@eAkEi@oBOy@CO?Q?WJcANs@^w@NSFIVYLQDIDI@K?KCIEGEGoAgASQ{@u@MKoBcBIIMISQk@i@MK[g@Qc@Oi@Gk@C_@Ci@Aa@CeBAg@C}@?I?E?E???KC_CEqD?_AE_@G[CUCeA?GG_CAWEqBAW?UAW@eADiAPwBB]BODe@@IPCt@MdAQpBYfAQz@MNC`@Aj@Mv@Mz@Or@Ir@MXEjAOXEFA|AWrAU^IXGXGXIx@WJElA_@d@MlASp@If@EtBUXCZCNALGLCRC`@?~@A^?N?f@?~@?V@vBBzA?t@Ar@C`@E|Fy@n@KfAOxAUpASbAQn@Qr@Qr@Sl@O`AWlCkA|AWREd@Ib@Ip@Mb@Of@SPIZOFCf@W\\Qh@YBA|@_@^Ox@Y@ARIPGTKZQn@e@X[t@aAf@m@DKDEXs@\\iAH[Je@FW^}APu@FU~@gEPw@TeAViA@GZoADSReA\\cBLk@Li@FYFYFYd@yB@A`@gBBOLm@DYJm@Ha@?AF]RgAH_@F]@QTiBI?wB?cBF[By@HaCb@@D?H@B@@B@B?BAZCJbA"
+    },
+    "jakarta-barat-sekolah|jakarta-selatan-mpp": {
+      "jarakM": 17429,
+      "durasiS": 976,
+      "garis": "fewd@ahnjSsAA?PAjCuAAQAC?S?K?Av@ArA?N?BCdCAn@@nB?T?X?nD?~@?f@Dh@Nl@v@hB^x@JZPj@Rt@DXDXBV?VCj@?@TPPFXBj@Ab@INEh@KhAi@rAo@zAq@NGLAB?F?J?DBD@D?DADEfFiHpBoCHKb@m@`BsBT[P]LYPm@La@Lu@Fs@H}AHqBLwADwQ]uVQmHEmAQsGEgCi@yVeAo]GyAgAeXQiGMcI?YCcDAkBSqNG{BEaAIqAGu@Is@Iw@Oy@y@iE}@sD{Ogk@aCgKi@sCOeASiBKuAIqBA_AMoSE_BI}@Ks@WmAmCwJUw@Yo@_@o@]a@i@k@iBqAMKk@c@gAy@}DqCyB{A_@U{@a@i@Oe@WSa@K]ESOa@IUACGWIc@Cg@JI\\MbAc@^Kd@MRGh@Kp@OTCV?t@ETCz@Mn@GnAEn@A|AEd@A`A?nAAnACH?b@Av@CbBCxBA^?vAEb@?|@?`@?P?nACbECbAAj@Cn@ArAEP?P?p@AT?f@A^?|@A\\AfAAn@Ax@AP?x@ANAjAAV?|@AT?J?PAT?bAI|@GfAIXC~@KTCHAJ?`@EBAh@CdBSJCF?f@ITCj@Kx@KzAYPE`Ci@p@UjA_@HCn@Uv@YxAe@HCz@[\\Ob@SVIDC^OdAc@t@Yf@SEMTIJEVMtB_AxAk@DC~@]b@YHc@BI?i@eAkEi@oBOy@CO?Q?WJcANs@^w@NSFIVYLQDIDI@K?KCIEGEGoAgASQ{@u@MKoBcBIIMISQk@i@MK[g@Qc@Oi@Gk@C_@Ci@Aa@CeBAg@C}@?I?E?E???KC_CEqD?_AE_@G[CUCeA?GG_CAWEqBAW?UAW@eADiAPwBB]BODe@@IPCt@MdAQpBYfAQz@MNC`@Aj@Mv@Mz@Or@Ir@MXEjAOXEFA|AWrAU^IXGXGXIx@WJElA_@d@MlASp@If@EtBUXCZCNALGLCRC`@?~@A^?N?f@?~@?V@vBBzA?t@Ar@C`@E|Fy@n@KfAOxAUpASbAQn@Qr@Qr@Sl@O`AWlCkA|AWREd@Ib@Ip@Mb@Of@SPIZOFCf@W\\Qh@YBA|@_@^Ox@Y@ARIPGTKZQn@e@X[t@aAf@m@DKDEXs@\\iAH[Je@FW^}APu@FU~@gEPw@TeAViA@GZoADSReA\\cBLk@Li@FYFYFYd@yB@A`@gBBOLm@DYJm@Ha@?AF]RgAH_@F]@QTiBI?wB?cBF[By@HaCb@@D?H@B@@B@B?BAZCJbA"
     }
   }
 }

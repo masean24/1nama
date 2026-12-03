@@ -48,7 +48,13 @@ export function PanelRute({ henti, aktif, onPilih }: { henti: Henti[]; aktif: nu
         {ruas.length > 0 ? (
           <>
             <p className="text-[14px] text-muted">
-              Total sekitar <span className="font-medium text-text">{formatJarak(total)}</span> antarkantor
+              {total < 50 ? (
+                "Semua kantor di rute ini berada di satu kompleks."
+              ) : (
+                <>
+                  Total sekitar <span className="font-medium text-text">{formatJarak(total)}</span> antarkantor
+                </>
+              )}
             </p>
             <ol className="mt-3 space-y-1">
               {ruas.map((r) => {
@@ -70,7 +76,9 @@ export function PanelRute({ henti, aktif, onPilih }: { henti: Henti[]; aktif: nu
                       </span>
                       <span className="min-w-0 flex-1 truncate text-muted">{ke.nama}</span>
                       <span className="shrink-0 text-right tabular-nums">
-                        {r.ruas ? (
+                        {r.ruas && r.ruas.jarakM < 50 ? (
+                          <span className="text-muted">satu kompleks</span>
+                        ) : r.ruas ? (
                           <>
                             {formatJarak(r.ruas.jarakM)}
                             <span className="block text-[12px] text-muted">±{formatDurasi(r.ruas.durasiS)}</span>
@@ -104,8 +112,11 @@ export function PanelRute({ henti, aktif, onPilih }: { henti: Henti[]; aktif: nu
           </a>
         )}
         <p className="mt-3 text-[12px] leading-[1.5] text-muted">
-          Garis jalan dan waktu tempuh dihitung {fmtDibuat} dengan OSRM dari data OpenStreetMap, profil mobil tanpa macet. Lokasi kantor masih data
-          simulasi. Google Maps memakai lokasimu sendiri sebagai titik awal; Satu Nama tidak membaca lokasimu.
+          Garis jalan dan waktu tempuh dihitung {fmtDibuat} dengan OSRM dari data OpenStreetMap, profil mobil tanpa macet.{" "}
+          {henti.some((h) => h.simulasi)
+            ? "Lokasi kantor di rute ini masih data simulasi."
+            : "Lokasi kantor dari OpenStreetMap; cocokkan alamatnya sebelum berangkat."}{" "}
+          Google Maps memakai lokasimu sendiri sebagai titik awal; Satu Nama tidak membaca lokasimu.
         </p>
       </figcaption>
     </figure>

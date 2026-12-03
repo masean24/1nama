@@ -34,7 +34,13 @@ describe("ruasAntara", () => {
 
   it("null untuk kantor yang sama atau pasangan tanpa data", () => {
     expect(ruasAntara("jakarta-timur-dukcapil", "jakarta-timur-dukcapil")).toBeNull();
-    expect(ruasAntara("jakarta-timur-dukcapil", "jakarta-selatan-mpp")).toBeNull();
+    expect(ruasAntara("jakarta-timur-dukcapil", "jakarta-barat-pn")).toBeNull();
+  });
+
+  it("MPP DKI punya rute dari setiap kota (Rute Hemat)", () => {
+    for (const kota of ["jakarta-pusat", "jakarta-utara", "jakarta-barat", "jakarta-selatan", "jakarta-timur"]) {
+      expect(ruasAntara(`${kota}-dukcapil`, "jakarta-selatan-mpp")?.jarakM).toBeGreaterThan(0);
+    }
   });
 });
 

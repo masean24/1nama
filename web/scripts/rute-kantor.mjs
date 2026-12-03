@@ -27,6 +27,12 @@ if (!lokasi.length) throw new Error("Tidak ada koordinat di blok LOKASI");
 
 const kotaDari = (id) => id.slice(0, id.lastIndexOf("-"));
 const perKota = Map.groupBy(lokasi, (k) => kotaDari(k.id));
+// MPP DKI dipakai warga semua kota (Rute Hemat), jadi ikut dihitung di setiap kota.
+const mpp = lokasi.filter((k) => k.id.endsWith("-mpp"));
+for (const [kota, daftar] of perKota) {
+  for (const m of mpp) if (!daftar.includes(m)) daftar.push(m);
+  perKota.set(kota, daftar);
+}
 
 const jeda = (ms) => new Promise((r) => setTimeout(r, ms));
 const rute = {};

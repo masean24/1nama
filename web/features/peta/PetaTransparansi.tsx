@@ -7,7 +7,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Chip } from "@/components/ui/Chip";
 import { LaporDialog } from "@/features/lapor/LaporDialog";
-import { KOTA, type KotaId } from "@/lib/data/kantor";
+import { KOTA, kantorDi, type KotaId } from "@/lib/data/kantor";
 import type { OfficeKind } from "@/lib/rules";
 import { useCekHydrated } from "@/stores/use-hydrated";
 import { FILTER_JENIS, JENIS_SINGKAT, gabungKantorPeta, labelKota, urutkanTerbaik, type FilterJenis, type KantorPeta } from "./data";
@@ -249,7 +249,7 @@ function Filter({
           {KOTA.map((k) => (
             <option key={k.id} value={k.id}>
               {k.label}
-              {k.id === "jakarta-timur" || k.id === "jakarta-selatan" ? "" : " (belum ada data)"}
+              {kantorDi(k.id) ? "" : " (belum ada data)"}
             </option>
           ))}
         </select>

@@ -20,6 +20,8 @@ export interface Henti {
   nama: string;
   lokasi: Titik;
   jenis: OfficeKind;
+  /** Lokasi kantor masih data simulasi prototipe. */
+  simulasi: boolean;
 }
 
 const kurangiGerak = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

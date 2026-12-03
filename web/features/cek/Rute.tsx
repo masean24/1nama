@@ -54,7 +54,7 @@ export function Rute() {
     () =>
       steps.flatMap((s, i) => {
         const k = kantorJenis(kota, s.office);
-        return k ? [{ id: k.id, nomor: i + 1, nama: k.nama, lokasi: k.lokasi, jenis: s.office }] : [];
+        return k ? [{ id: k.id, nomor: i + 1, nama: k.nama, lokasi: k.lokasi, jenis: s.office, simulasi: k.simulasi }] : [];
       }),
     [steps, kota],
   );
@@ -197,7 +197,7 @@ export function Rute() {
                             </dl>
                             <div className="mt-4 flex flex-wrap items-center gap-2">
                               {i === 0 ? <Chip tone="ok">Bisa dimulai</Chip> : <Chip tone="neutral">Setelah langkah {i}</Chip>}
-                              <Chip tone="simulasi">Data simulasi</Chip>
+                              <Chip tone="simulasi">{k.simulasi ? "Data simulasi" : "Perkiraan, cek ke kantor"}</Chip>
                             </div>
                             <div className="mt-4 flex flex-wrap gap-4 text-[14px] font-medium">
                               <Link href={`/cek/berkas?langkah=${i + 1}`} transitionTypes={["nav-forward"]} className="underline-offset-4 hover:underline">
