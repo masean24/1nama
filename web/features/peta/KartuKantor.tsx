@@ -135,7 +135,7 @@ export function KartuKantor({
               <dd>{k.layananDaring}</dd>
             </dl>
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <Chip tone="simulasi">Data simulasi</Chip>
+              <Chip tone="simulasi">{k.simulasi ? "Data simulasi" : "Perkiraan, cek ke kantor"}</Chip>
             </div>
             <SourceNote sumber={k.sumber} dicekPada={k.dicekPada} className="mt-2" />
           </motion.div>

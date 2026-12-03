@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/beranda/SiteHeader";
 import { TigaJalan } from "@/components/beranda/TigaJalan";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { Footer } from "@/components/ui/Footer";
+import { TabBar } from "@/components/ui/TabBar";
 
 export default function Beranda() {
   return (
@@ -26,6 +27,7 @@ export default function Beranda() {
           <Footer />
         </BerandaScroll>
       </PageTransition>
+      <TabBar />
     </>
   );
 }

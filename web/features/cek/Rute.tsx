@@ -1,19 +1,29 @@
 "use client";
 
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { PageHeading } from "@/components/ui/PageHeading";
 import { SourceNote } from "@/components/ui/SourceNote";
-import { INDEKS_SIMULASI, JENIS_LABEL, KOTA, kantorDi, kantorJenis } from "@/lib/data/kantor";
+import { JENIS_LABEL, KOTA, kantorDi, kantorJenis } from "@/lib/data/kantor";
+import { useIndeksKantor } from "@/features/peta/useIndeksKantor";
 import { gabungMpp, perkiraanSelesai, shortOf, type OfficeKind } from "@/lib/rules";
 import { useCek } from "@/stores/cek";
 import { useCekHydrated } from "@/stores/use-hydrated";
 import { LaporDialog } from "@/features/lapor/LaporDialog";
+import { PanelRute } from "./PanelRute";
+import type { Henti } from "./PetaRute";
 import { useDiagnosis } from "./useDiagnosis";
+
+/* Peta tampil di kolom kanan pada layar lebar, dan di bawah judul pada layar sempit; hanya satu yang dipasang. */
+const MQ_LEBAR = "(min-width: 1024px)";
+const langganLebar = (cb: () => void) => {
+  const m = window.matchMedia(MQ_LEBAR);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
 
 const fmtTanggal = (d: Date) => d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
 
@@ -24,6 +34,10 @@ export function Rute() {
   const tenggat = useCek((s) => s.tenggat);
   const [hemat, setHemat] = useState(false);
   const [laporKantor, setLaporKantor] = useState<string | null>(null);
+  const [versi, setVersi] = useState(0);
+  const [aktif, setAktif] = useState<number | null>(null);
+  const muat = useIndeksKantor(ready, versi);
+  const lebar = useSyncExternalStore(langganLebar, () => window.matchMedia(MQ_LEBAR).matches, () => true);
 
   const kantor = kantorDi(kota);
   const mpp = kantor?.find((k) => k.jenis === "mpp") ?? null;
@@ -35,6 +49,23 @@ export function Rute() {
     kantor?.forEach((k) => (out[k.jenis] = k.slaHari[1]));
     return out;
   }, [kantor]);
+
+  const henti = useMemo<Henti[]>(
+    () =>
+      steps.flatMap((s, i) => {
+        const k = kantorJenis(kota, s.office);
+        return k ? [{ id: k.id, nomor: i + 1, nama: k.nama, lokasi: k.lokasi, jenis: s.office, simulasi: k.simulasi }] : [];
+      }),
+    [steps, kota],
+  );
+
+  // Pin diketuk: sorot langkahnya dan gulir kartunya ke layar.
+  const pilihDariPeta = (nomor: number) => {
+    setAktif(nomor);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(`langkah-${nomor}`)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  };
+
   if (!ready) return <div className="min-h-[60vh]" aria-busy="true" />;
 
   // Tanggal hari ini hanya dibaca di klien (setelah hidrasi), bukan saat prerender.
@@ -93,20 +124,29 @@ export function Rute() {
           </p>
         )}
 
+        {!lebar && (
+          <div className="mt-6">
+            <PanelRute henti={henti} aktif={aktif} onPilih={setAktif} />
+          </div>
+        )}
+
         <LayoutGroup>
           <ol className="mt-8 space-y-4">
             <AnimatePresence mode="popLayout" initial={false}>
               {steps.map((s, i) => {
                 const k = kantorJenis(kota, s.office);
-                const indeks = k ? INDEKS_SIMULASI[k.id] : undefined;
+                const indeks = k && muat.status === "siap" ? muat.indeks[k.id] : undefined;
                 return (
                   <motion.li
                     key={s.office}
+                    id={`langkah-${i + 1}`}
                     layout
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
-                    className="rounded-card border border-line bg-panel p-5"
+                    className={`scroll-mt-28 rounded-card border bg-panel p-5 transition-[border-color,box-shadow] ${
+                      aktif === i + 1 ? "border-accent shadow-card" : "border-line"
+                    }`}
                   >
                     <div className="flex items-start gap-4">
                       <motion.span
@@ -142,7 +182,13 @@ export function Rute() {
                               </div>
                               <div>
                                 <dt className="text-muted">Versi warga</dt>
-                                <dd className="font-medium">{indeks ? `${indeks.rataHari.toLocaleString("id-ID")} hari` : "kurang data"}</dd>
+                                <dd className="font-medium">{muat.status === "memuat"
+                                    ? "memuat…"
+                                    : indeks && indeks.status !== "kurang-data" && indeks.rataHari !== null
+                                      ? `${indeks.rataHari.toLocaleString("id-ID")} hari`
+                                      : muat.status === "galat"
+                                        ? "gagal dimuat"
+                                        : "kurang data"}</dd>
                               </div>
                               <div>
                                 <dt className="text-muted">Jam</dt>
@@ -151,7 +197,7 @@ export function Rute() {
                             </dl>
                             <div className="mt-4 flex flex-wrap items-center gap-2">
                               {i === 0 ? <Chip tone="ok">Bisa dimulai</Chip> : <Chip tone="neutral">Setelah langkah {i}</Chip>}
-                              <Chip tone="simulasi">Data simulasi</Chip>
+                              <Chip tone="simulasi">{k.simulasi ? "Data simulasi" : "Perkiraan, cek ke kantor"}</Chip>
                             </div>
                             <div className="mt-4 flex flex-wrap gap-4 text-[14px] font-medium">
                               <Link href={`/cek/berkas?langkah=${i + 1}`} transitionTypes={["nav-forward"]} className="underline-offset-4 hover:underline">
@@ -179,16 +225,7 @@ export function Rute() {
       </div>
 
       <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start" aria-label="Peta dan langkah berikutnya">
-        <figure className="overflow-hidden rounded-card border border-line bg-panel">
-          <div className="relative">
-            <Image src="/img/peta-rute-terang.jpg" alt="" width={1200} height={760} sizes="440px" className="h-auto w-full [[data-tema=gelap]_&]:hidden" />
-            <Image src="/img/peta-rute-gelap.jpg" alt="" width={1200} height={760} sizes="440px" className="hidden h-auto w-full [[data-tema=gelap]_&]:block" />
-            <p className="absolute bottom-2 right-2 rounded bg-panel/80 px-1.5 text-[11px] text-muted">© kontributor OpenStreetMap</p>
-          </div>
-          <figcaption className="p-4 text-[13px] leading-[1.5] text-muted">
-            Gambar peta contoh untuk Jakarta Timur. Peta interaktif dengan pin bernomor menyusul di tahap berikutnya.
-          </figcaption>
-        </figure>
+        {lebar && <PanelRute henti={henti} aktif={aktif} onPilih={pilihDariPeta} />}
         <div className="rounded-card border border-line bg-panel-2 p-5">
           <p className="text-[14px] text-muted">Langkah berikutnya</p>
           <p className="mt-2 text-[17px] font-medium">Siapkan berkas dan draf surat untuk tiap kantor.</p>
@@ -202,7 +239,13 @@ export function Rute() {
           </Link>
         </div>
       </aside>
-      <LaporDialog kantorId={laporKantor} onTutup={() => setLaporKantor(null)} />
+      <LaporDialog
+        kantorId={laporKantor}
+        onTutup={() => {
+          setLaporKantor(null);
+          setVersi((v) => v + 1);
+        }}
+      />
     </div>
   );
 }

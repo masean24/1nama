@@ -4,7 +4,9 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useMemo, useRef } from "react";
 import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
-import { HURUF_PIN, STATUS_LABEL, type KantorPeta } from "./data";
+import { JENIS_SINGKAT, STATUS_LABEL, type KantorPeta } from "./data";
+import { htmlPinKantor } from "./ikon-kantor";
+import { usePetaTerpasang } from "./usePetaTerpasang";
 
 /*
  * Peta Leaflet + ubin OpenStreetMap (plan/03: dimuat dinamis tanpa SSR).
@@ -24,17 +26,15 @@ const PUSAT_JAKARTA: [number, number] = [-6.2, 106.845];
 
 const kurangiGerak = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** Tetesan berwarna status indeks dengan ikon jenis kantor; ujung bawah tepat di koordinat kantor. */
 function ikon(k: KantorPeta, i: number, aktif: boolean) {
-  const status = k.indeks.status;
-  if (aktif) {
-    return L.divIcon({
-      className: "",
-      html: `<span class="pin-aktif pin-${status}"><b>${HURUF_PIN[k.jenis]}</b></span>`,
-      iconSize: [40, 40],
-      iconAnchor: [3, 43],
-    });
-  }
-  return L.divIcon({ className: "", html: `<span class="pin pin-${status}" style="--i:${i}"></span>`, iconSize: [22, 22], iconAnchor: [11, 11] });
+  const kelas = `pin-${k.indeks.status}${aktif ? " pin-terpilih" : ""}`;
+  return L.divIcon({
+    className: "",
+    html: `<span style="--i:${i}">${htmlPinKantor(k.jenis, kelas)}</span>`,
+    iconSize: [40, 46],
+    iconAnchor: [18, 44],
+  });
 }
 
 export default function PetaLeaflet({
@@ -49,6 +49,8 @@ export default function PetaLeaflet({
   /** Ruang yang tertutup panel di atas peta (px), agar pin tidak tersembunyi di baliknya. */
   ruang: Ruang;
 }) {
+  // Lepas peta saat halaman disembunyikan Next.js, pasang baru saat tampil lagi (usePetaTerpasang).
+  if (!usePetaTerpasang()) return <div className="size-full bg-panel-2" aria-hidden="true" />;
   return (
     <MapContainer
       center={PUSAT_JAKARTA}
@@ -80,7 +82,7 @@ function Pin({ k, i, aktif, onPilih }: { k: KantorPeta; i: number; aktif: boolea
       position={k.lokasi}
       icon={icon}
       zIndexOffset={aktif ? 1000 : 0}
-      title={`${k.nama}: ${STATUS_LABEL[k.indeks.status]}${persen !== null ? `, ${persen}% tidak diminta bayar` : ""}`}
+      title={`${k.nama} (${JENIS_SINGKAT[k.jenis]}): ${STATUS_LABEL[k.indeks.status]}${persen !== null ? `, ${persen}% tidak diminta bayar` : ""}`}
       alt={k.nama}
       keyboard
       eventHandlers={{ click: () => onPilih(k.id), keypress: (e) => (e.originalEvent as KeyboardEvent).key === "Enter" && onPilih(k.id) }}

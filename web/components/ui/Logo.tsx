@@ -1,24 +1,39 @@
 import Link from "next/link";
 
-/** "SN" di ubin kuning. Logo di header bernama view-transition (anchor) agar tetap diam saat halaman berganti; nama itu hanya boleh ada sekali per halaman. */
-export function Logo({ tone = "accent", anchor = true }: { tone?: "accent" | "brand"; anchor?: boolean }) {
+/*
+ * Logo "Satu S" (design/logo/satu-s di cabang claude/logo-design-options-969b00): dua belahan huruf S
+ * yang berpadu, kuning untuk data warga dan biru tua untuk dokumen resmi. Warna ikut token, jadi di
+ * tema gelap belahan biru tua otomatis menjadi terang.
+ */
+const BELAHAN = "M98 4H30A34 34 0 0 0 30 72H70A10 10 0 0 0 70 52H30A14 14 0 0 1 30 24H78Z";
+
+export function TandaLogo({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="-10 -10 120 120" className={className} aria-hidden="true" focusable="false">
+      <g transform="rotate(-18 50 50)">
+        <path d={BELAHAN} className="fill-accent" />
+        <path d={BELAHAN} transform="rotate(180 50 50)" className="fill-brand-strong" />
+      </g>
+    </svg>
+  );
+}
+
+/** Logo di header bernama view-transition (anchor) agar tetap diam saat halaman berganti; nama itu hanya boleh ada sekali per halaman. */
+export function Logo({ anchor = true }: { anchor?: boolean }) {
   return (
     <Link
       href="/"
       transitionTypes={["nav-back"]}
-      className="group inline-flex items-center gap-2.5 rounded-lg font-medium text-text"
+      className="group inline-flex items-center gap-2 rounded-lg font-medium text-text"
       aria-label="Satu Nama, ke beranda"
     >
       <span
         style={anchor ? { viewTransitionName: "logo" } : undefined}
-        className={`grid size-8 place-items-center rounded-lg text-[13px] font-semibold transition-transform duration-300 ease-out-soft group-hover:-rotate-6 ${
-          tone === "accent" ? "bg-accent text-on-accent" : "bg-brand-strong text-bg"
-        }`}
-        aria-hidden="true"
+        className="block size-8 shrink-0 transition-transform duration-300 ease-out-soft group-hover:-rotate-12"
       >
-        SN
+        <TandaLogo className="size-full" />
       </span>
-      <span className="text-[17px] tracking-[-0.01em] md:text-[20px]">Satu Nama</span>
+      <span className="text-[17px] font-semibold tracking-[-0.01em] whitespace-nowrap md:text-[19px]">Satu Nama</span>
     </Link>
   );
 }

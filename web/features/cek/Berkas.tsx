@@ -130,6 +130,16 @@ export function Berkas() {
             </p>
           </motion.section>
         </AnimatePresence>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-card border border-line bg-panel-2 p-5">
+          <p className="max-w-[420px] text-[15px]">
+            <span className="block font-medium">Sudah ke kantor?</span>
+            <span className="text-muted">Tandai tiap langkah dan lihat skor keselarasan naik.</span>
+          </p>
+          <ButtonLink href="/progres" transitionTypes={["nav-forward"]} size="sm" style={{ viewTransitionName: "cta-lanjut" }}>
+            Pantau progres
+          </ButtonLink>
+        </div>
       </div>
 
       <Surat step={step} />

@@ -1,11 +1,11 @@
-import { indeksKantor } from "@/lib/api/laporan";
+import { INDEKS_KOSONG, type PetaIndeks } from "@/lib/api/kantor";
 import { KOTA, semuaKantor, type Kantor, type KotaId } from "@/lib/data/kantor";
 import type { Indeks, StatusIndeks } from "@/lib/lapor/model";
 import type { OfficeKind } from "@/lib/rules";
 
 /*
- * Data untuk Peta Transparansi. Sekarang dibangun dari data simulasi di browser;
- * nanti diganti GET /v1/kantor yang sudah membawa `kota` dan `indeks` (plan/04 §4.3).
+ * Data untuk Peta Transparansi: data kurasi kantor digabung dengan `indeks` dari GET /v1/kantor
+ * (atau mock di browser bila tanpa server, lib/api/kantor.ts).
  */
 
 export interface KantorPeta extends Kantor {
@@ -25,9 +25,6 @@ export const FILTER_JENIS: { id: FilterJenis; label: string }[] = [
 ];
 
 export const JENIS_SINGKAT: Record<OfficeKind, string> = { dukcapil: "Dukcapil", mpp: "MPP", sekolah: "Pendidikan", pn: "PN", bpjs: "BPJS" };
-
-/** Huruf di pin terpilih. */
-export const HURUF_PIN: Record<OfficeKind, string> = { dukcapil: "D", mpp: "M", sekolah: "S", pn: "PN", bpjs: "B" };
 
 export const LAYANAN_KANTOR: Record<OfficeKind, string> = {
   dukcapil: "KTP-el · KK · Akta Kelahiran",
@@ -52,9 +49,9 @@ export function labelKota(id: KotaId): string {
   return KOTA.find((k) => k.id === id)?.label ?? id;
 }
 
-/** Hanya dipanggil di klien: indeks mock membaca localStorage. */
-export function muatKantorPeta(): KantorPeta[] {
-  return semuaKantor().flatMap(({ kantor }) => kantor.map((k) => ({ ...k, kota: kotaDari(k.id), indeks: indeksKantor(k.id) })));
+/** Kantor tanpa indeks di server tampil sebagai "Belum cukup laporan". */
+export function gabungKantorPeta(indeks: PetaIndeks): KantorPeta[] {
+  return semuaKantor().flatMap(({ kantor }) => kantor.map((k) => ({ ...k, kota: kotaDari(k.id), indeks: indeks[k.id] ?? INDEKS_KOSONG })));
 }
 
 const PERINGKAT: Record<StatusIndeks, number> = { sesuai: 0, perhatian: 1, "kurang-data": 2 };

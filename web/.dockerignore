@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+*.tsbuildinfo
+npm-debug.log*
+
+# Rahasia lokal tidak boleh masuk image
+.env
+.env.*
+*.env
+!.env.example

@@ -14,6 +14,7 @@ export type HasilLaporan =
 
 const BASE = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ?? "";
 
+export const API_BASE = BASE;
 export const memakaiMock = !BASE;
 
 export async function postLaporan(body: LaporanBaru): Promise<HasilLaporan> {
@@ -70,7 +71,7 @@ function tulis(kunci: string, nilai: unknown) {
 
 /**
  * Indeks satu kantor dari data mock (seed simulasi + laporan yang dikirim di perangkat ini).
- * Nanti diganti kolom `indeks` dari GET /v1/kantor. Hanya dipanggil di klien.
+ * Dipakai lib/api/kantor.ts bila tidak ada server. Hanya dipanggil di klien.
  */
 export function indeksKantor(kantorId: string): Indeks {
   const k = kantorById(kantorId);

@@ -9,7 +9,9 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "peeps": "node scripts/build-peeps.mjs"
+    "peeps": "node scripts/build-peeps.mjs",
+    "rute": "node scripts/rute-kantor.mjs",
+    "seed": "node scripts/seed-kantor.mts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
