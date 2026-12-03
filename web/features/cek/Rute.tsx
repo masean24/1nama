@@ -54,7 +54,7 @@ export function Rute() {
     () =>
       steps.flatMap((s, i) => {
         const k = kantorJenis(kota, s.office);
-        return k ? [{ id: k.id, nomor: i + 1, nama: k.nama, lokasi: k.lokasi, pn: s.office === "pn" }] : [];
+        return k ? [{ id: k.id, nomor: i + 1, nama: k.nama, lokasi: k.lokasi, jenis: s.office }] : [];
       }),
     [steps, kota],
   );

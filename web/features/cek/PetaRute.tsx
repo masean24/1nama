@@ -4,10 +4,13 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useMemo, useRef } from "react";
 import { MapContainer, Marker, Polyline, TileLayer, useMap } from "react-leaflet";
+import { htmlPinKantor } from "@/features/peta/ikon-kantor";
+import { usePetaTerpasang } from "@/features/peta/usePetaTerpasang";
 import { ruteUrut, type Titik } from "@/lib/peta/rute";
+import type { OfficeKind } from "@/lib/rules";
 
 /*
- * Peta rute kunjungan: pin bernomor sesuai urutan langkah dan garis jalan antarkantor
+ * Peta rute kunjungan: pin berikon jenis kantor dengan lencana nomor urut, dan garis jalan antarkantor
  * yang sudah dipra-hitung (lib/peta/rute.ts). Hanya koordinat kantor publik; lokasi warga tidak dipakai.
  */
 
@@ -16,12 +19,18 @@ export interface Henti {
   nomor: number;
   nama: string;
   lokasi: Titik;
-  pn: boolean;
+  jenis: OfficeKind;
 }
 
 const kurangiGerak = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function PetaRute({ henti, aktif, onPilih }: { henti: Henti[]; aktif: number | null; onPilih: (nomor: number) => void }) {
+export default function PetaRute(props: { henti: Henti[]; aktif: number | null; onPilih: (nomor: number) => void }) {
+  // Lepas peta saat halaman disembunyikan Next.js, pasang baru saat tampil lagi (usePetaTerpasang).
+  if (!usePetaTerpasang()) return <div className="size-full bg-panel-2" aria-hidden="true" />;
+  return <IsiPetaRute {...props} />;
+}
+
+function IsiPetaRute({ henti, aktif, onPilih }: { henti: Henti[]; aktif: number | null; onPilih: (nomor: number) => void }) {
   const ruas = useMemo(() => ruteUrut(henti.map((h) => h.id)), [henti]);
   const lokasi = useMemo(() => new Map(henti.map((h) => [h.id, h.lokasi])), [henti]);
 
@@ -75,11 +84,11 @@ function Pin({ h, aktif, onPilih }: { h: Henti; aktif: boolean; onPilih: (nomor:
     () =>
       L.divIcon({
         className: "",
-        html: `<span class="pin-nomor${h.pn ? " pin-nomor-pn" : ""}${aktif ? " pin-nomor-aktif" : ""}">${h.nomor}</span>`,
-        iconSize: [32, 32],
-        iconAnchor: [16, 16],
+        html: htmlPinKantor(h.jenis, `pin-langkah${h.jenis === "pn" ? " pin-langkah-pn" : ""}${aktif ? " pin-terpilih" : ""}`, h.nomor),
+        iconSize: [40, 46],
+        iconAnchor: [18, 44],
       }),
-    [h.nomor, h.pn, aktif],
+    [h.nomor, h.jenis, aktif],
   );
   return (
     <Marker

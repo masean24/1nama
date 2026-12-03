@@ -26,9 +26,6 @@ export const FILTER_JENIS: { id: FilterJenis; label: string }[] = [
 
 export const JENIS_SINGKAT: Record<OfficeKind, string> = { dukcapil: "Dukcapil", mpp: "MPP", sekolah: "Pendidikan", pn: "PN", bpjs: "BPJS" };
 
-/** Huruf di pin terpilih. */
-export const HURUF_PIN: Record<OfficeKind, string> = { dukcapil: "D", mpp: "M", sekolah: "S", pn: "PN", bpjs: "B" };
-
 export const LAYANAN_KANTOR: Record<OfficeKind, string> = {
   dukcapil: "KTP-el · KK · Akta Kelahiran",
   mpp: "Loket Dukcapil · BPJS Kesehatan",

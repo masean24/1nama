@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useMemo } from "react";
 import { SUMBER_RUTE, formatDurasi, formatJarak, ruteUrut, tautanGoogleMaps } from "@/lib/peta/rute";
+import { IkonKantor, NAMA_IKON } from "@/features/peta/ikon-kantor";
 import type { Henti } from "./PetaRute";
 
 const PetaRute = dynamic(() => import("./PetaRute"), {
@@ -30,6 +31,20 @@ export function PanelRute({ henti, aktif, onPilih }: { henti: Henti[]; aktif: nu
         <PetaRute henti={henti} aktif={aktif} onPilih={onPilih} />
       </div>
       <figcaption className="p-4">
+        <ul aria-label="Legenda pin" className="mb-3 flex flex-wrap gap-x-4 gap-y-1.5 border-b border-line pb-3 text-[13px] text-muted">
+          {[...new Set(henti.map((h) => h.jenis))].map((j) => (
+            <li key={j} className="flex items-center gap-1.5">
+              <IkonKantor jenis={j} className="size-4 shrink-0 text-text" />
+              {NAMA_IKON[j]}
+            </li>
+          ))}
+          <li className="flex items-center gap-1.5">
+            <span aria-hidden="true" className="grid size-4 place-items-center rounded-full bg-accent text-[10px] font-bold text-on-accent">
+              1
+            </span>
+            Nomor = urutan kunjungan
+          </li>
+        </ul>
         {ruas.length > 0 ? (
           <>
             <p className="text-[14px] text-muted">

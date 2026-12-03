@@ -8,8 +8,10 @@ import { useCallback, useMemo, useState, useSyncExternalStore, type ReactNode } 
 import { Chip } from "@/components/ui/Chip";
 import { LaporDialog } from "@/features/lapor/LaporDialog";
 import { KOTA, type KotaId } from "@/lib/data/kantor";
+import type { OfficeKind } from "@/lib/rules";
 import { useCekHydrated } from "@/stores/use-hydrated";
-import { FILTER_JENIS, gabungKantorPeta, labelKota, urutkanTerbaik, type FilterJenis, type KantorPeta } from "./data";
+import { FILTER_JENIS, JENIS_SINGKAT, gabungKantorPeta, labelKota, urutkanTerbaik, type FilterJenis, type KantorPeta } from "./data";
+import { IkonKantor, NAMA_IKON, TetesanContoh } from "./ikon-kantor";
 import { KartuKantor } from "./KartuKantor";
 import { useIndeksKantor } from "./useIndeksKantor";
 
@@ -27,7 +29,7 @@ const subscribe = (cb: () => void) => {
 
 /** Ruang yang tertutup panel: di desktop panel filter 340 px di kiri; di ponsel judul + pil di atas dan lembar ringkas di bawah. */
 const RUANG_DESKTOP = { kiri: 356, atas: 56, bawah: 0, kananPilih: 376, bawahPilih: 0 };
-const RUANG_HP = { kiri: 0, atas: 96, bawah: 190, kananPilih: 0, bawahPilih: 330 };
+const RUANG_HP = { kiri: 0, atas: 96, bawah: 250, kananPilih: 0, bawahPilih: 330 };
 
 type FilterKota = "semua" | KotaId;
 
@@ -301,17 +303,52 @@ function Legenda({ ringkas = false, className = "" }: { ringkas?: boolean; class
     { kelas: "pin-perhatian", label: "Perlu perhatian", sub: "Di bawah 90% atau lebih lama dari janji" },
     { kelas: "pin-kurang-data", label: "Belum cukup laporan", sub: "Kurang dari 5 laporan" },
   ];
+  const jenis: OfficeKind[] = ["dukcapil", "mpp", "sekolah", "pn", "bpjs"];
+
+  if (ringkas) {
+    return (
+      <div className={className}>
+        <ul aria-label="Warna pin: indeks warga" className="flex flex-wrap gap-x-4 gap-y-1.5">
+          {baris.map((b) => (
+            <li key={b.kelas} className="flex items-center gap-1.5 text-[13px]">
+              <TetesanContoh kelas={b.kelas} className="h-[18px] w-4 shrink-0" />
+              {b.label}
+            </li>
+          ))}
+        </ul>
+        <ul aria-label="Ikon pin: jenis kantor" className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1.5">
+          {jenis.map((j) => (
+            <li key={j} className="flex items-center gap-1 text-[13px] text-muted">
+              <IkonKantor jenis={j} className="size-4 shrink-0 text-text" />
+              {JENIS_SINGKAT[j]}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   return (
     <div className={className}>
-      {!ringkas && <h2 className="text-[14px] font-semibold">Legenda indeks warga</h2>}
-      <ul className={ringkas ? "flex flex-wrap gap-x-4 gap-y-1.5" : "mt-3 space-y-3"}>
+      <h2 className="text-[14px] font-semibold">Legenda</h2>
+      <h3 className="mt-3 text-[13px] text-muted">Warna pin: indeks warga</h3>
+      <ul className="mt-2 space-y-3">
         {baris.map((b) => (
           <li key={b.kelas} className="flex items-start gap-2.5">
-            <span className={`pin pin-diam ${b.kelas} mt-0.5 shrink-0 ${ringkas ? "scale-75" : ""}`} aria-hidden="true" />
+            <TetesanContoh kelas={b.kelas} className="mt-0.5 h-[23px] w-5 shrink-0" />
             <span>
               <span className="block text-[14px]">{b.label}</span>
-              {!ringkas && <span className="block text-[13px] text-muted">{b.sub}</span>}
+              <span className="block text-[13px] text-muted">{b.sub}</span>
             </span>
+          </li>
+        ))}
+      </ul>
+      <h3 className="mt-5 text-[13px] text-muted">Ikon di dalam pin: jenis kantor</h3>
+      <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2">
+        {jenis.map((j) => (
+          <li key={j} className="flex items-center gap-2 text-[14px]">
+            <IkonKantor jenis={j} className="size-5 shrink-0" />
+            {j === "sekolah" ? "Pendidikan" : NAMA_IKON[j]}
           </li>
         ))}
       </ul>

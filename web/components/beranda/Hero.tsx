@@ -98,7 +98,7 @@ export function Hero() {
         };
 
   return (
-    <section id="beranda" aria-labelledby="h-hero" className="relative -mt-16 overflow-hidden pt-16 md:-mt-[76px] md:pt-[76px]">
+    <section id="beranda" aria-labelledby="h-hero" className="relative -mt-16 overflow-hidden pt-16 md:-mt-[72px] md:pt-[72px]">
       {/* Cahaya lembut di kanan atas, seperti di frame */}
       <div
         aria-hidden="true"
