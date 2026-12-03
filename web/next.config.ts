@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Coolify menjalankan image Docker; output standalone menyalin hanya berkas yang dibutuhkan server.
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
