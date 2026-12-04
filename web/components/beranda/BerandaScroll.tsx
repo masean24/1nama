@@ -15,7 +15,7 @@ const EASE = "power3.out";
  *   data-reveal / data-stagger                judul dan isi masuk bergiliran
  *   data-hero-copy / data-crowd               hero menjauh saat digulir (paralaks)
  *   data-meja / data-meja-row / data-cell     Meja Huruf: baris masuk, huruf beda menyala
- *   data-band-bg / data-odometer / data-paper / data-stamp   pita tarif
+ *   data-band-bg / data-hitung / data-paper / data-stamp     pita tarif
  *   data-parallax / data-float / data-footer-word            kedalaman
  * Keadaan awal tersembunyi hanya dipasang di sini (JS aktif, gerak tidak dikurangi),
  * jadi tanpa JavaScript halaman tetap lengkap.
@@ -135,11 +135,23 @@ export function BerandaScroll({ children }: { children: ReactNode }) {
               scrollTrigger: { trigger: band, start: "top bottom", end: "top 30%", scrub: true },
             },
           );
-          gsap.fromTo(
-            q("[data-odometer]"),
-            { yPercent: 0, y: 0 },
-            { yPercent: -90, duration: 1.6, ease: "power4.inOut", scrollTrigger: { trigger: band, start: "top 60%", once: true } },
-          );
+          // Penghitung tarif: Rp 150.000 turun ke Rp 0 (kelipatan 1.000). Tanpa JS teksnya sudah "0".
+          const hitung = q("[data-hitung]")[0];
+          if (hitung) {
+            const rupiah = new Intl.NumberFormat("id-ID");
+            const nilai = { v: 150000 };
+            const tulis = () => {
+              hitung.textContent = rupiah.format(Math.round(nilai.v / 1000) * 1000);
+            };
+            tulis();
+            gsap.to(nilai, {
+              v: 0,
+              duration: 2,
+              ease: "power3.inOut",
+              onUpdate: tulis,
+              scrollTrigger: { trigger: band, start: "top 60%", once: true },
+            });
+          }
           const receipt = q("[data-receipt]")[0];
           if (receipt) {
             const tl = gsap.timeline({ scrollTrigger: { trigger: receipt, start: "top 70%", once: true } });

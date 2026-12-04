@@ -114,7 +114,7 @@ export function Footer({ dicekPada = "30 Nov 2026" }: { dicekPada?: string }) {
       </div>
       <p
         aria-hidden="true"
-        className="pointer-events-none mt-2 select-none whitespace-nowrap bg-gradient-to-b from-steel to-transparent bg-clip-text pl-[4vw] text-[min(12vw,132px)] leading-[0.82] tracking-[-0.05em] text-transparent"
+        className="pointer-events-none mt-2 select-none whitespace-nowrap bg-gradient-to-b from-steel to-transparent bg-clip-text pr-[0.05em] text-center text-[min(12vw,132px)] leading-[0.82] tracking-[-0.05em] text-transparent"
         data-footer-word
       >
         Satu Nama

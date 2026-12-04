@@ -5,13 +5,16 @@ import { useEffect, useState } from "react";
 import { scrollToTarget } from "@/components/motion/scroll-target";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Chip, type ChipTone } from "@/components/ui/Chip";
+import { TandaLogo } from "@/components/ui/Logo";
 import { Crowd } from "./Crowd";
 
 /*
  * Hero Beranda (Figma 76:136). Koordinat ilustrasi dalam bingkai 1280 x 784 (di bawah header).
  * Urutan cerita mengikuti timeline gerak Figma, dipadatkan ke ±6 detik:
- *   warga muncul -> selisih ditemukan (gelembung A, B) -> nama acuan diketik -> benang menuju SN
+ *   warga muncul -> selisih ditemukan (gelembung A, B) -> nama acuan diketik -> benang menuju logo
  *   -> komet membawa amplop ke warga -> gelembung "Sesuai" -> lencana centang.
+ * Warga yang dilingkari (figur Open Peeps 04, perempuan berambut panjang, x 163-403) adalah Nur Hidayah.
+ * Semua dokumennya tersambung ke benang miliknya: Ijazah di atasnya, KTP-el lewat cabang ke titik temu.
  */
 const W = 1280;
 const H = 784;
@@ -19,8 +22,28 @@ const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
 const TEKS_ACUAN = "Nur Hidayah";
 const BENANG = "M300 614 C 380 520, 520 400, 700 330 S 960 262, 1026 280";
+/* Titik di BENANG pada t = 0.65 ruas pertama; cabang KTP-el bertemu benang di sini. */
+const TEMU = { x: 527, y: 419 };
+const CABANG_KTP = `M700 516 C 640 516, 566 478, ${TEMU.x} ${TEMU.y}`;
 
-function Bubble({ tone, chip, text, delay, x, y }: { tone: ChipTone; chip: string; text: string; delay: number; x: number; y: number }) {
+function Bubble({
+  tone,
+  chip,
+  text,
+  delay,
+  x,
+  y,
+  badge,
+}: {
+  tone: ChipTone;
+  chip: string;
+  text: string;
+  delay: number;
+  x: number;
+  y: number;
+  /** Lencana centang di sudut kanan atas, muncul pada detik ini. */
+  badge?: number;
+}) {
   const reduce = useReducedMotion();
   return (
     <motion.p
@@ -34,6 +57,18 @@ function Bubble({ tone, chip, text, delay, x, y }: { tone: ChipTone; chip: strin
         {chip}
       </Chip>
       {text}
+      {badge !== undefined && (
+        <motion.span
+          className="absolute -right-[0.7cqw] -top-[0.7cqw] grid size-[1.7cqw] place-items-center rounded-full bg-ok text-bg"
+          initial={reduce ? false : { opacity: 0, scale: 0.4 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ type: "spring", visualDuration: 0.5, bounce: 0.5, delay: reduce ? 0 : badge - delay }}
+        >
+          <svg viewBox="0 0 16 16" className="size-[0.95cqw]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+            <path d="m4 8.4 2.6 2.6L12 5.6" />
+          </svg>
+        </motion.span>
+      )}
     </motion.p>
   );
 }
@@ -130,7 +165,7 @@ export function Hero() {
             dan berapa biayanya.
           </p>
           <div className="hero-in mt-8 flex flex-wrap gap-3 lg:mt-[clamp(16px,3.6cqh,32px)]" style={{ ["--d" as string]: "0.45s" }}>
-            <ButtonLink href="/cek" variant="primary" style={{ viewTransitionName: "cta-lanjut" }}>
+            <ButtonLink href="/cek" variant="primary">
               Periksa nama
             </ButtonLink>
             <Button variant="secondary" onClick={() => scrollToTarget("#cara-kerja")}>
@@ -150,12 +185,17 @@ export function Hero() {
               <mask id="benang-mask" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
                 <motion.path d={BENANG} stroke="white" strokeWidth="8" {...draw(1.8, 1.0)} />
               </mask>
+              <mask id="cabang-mask" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+                <motion.path d={CABANG_KTP} stroke="white" strokeWidth="8" {...draw(2.3, 0.5)} />
+              </mask>
             </defs>
-            {/* Benang putus-putus dari warga ke SN */}
+            {/* Benang putus-putus dari Nur Hidayah ke logo Satu Nama */}
             <path d={BENANG} stroke="var(--c-steel)" strokeWidth="1.4" strokeDasharray="4 6" mask="url(#benang-mask)" />
+            {/* Cabang dari gelembung KTP-el yang bertemu benang Nur Hidayah, bukan menunjuk warga lain */}
+            <path d={CABANG_KTP} stroke="var(--c-steel)" strokeWidth="1.4" strokeDasharray="4 6" mask="url(#cabang-mask)" />
+            <motion.circle cx={TEMU.x} cy={TEMU.y} r="4" fill="var(--c-steel)" style={{ transformOrigin: `${TEMU.x}px ${TEMU.y}px` }} {...pop(2.75)} />
             <motion.path d="M876 452 L846 496" stroke="var(--c-steel)" strokeWidth="1.2" {...draw(3.6, 0.3)} />
-            <motion.path d="M846 536 L822 612" stroke="var(--c-steel)" strokeWidth="1.2" {...draw(1.5, 0.4)} />
-            {/* Komet kuning dari SN ke amplop */}
+            {/* Komet kuning dari logo ke amplop */}
             <motion.path d="M1028 290 C 990 310, 925 370, 886 430" stroke="var(--c-accent)" strokeWidth="10" opacity="0.5" filter="url(#comet-glow)" {...draw(2.9, 1.1)} />
             <motion.path d="M1028 290 C 990 310, 925 370, 886 430" stroke="var(--c-accent)" strokeWidth="3.5" strokeLinecap="round" {...draw(2.9, 1.1)} />
             {/* Cincin target di sekitar warga yang namanya beda */}
@@ -186,27 +226,17 @@ export function Hero() {
           </svg>
 
           <motion.span
-            className="absolute grid size-[5cqw] place-items-center rounded-[1.4cqw] bg-brand-strong text-[1.56cqw] font-medium text-bg shadow-sn"
+            className="absolute grid size-[5cqw] place-items-center rounded-[1.4cqw] border border-line bg-panel shadow-sn"
             style={{ left: pct(1028, W), top: pct(224, H) }}
             {...pop(1.6)}
           >
-            SN
+            <TandaLogo className="size-[3.6cqw]" />
           </motion.span>
           <ComposePill className="absolute" scaled style={{ left: pct(935, W), top: pct(304, H) }} />
 
           <Bubble tone="warn" chip="Beda 1 huruf" text="Ijazah: Nur Hidayat" delay={0.9} x={157} y={496} />
           <Bubble tone="brand" chip="Beda spasi" text="KTP-el: Nurhidayah" delay={1.4} x={700} y={496} />
-          <Bubble tone="ok" chip="Sesuai" text="Ijazah sudah sama dengan Akta" delay={4.4} x={967} y={496} />
-
-          <motion.span
-            className="absolute grid size-[2.03cqw] place-items-center rounded-full bg-ok text-bg"
-            style={{ left: pct(1153, W), top: pct(574, H) }}
-            {...pop(5.6)}
-          >
-            <svg viewBox="0 0 16 16" className="size-[1.09cqw]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <path d="m4 8.4 2.6 2.6L12 5.6" />
-            </svg>
-          </motion.span>
+          <Bubble tone="ok" chip="Sesuai" text="Ijazah sudah sama dengan Akta" delay={4.4} x={967} y={496} badge={5.6} />
         </div>
 
         {/* Versi ponsel/tablet: pil acuan dan dua gelembung bertumpuk */}

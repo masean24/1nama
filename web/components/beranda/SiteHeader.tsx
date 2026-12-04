@@ -28,10 +28,13 @@ export function SiteHeader() {
       }`}
       data-no-print
     >
-      <div className="page-gutter hero-in flex h-16 items-center justify-between gap-3 md:h-[72px] md:gap-4">
-        <Logo />
+      {/* Tata letak sama dengan TopBar (grid tiga kolom, logo di kiri) agar logo dan menu tidak bergeser antarhalaman. */}
+      <div className="page-gutter grid h-16 grid-cols-[1fr_auto] items-center gap-3 md:h-[72px] md:grid-cols-[1fr_auto_1fr] md:gap-4">
+        <div className="flex min-w-0 items-center">
+          <Logo />
+        </div>
         <NavUtama />
-        <div className="flex items-center gap-2 md:gap-3">
+        <div className="flex items-center justify-self-end gap-2 md:gap-3">
           <ThemeToggle compact />
           <ButtonLink href="/cek" variant="brand" size="sm" className="max-xl:hidden">
             Periksa nama

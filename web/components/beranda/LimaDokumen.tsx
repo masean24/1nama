@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BarisHuruf, labelSelisih } from "@/components/nama/BarisHuruf";
 import { align, tidy } from "@/lib/rules";
+import { KartuIntip } from "./KartuIntip";
 import { LinkContoh } from "./LinkContoh";
 import { SegLine } from "./SegLine";
 
@@ -13,14 +14,17 @@ const BARIS = [
 
 /*
  * "Lima dokumen. Satu nama yang sama." + Meja Huruf (Figma 76:136, seksi kedua).
+ * Satu seksi satu layar: tinggi minimal setinggi layar dikurangi header (64/72 px), isi di tengah vertikal,
+ * jadi saat dibuka lewat "Lihat cara kerja" seksi berikutnya tidak mengintip di bawah.
+ * Ilustrasi kanan: KartuIntip (KK yang bisa diintip menjadi KTP-el).
  * Kartu komparator bernama view-transition "komparator": saat pembaca membuka contoh diagnosis,
  * kartu ini bermorf menjadi komparator di /cek/diagnosis.
  */
 export function LimaDokumen() {
   return (
-    <section id="cara-kerja" aria-labelledby="h-lima" className="relative scroll-mt-16 py-10 md:scroll-mt-[72px] md:py-12" data-seg>
+    <section id="cara-kerja" aria-labelledby="h-lima" className="relative flex min-h-[calc(100svh-4rem)] scroll-mt-16 flex-col justify-center py-8 md:min-h-[calc(100svh-72px)] md:scroll-mt-[72px] md:py-10" data-seg>
       <SegLine />
-      <div className="page-gutter page-max">
+      <div className="page-gutter page-max w-full">
         <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto] lg:gap-10">
           <div>
             <h2 id="h-lima" className="text-section" data-reveal>
@@ -32,23 +36,8 @@ export function LimaDokumen() {
               Huruf yang tidak sama dengan Akta dan KK langsung menyala, lengkap dengan kantor tujuannya.
             </p>
           </div>
-          <div className="relative w-full max-w-[280px] justify-self-end lg:max-w-[300px]" data-float>
-            <Image
-              src="/img/lima/tumpukan-terang.png"
-              alt=""
-              width={492}
-              height={270}
-              className="h-auto w-full [[data-tema=gelap]_&]:hidden"
-              sizes="(min-width: 1024px) 300px, 85vw"
-            />
-            <Image
-              src="/img/lima/tumpukan-gelap.png"
-              alt=""
-              width={492}
-              height={270}
-              className="hidden h-auto w-full [[data-tema=gelap]_&]:block"
-              sizes="(min-width: 1024px) 300px, 85vw"
-            />
+          <div className="relative w-full max-w-[400px] justify-self-center lg:w-[clamp(320px,30vw,440px)] lg:max-w-none lg:justify-self-end" data-float>
+            <KartuIntip />
           </div>
         </div>
 

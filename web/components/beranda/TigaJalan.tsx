@@ -11,12 +11,17 @@ const JALAN = [
 /*
  * "Tiga jalan, satu tujuan." Foto dari desain teman, berlabel Ilustrasi (keputusan K-08).
  * Saat digulir, kartu naik bergiliran dan foto di dalamnya bergeser pelan (paralaks).
+ * Satu seksi satu layar, sama seperti seksi Beranda lainnya.
  */
 export function TigaJalan() {
   return (
-    <section aria-labelledby="h-jalan" className="relative py-10 md:py-12" data-seg>
+    <section
+      aria-labelledby="h-jalan"
+      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-center py-10 md:min-h-[calc(100svh-72px)] md:py-12"
+      data-seg
+    >
       <SegLine />
-      <div className="page-gutter page-max">
+      <div className="page-gutter page-max w-full">
         <h2 id="h-jalan" className="text-section" data-reveal>
           Tiga jalan,
           <br />
