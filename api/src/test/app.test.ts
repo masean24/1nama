@@ -4,7 +4,7 @@ import { createApp } from "../app.js";
 import type { AppConfig } from "../config.js";
 import { createDbConnection, type DbConnection } from "../db/client.js";
 import { ensureSchema } from "../db/migrate.js";
-import { kantor, laporan, rateLimit } from "../db/schema.js";
+import { laporan, rateLimit } from "../db/schema.js";
 import { runSeed } from "../db/seed.js";
 
 const TEST_CONFIG: AppConfig = {
@@ -94,6 +94,16 @@ describe("Satu Nama API integration", () => {
 
   it("GET /v1/kantor mendukung filter kota dan jenis berulang serta menolak parameter invalid", async () => {
     const app = makeApp();
+    const allRes = await app.request("/v1/kantor");
+    expect(allRes.status).toBe(200);
+    const allJson = (await allRes.json()) as {
+      data: Array<{ id: string; indeks: { n: number; status: string } }>;
+    };
+    expect(allJson.data).toHaveLength(21);
+    const jpDukcapil = allJson.data.find((k) => k.id === "jakarta-pusat-dukcapil");
+    expect(jpDukcapil?.indeks.n).toBe(0);
+    expect(jpDukcapil?.indeks.status).toBe("kurang-data");
+
     const res = await app.request("/v1/kantor?kota=jakarta-selatan&jenis=dukcapil&jenis=mpp");
     expect(res.status).toBe(200);
     const json = (await res.json()) as { data: Array<{ id: string }> };
@@ -288,52 +298,6 @@ describe("Satu Nama API integration", () => {
   });
 
   it("menerapkan batas harian per kantor (429 BATAS_HARIAN) dan 10/jam per jaringan (429 TERLALU_SERING)", async () => {
-    // Tambah 2 kantor sementara agar cukup untuk menguji batas 10 laporan/jam.
-    await conn.db.insert(kantor).values([
-      {
-        id: "jakarta-pusat-dukcapil",
-        kota: "jakarta-pusat",
-        jenis: "dukcapil",
-        nama: "Sudin Dukcapil Jakarta Pusat",
-        alamat: "Jl. Tanah Abang I",
-        lat: -6.17,
-        lng: 106.82,
-        jamLayanan: [{ hari: [1, 2, 3, 4, 5], buka: "08:00", tutup: "15:00" }],
-        zonaWaktu: "Asia/Jakarta",
-        layananDaring: null,
-        tarifGratis: true,
-        tarifLabel: "Rp 0",
-        tarifCatatan: null,
-        slaMin: 1,
-        slaMax: 3,
-        loket: [],
-        sumber: "https://dukcapil.jakarta.go.id",
-        dicekPada: "2026-11-30",
-        terverifikasi: false,
-      },
-      {
-        id: "jakarta-utara-dukcapil",
-        kota: "jakarta-utara",
-        jenis: "dukcapil",
-        nama: "Sudin Dukcapil Jakarta Utara",
-        alamat: "Jl. Yos Sudarso",
-        lat: -6.12,
-        lng: 106.89,
-        jamLayanan: [{ hari: [1, 2, 3, 4, 5], buka: "08:00", tutup: "15:00" }],
-        zonaWaktu: "Asia/Jakarta",
-        layananDaring: null,
-        tarifGratis: true,
-        tarifLabel: "Rp 0",
-        tarifCatatan: null,
-        slaMin: 1,
-        slaMax: 3,
-        loket: [],
-        sumber: "https://dukcapil.jakarta.go.id",
-        dicekPada: "2026-11-30",
-        terverifikasi: false,
-      },
-    ]);
-
     const app = makeApp();
     const ip = "198.51.100.77";
 
