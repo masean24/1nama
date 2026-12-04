@@ -6,6 +6,7 @@
 import { semuaKantor } from "@/lib/data/kantor";
 import type { Indeks } from "@/lib/lapor/model";
 import { API_BASE, indeksKantor, memakaiMock } from "./laporan";
+import { DaftarKantorIndeksSkema } from "./skema";
 
 export type PetaIndeks = Record<string, Indeks>;
 
@@ -18,7 +19,6 @@ export async function ambilIndeksKantor(signal?: AbortSignal): Promise<PetaIndek
   }
   const res = await fetch(`${API_BASE}/v1/kantor`, { credentials: "omit", cache: "no-store", signal });
   if (!res.ok) throw new Error(`GET /v1/kantor ${res.status}`);
-  const json = (await res.json()) as { data?: { id: string; indeks: Indeks }[] };
-  if (!Array.isArray(json.data)) throw new Error("GET /v1/kantor: bentuk respons tidak sesuai");
-  return Object.fromEntries(json.data.map((k) => [k.id, k.indeks]));
+  const { data } = DaftarKantorIndeksSkema.parse(await res.json());
+  return Object.fromEntries(data.map((k) => [k.id, k.indeks]));
 }

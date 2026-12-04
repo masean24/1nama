@@ -6,17 +6,19 @@ import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { SourceNote } from "@/components/ui/SourceNote";
 import { JENIS_LABEL } from "@/lib/data/kantor";
+import { useMeta } from "@/stores/use-meta";
 import { JENIS_SINGKAT, LAYANAN_KANTOR, labelKota, type KantorPeta } from "./data";
 
 const fmtHari = (n: number) => n.toLocaleString("id-ID", { maximumFractionDigits: 1 });
 
 export function RingkasIndeks({ k }: { k: KantorPeta }) {
   const ix = k.indeks;
+  const { indeksMinLaporan } = useMeta();
   if (ix.status === "kurang-data") {
     return (
       <div className="flex flex-wrap items-center gap-2">
         <Chip tone="neutral">Belum cukup laporan</Chip>
-        <span className="text-[13px] text-muted">{ix.n} dari minimal 5 laporan</span>
+        <span className="text-[13px] text-muted">{ix.n} dari minimal {indeksMinLaporan} laporan</span>
       </div>
     );
   }
@@ -72,7 +74,7 @@ export function KartuKantor({
             type="button"
             onClick={onTutup}
             aria-label="Tutup kartu kantor"
-            className="-m-2 grid size-10 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-panel-2 hover:text-text"
+            className="-m-2 grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-panel-2 hover:text-text"
           >
             <svg viewBox="0 0 20 20" className="size-5" aria-hidden="true">
               <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />

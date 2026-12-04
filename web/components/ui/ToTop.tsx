@@ -1,6 +1,6 @@
 "use client";
 
-import { scrollToTarget } from "@/components/motion/SmoothScroll";
+import { scrollToTarget } from "@/components/motion/scroll-target";
 
 export function ToTop() {
   return (
@@ -10,7 +10,7 @@ export function ToTop() {
         scrollToTarget(0);
         document.getElementById("isi")?.focus({ preventScroll: true });
       }}
-      className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-panel px-4 text-[14px] font-medium text-text hover:border-steel"
+      className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-panel px-4 text-[14px] font-medium text-text hover:border-steel"
     >
       Kembali ke atas <span aria-hidden="true">↑</span>
     </button>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { align, classify, diagnose, gabungMpp, perkiraanSelesai, skor, validateFormat } from "./index";
+import { align, classify, daftarSelisih, diagnose, gabungMpp, lepasGelar, perkiraanSelesai, skor, validateFormat } from "./index";
 
 // Semua kasus dari prototype/js/rules.test.mjs, tanpa mengubah harapan.
 describe("classify", () => {
@@ -79,6 +79,68 @@ describe("diagnose (prototipe)", () => {
     expect(validateFormat("Hidayah").find((x) => x.id === "kata")!.ok).toBe(false);
     expect(validateFormat("M. Rizki").find((x) => x.id === "singkatan")!.ok).toBe(false);
     expect(validateFormat("A".repeat(61) + " B").find((x) => x.id === "panjang")!.ok).toBe(false);
+  });
+});
+
+describe("gelar, varian Muhammad, tanda baca (audit AUD-01, AUD-05)", () => {
+  const cases: [string, string, string][] = [
+    // Gelar dilepas; Permendagri 73/2022: gelar bukan bagian nama, boleh dicantumkan di KK dan KTP-el.
+    ["Dr. Nur Hidayah, S.Kom.", "Nur Hidayah", "gelar"],
+    ["H. Muhammad Rizki", "Muhammad Rizki", "gelar"],
+    ["Hj. Nur Hidayah", "Nur Hidayah", "gelar"],
+    ["Prof. Dr. Ir. Nur Hidayah, M.T.I.", "Nur Hidayah", "gelar"],
+    ["Nur Hidayah S.Kom.", "Nur Hidayah", "gelar"],
+    ["Dr. Nur Hidayat, S.Kom.", "Nur Hidayah", "huruf"], // gelar dilepas, sisa selisih tetap dinilai
+    ["H Muhammad Rizki", "Muhammad Rizki", "huruf"], // "H" tanpa titik bisa inisial nama: tidak dilepas sebagai gelar
+    // Varian Muhammad
+    ["Moh. Rizki Pratama", "Muhammad Rizki Pratama", "singkatan"],
+    ["Muh. Rizki Pratama", "Muhammad Rizki Pratama", "singkatan"],
+    ["Mhd. Rizki Pratama", "Muhammad Rizki Pratama", "singkatan"],
+    ["Moch. Rizki Pratama", "Mochammad Rizki Pratama", "singkatan"],
+    ["M. Rizki Pratama", "Moh. Rizki Pratama", "singkatan"],
+    ["Mohammad Rizki", "Muhammad Rizki", "huruf"],
+    // Tanda baca dan apostrof
+    ["Siti Ma'rifah", "Siti Marifah", "tanda"],
+    ["Siti Ma’rifah", "Siti Ma'rifah", "cocok"],
+    ["Ahmad Al-Farisi", "Ahmad Al Farisi", "tanda"],
+    ["Ahmad Alfarisi", "Ahmad Al-Farisi", "tanda"],
+    // Spasi kotor dan ejaan lama
+    ["  NUR   HIDAYAH ", "Nur Hidayah", "cocok"],
+    ["Rachmat Hidayat", "Rahmat Hidayat", "huruf"],
+  ];
+  it.each(cases)("%s vs %s -> %s", (t, r, want) => {
+    expect(classify(t, r)).toBe(want);
+  });
+
+  it("lepasGelar tidak menghapus seluruh nama", () => {
+    expect(lepasGelar("DR. H.")).toBe("DR. H.");
+    expect(lepasGelar("PROF. DR. H. MUHAMMAD RIZKI AL-FARISI, S.KOM., M.T.I.")).toBe("MUHAMMAD RIZKI AL-FARISI");
+  });
+
+  it("beda gelar dihitung cocok: tidak ada langkah", () => {
+    const d = diagnose({ akta: "Nur Hidayah", kk: "Nur Hidayah", ktp: "Nur Hidayah", ijazah: "Nur Hidayah, S.Kom." });
+    expect(d.path).toBe("selaras");
+    expect(d.summary).toEqual({ present: 4, matching: 4, off: 0 });
+  });
+
+  it("nama panjang bergelar di lima dokumen: pembetulan, bukan konfirmasi pemilik", () => {
+    const d = diagnose({
+      akta: "Muhammad Rizki Al-Farisi",
+      kk: "Prof. Dr. H. Muhammad Rizki Al-Farisi, S.Kom., M.T.I.",
+      ktp: "Muhammad Rizki Al Farisi",
+      ijazah: "M. Rizki Al-Farisi, S.Kom.",
+      bpjs: "Muhammad Rizki Alfarisi",
+    });
+    expect(d.needs).toBeNull();
+    expect(d.guardrail).toBeNull();
+    expect(d.path).toBe("pembetulan");
+    expect(d.rows.map((r) => r.kind)).toEqual(["cocok", "gelar", "tanda", "singkatan", "tanda"]);
+    expect(d.steps.map((s) => s.office)).toEqual(["dukcapil", "sekolah", "bpjs"]);
+  });
+
+  it("nomor huruf tidak menghitung spasi atau sel gap", () => {
+    expect(daftarSelisih(align("NUR HIDAYAT", "NUR HIDAYAH"))).toEqual([{ st: "sub", ch: "T", ref: "H", ke: 10 }]);
+    expect(daftarSelisih(align("NURHIDAYAH", "NUR HIDAYAH"))).toEqual([{ st: "gap", ch: " ", ref: " ", ke: 3 }]);
   });
 });
 

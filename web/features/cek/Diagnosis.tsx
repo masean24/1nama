@@ -9,7 +9,7 @@ import { PageHeading } from "@/components/ui/PageHeading";
 import { NamaSorot } from "@/components/nama/NamaSorot";
 import { labelSelisih } from "@/components/nama/BarisHuruf";
 import { kantorJenis } from "@/lib/data/kantor";
-import { KIND_LABEL, skor, validateFormat, type DocId, type Kind, type Row } from "@/lib/rules";
+import { KIND_LABEL, daftarSelisih, sesuaiAcuan, skor, validateFormat, type DocId, type Kind, type Row } from "@/lib/rules";
 import { useCek } from "@/stores/cek";
 import { useCekHydrated } from "@/stores/use-hydrated";
 import { useDiagnosis } from "./useDiagnosis";
@@ -33,6 +33,7 @@ const KE: Record<DocId, string> = {
 function chipFor(r: Row): { tone: ChipTone; text: string } {
   if (r.isReference) return { tone: "ok", text: "Acuan" };
   if (r.kind === "cocok") return { tone: "ok", text: "Cocok" };
+  if (r.kind === "gelar") return { tone: "ok", text: "Cocok, beda gelar" };
   if (r.kind === "kata") return { tone: "court", text: "Beda kata" };
   if (r.kind === "beda-jauh") return { tone: "bad", text: "Beda jauh" };
   return { tone: "warn", text: "Beda kecil" };
@@ -40,18 +41,20 @@ function chipFor(r: Row): { tone: ChipTone; text: string } {
 
 /** Penjelasan per jenis selisih, dengan huruf yang beda disebut langsung bila bisa. */
 function jelaskan(r: Row): string {
-  const sub = r.cells.find((c) => c.st === "sub");
+  const sub = daftarSelisih(r.cells).find((c) => c.st === "sub" && c.ch !== " " && c.ref !== " ");
   const ijazahNote = r.doc.id === "ijazah" ? " Ijazah tidak diterbitkan ulang; sekolah membuat Surat Keterangan Kesalahan Penulisan." : "";
   switch (r.kind as Kind) {
     case "spasi":
       return `Spasi di nama ${r.doc.short} tidak sama dengan acuan. Sistem yang mencocokkan teks persis membaca ini sebagai nama orang lain.${ijazahNote}`;
+    case "tanda":
+      return `Tanda baca (apostrof, titik, koma, atau tanda hubung) di nama ${r.doc.short} tidak sama dengan acuan. Sistem yang mencocokkan teks persis membaca ini sebagai nama lain, jadi samakan penulisannya.${ijazahNote}`;
     case "ejaan":
       return `Ejaan lama (oe, dj, tj) dan ejaan baru dibaca sistem sebagai nama berbeda. Ini kesalahan tulis, cukup dibetulkan.${ijazahNote}`;
     case "singkatan":
       return `Ada kata yang disingkat. Permendagri 73/2022 meminta nama ditulis tanpa singkatan.${ijazahNote}`;
     case "huruf":
       return sub
-        ? `Huruf ke-${r.cells.indexOf(sub) + 1} tertulis ${sub.ch.toLowerCase()}, seharusnya ${sub.ref.toLowerCase()}.${ijazahNote}`
+        ? `Huruf ke-${sub.ke} tertulis ${sub.ch.toLowerCase()}, seharusnya ${sub.ref.toLowerCase()}.${ijazahNote}`
         : `Ada huruf yang tertulis beda dari acuan.${ijazahNote}`;
     case "kata":
       return "Ada kata yang ditambah atau hilang. Ini bukan salah tulis, jadi kamu perlu memilih nama mana yang dipakai.";
@@ -84,7 +87,8 @@ export function Diagnosis() {
   }
 
   const present = d.rows.filter((r) => r.name);
-  const off = present.filter((r) => r.kind !== "cocok");
+  const off = present.filter((r) => !sesuaiAcuan(r.kind));
+  const gelarRows = present.filter((r) => r.kind === "gelar");
   const s = skor(d);
   const format = validateFormat(d.referenceName ?? "");
   const kantorN = new Set(d.steps.map((x) => x.office)).size;
@@ -140,7 +144,7 @@ export function Diagnosis() {
           <ul>
             {present.map((r, i) => {
               const c = chipFor(r);
-              const acuanSama = r.isReference || (r.kind === "cocok" && ["akta", "kk"].includes(r.doc.id));
+              const acuanSama = r.isReference || (sesuaiAcuan(r.kind) && ["akta", "kk"].includes(r.doc.id));
               return (
                 <motion.li
                   key={r.doc.id}
@@ -151,28 +155,40 @@ export function Diagnosis() {
                   className={`grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-line px-5 py-4 last:border-b-0 md:grid-cols-[200px_1fr_auto] ${
                     acuanSama ? "bg-brand-soft/60" : ""
                   }`}
-                  aria-label={`${r.doc.label}: ${r.name}. ${c.text}${r.isReference || r.kind === "cocok" ? "" : `, ${labelSelisih(r.cells)}`}.`}
                 >
+                  {/* Kalimat untuk pembaca layar; bagian visual di bawah disembunyikan agar tidak dibacakan dua kali. */}
+                  <span className="sr-only">
+                    {`${r.doc.label}: ${r.name}. ${c.text}${r.isReference || sesuaiAcuan(r.kind) ? "" : `, ${labelSelisih(r.cells)}`}.`}
+                  </span>
                   <span className="flex items-center gap-3" aria-hidden="true">
                     <span className="relative">
                       <Image src={IKON[r.doc.id]} alt="" width={34} height={30} unoptimized className="h-7 w-8 object-contain" />
-                      <span className={`absolute -right-1 -top-1 size-2.5 rounded-full ${r.kind === "cocok" ? "bg-ok" : "bg-bad"}`} />
+                      <span className={`absolute -right-1 -top-1 size-2.5 rounded-full ${sesuaiAcuan(r.kind) ? "bg-ok" : "bg-bad"}`} />
                     </span>
                     <span className="hidden md:block">
-                      <span className="block text-[15px] font-medium">{r.doc.id === "ijazah" ? "Ijazah SMA" : r.doc.label}</span>
-                      <span className="block text-[13px] text-muted">{r.isReference ? "acuan" : r.kind === "cocok" ? "sama" : KIND_LABEL[r.kind!].toLowerCase()}</span>
+                      <span className="block text-[15px] font-medium">{r.doc.id === "ijazah" ? "Ijazah terakhir" : r.doc.label}</span>
+                      <span className={`block text-[13px] ${acuanSama ? "text-text" : "text-muted"}`}>{r.isReference ? "acuan" : r.kind === "cocok" ? "sama" : r.kind === "gelar" ? "sama, tanpa gelar" : KIND_LABEL[r.kind!].toLowerCase()}</span>
                     </span>
                   </span>
-                  <span className="min-w-0">
+                  <span className="min-w-0" aria-hidden="true">
                     <span className="mb-1 block text-[13px] text-muted md:hidden">{r.doc.short}</span>
                     <NamaSorot cells={r.cells} nama={titleCaseName(r.name)} />
                   </span>
-                  <Chip tone={c.tone}>{c.text}</Chip>
+                  <span aria-hidden="true">
+                    <Chip tone={c.tone}>{c.text}</Chip>
+                  </span>
                 </motion.li>
               );
             })}
           </ul>
         </figure>
+
+        {gelarRows.length > 0 && (
+          <p className="mt-3 text-[14px] leading-[1.55] text-muted">
+            Gelar di {gelarRows.map((r) => r.doc.short).join(" dan ")} tidak dihitung sebagai beda nama. Gelar pendidikan dan keagamaan bukan
+            bagian nama dan boleh dicantumkan di KK dan KTP-el (Permendagri 73/2022).
+          </p>
+        )}
 
         {/* R1: Akta dan KK harus selaras dulu */}
         {d.guardrail && (
@@ -285,7 +301,7 @@ export function Diagnosis() {
               className="border-b border-line py-6"
             >
               <div className="flex items-center justify-between gap-4">
-                <h2 className="text-[20px] tracking-[-0.01em]">{r.doc.id === "ijazah" ? "Ijazah SMA" : r.doc.label}</h2>
+                <h2 className="text-[20px] tracking-[-0.01em]">{r.doc.id === "ijazah" ? "Ijazah terakhir" : r.doc.label}</h2>
                 <Chip tone={chipFor(r).tone}>{KIND_LABEL[r.kind!]}</Chip>
               </div>
               <p className="mt-3 max-w-[720px] text-[15px] leading-[1.6]">{jelaskan(r)}</p>

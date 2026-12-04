@@ -404,7 +404,7 @@ function PilihStatus({
               role="radio"
               aria-checked={on}
               onClick={() => setStatus(s)}
-              className={`relative h-9 rounded-full border px-3.5 text-[14px] font-medium transition-colors ${
+              className={`relative h-11 rounded-full border px-3.5 text-[14px] font-medium transition-colors ${
                 on ? "border-brand-strong text-bg" : "border-line bg-panel hover:border-steel"
               }`}
             >
@@ -423,7 +423,7 @@ function PilihStatus({
         value={tanggal}
         max={hariIni}
         onChange={(e) => setTanggal(e.target.value || hariIni)}
-        className="mt-1 h-11 rounded-[10px] border border-line bg-panel px-3 text-[15px]"
+        className="mt-1 h-11 rounded-[10px] border border-field bg-panel px-3 text-[16px]"
       />
       <div className="mt-4 flex flex-wrap gap-2">
         <Button size="sm" variant="brand" disabled={status === kini} onClick={() => onSimpan(status, tanggal)}>

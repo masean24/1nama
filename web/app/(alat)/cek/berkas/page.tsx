@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { Berkas } from "@/features/cek/Berkas";
 
-export const metadata: Metadata = { title: "Berkas & Surat" };
+export const metadata: Metadata = { title: "Berkas & Surat", alternates: { canonical: "/cek/berkas" } };
 
 export default function BerkasPage() {
   return (

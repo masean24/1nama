@@ -65,7 +65,7 @@ cd web; npm run rute         # hitung ulang garis jalan antarkantor setelah koor
 cd web; npm run seed         # tulis plan/api/seed-kantor-dki.json untuk backend
 ```
 
-`npm run test:e2e` (Playwright: skenario A/B/C, privasi, a11y) masih rencana; Playwright belum dipasang.
+`cd web; npm run test:e2e` menjalankan Playwright (skenario A/B/C, privasi, tema, offline, CSP, axe terang dan gelap) terhadap build produksi di port 3100. Bawaannya memakai Microsoft Edge (`channel: msedge`); di mesin tanpa Edge set `PW_CHANNEL=chromium` lalu `npx playwright install chromium`.
 
 Prototipe lama tetap bisa dijalankan dengan `python -m http.server 5180 --directory prototype` dan diuji dengan `node prototype/js/rules.test.mjs`.
 

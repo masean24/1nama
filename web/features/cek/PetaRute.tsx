@@ -3,8 +3,9 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useMemo, useRef } from "react";
-import { MapContainer, Marker, Polyline, TileLayer, useMap } from "react-leaflet";
+import { MapContainer, Marker, Polyline, useMap } from "react-leaflet";
 import { htmlPinKantor } from "@/features/peta/ikon-kantor";
+import { UbinOsm } from "@/features/peta/UbinOsm";
 import { usePetaTerpasang } from "@/features/peta/usePetaTerpasang";
 import { ruteUrut, type Titik } from "@/lib/peta/rute";
 import type { OfficeKind } from "@/lib/rules";
@@ -48,11 +49,7 @@ function IsiPetaRute({ henti, aktif, onPilih }: { henti: Henti[]; aktif: number 
 
   return (
     <MapContainer center={henti[0]?.lokasi ?? [-6.2, 106.845]} zoom={13} minZoom={10} maxZoom={18} className="peta-ubin size-full" attributionControl>
-      <TileLayer
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">kontributor OpenStreetMap</a>'
-        maxZoom={19}
-      />
+      <UbinOsm pesan="Daftar langkah dan alamat kantor di bawah tetap bisa dipakai." />
       <Kamera titik={garis.flatMap((g) => g.titik).concat(henti.map((h) => h.lokasi))} kunci={henti.map((h) => h.id).join(",")} />
       {garis.map((g) => (
         <Polyline

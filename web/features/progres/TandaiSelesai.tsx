@@ -70,7 +70,7 @@ function Isi({
           type="button"
           onClick={onTutup}
           aria-label="Tutup"
-          className="-m-2 grid size-10 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-panel-2 hover:text-text"
+          className="-m-2 grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-panel-2 hover:text-text"
         >
           <svg viewBox="0 0 20 20" className="size-5" aria-hidden="true">
             <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -100,7 +100,7 @@ function Isi({
                   autoCapitalize="characters"
                   spellCheck={false}
                   maxLength={80}
-                  className="h-14 w-full rounded-[12px] border-2 border-line bg-panel px-4 font-mono text-[17px] outline-none focus:border-brand-strong"
+                  className="h-14 w-full rounded-[12px] border-2 border-field bg-panel px-4 font-mono text-[17px] focus:border-brand-strong"
                 />
               </label>
               <AnimatePresence initial={false}>

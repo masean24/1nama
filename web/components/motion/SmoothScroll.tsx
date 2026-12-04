@@ -5,27 +5,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { pasangPenggulir } from "./scroll-target";
 
 gsap.registerPlugin(ScrollTrigger);
 
 let lenis: Lenis | null = null;
 
-/** Gulir ke elemen atau posisi dengan Lenis bila aktif, atau gulir bawaan bila gerak dikurangi. */
-export function scrollToTarget(target: string | number | HTMLElement) {
-  if (lenis) {
-    lenis.scrollTo(target, { offset: -80, duration: 1.1 });
-    return;
-  }
-  if (typeof target === "number") window.scrollTo({ top: target });
-  else {
-    const el = typeof target === "string" ? document.querySelector(target) : target;
-    el?.scrollIntoView({ block: "start" });
-  }
-}
-
 /*
  * Lenis menggerakkan gulir, dijalankan oleh ticker GSAP agar ScrollTrigger membaca posisi yang sama
- * pada frame yang sama. Tidak dipasang bila pengguna meminta gerak dikurangi.
+ * pada frame yang sama. Hanya dipasang di Beranda (app/page.tsx), dan tidak dipasang bila pengguna meminta gerak dikurangi.
  */
 export function SmoothScroll() {
   const pathname = usePathname();
@@ -36,19 +24,23 @@ export function SmoothScroll() {
 
     const instance = new Lenis({ lerp: 0.11, wheelMultiplier: 1, anchors: { offset: -80 } });
     lenis = instance;
+    pasangPenggulir((target) => instance.scrollTo(target, { offset: -80, duration: 1.1 }));
     instance.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => instance.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
     const stopIfReduced = () => {
-      if (mq.matches) instance.destroy();
+      if (!mq.matches) return;
+      pasangPenggulir(null);
+      instance.destroy();
     };
     mq.addEventListener("change", stopIfReduced);
 
     return () => {
       mq.removeEventListener("change", stopIfReduced);
       gsap.ticker.remove(tick);
+      pasangPenggulir(null);
       instance.destroy();
       lenis = null;
     };

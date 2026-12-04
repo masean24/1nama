@@ -10,6 +10,7 @@ import { LaporDialog } from "@/features/lapor/LaporDialog";
 import { KOTA, kantorDi, type KotaId } from "@/lib/data/kantor";
 import type { OfficeKind } from "@/lib/rules";
 import { useCekHydrated } from "@/stores/use-hydrated";
+import { useMeta } from "@/stores/use-meta";
 import { FILTER_JENIS, JENIS_SINGKAT, gabungKantorPeta, labelKota, urutkanTerbaik, type FilterJenis, type KantorPeta } from "./data";
 import { IkonKantor, NAMA_IKON, TetesanContoh } from "./ikon-kantor";
 import { KartuKantor } from "./KartuKantor";
@@ -243,7 +244,7 @@ function Filter({
         <select
           value={kota}
           onChange={(e) => onKota(e.target.value as FilterKota)}
-          className="h-11 w-full rounded-[12px] border border-line bg-panel px-3 text-[15px] text-text"
+          className="h-11 w-full rounded-[12px] border border-field bg-panel px-3 text-[16px] text-text"
         >
           <option value="semua">Semua kota</option>
           {KOTA.map((k) => (
@@ -276,7 +277,7 @@ function PillJenis({ jenis, onJenis, geser = false }: { jenis: FilterJenis; onJe
               role="radio"
               aria-checked={on}
               onClick={() => onJenis(f.id)}
-              className={`relative h-9 shrink-0 rounded-full border px-3.5 text-[14px] font-medium transition-colors ${
+              className={`relative h-11 shrink-0 rounded-full border px-3.5 text-[14px] font-medium transition-colors ${
                 on ? "border-brand-strong text-bg" : "border-line bg-panel text-text hover:border-steel"
               }`}
             >
@@ -298,10 +299,11 @@ function PillJenis({ jenis, onJenis, geser = false }: { jenis: FilterJenis; onJe
 }
 
 function Legenda({ ringkas = false, className = "" }: { ringkas?: boolean; className?: string }) {
+  const { indeksMinLaporan, indeksAmbangBebasPungli: ambang } = useMeta();
   const baris = [
-    { kelas: "pin-sesuai", label: "Sesuai janji", sub: "≥ 90% tidak diminta bayar, rata-rata dalam janji layanan" },
-    { kelas: "pin-perhatian", label: "Perlu perhatian", sub: "Di bawah 90% atau lebih lama dari janji" },
-    { kelas: "pin-kurang-data", label: "Belum cukup laporan", sub: "Kurang dari 5 laporan" },
+    { kelas: "pin-sesuai", label: "Sesuai janji", sub: `≥ ${ambang}% tidak diminta bayar, rata-rata dalam janji layanan` },
+    { kelas: "pin-perhatian", label: "Perlu perhatian", sub: `Di bawah ${ambang}% atau lebih lama dari janji` },
+    { kelas: "pin-kurang-data", label: "Belum cukup laporan", sub: `Kurang dari ${indeksMinLaporan} laporan` },
   ];
   const jenis: OfficeKind[] = ["dukcapil", "mpp", "sekolah", "pn", "bpjs"];
 

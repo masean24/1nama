@@ -64,11 +64,11 @@ Skenario demo juri bisa dimuat lewat URL: `/cek?contoh=a`, `/cek?contoh=b`, `/ce
 
 ## 5. Yang belum, urut prioritas
 
-1. **Draf SPTJM** (bagian F5, P0). Sekarang SPTJM hanya satu baris di checklist Dukcapil.
-2. **Playwright**: e2e skenario A, B, C; uji privasi (gagal bila nama yang diketik muncul di request mana pun); uji tema; uji offline. Belum dipasang sama sekali. Rencananya di [07 §4](07-roadmap-dan-dod.md#4-rencana-uji).
-3. **Audit axe dan Lighthouse** di semua rute, terang dan gelap. Belum pernah dijalankan penuh.
-4. **Endpoint kontrak yang belum dipakai**: `GET /v1/meta` (ambang `indeksMinLaporan`, sekarang angka 5 ditulis tetap), `GET /v1/wilayah`, `GET /v1/kantor/{id}`, `GET /v1/berkas` (checklist masih dari `CHECKLIST` di `kantor.ts`). Detail kantor juga masih dari file lokal; dari API baru indeksnya.
-5. **"Letak nama di dokumen"** (F10, P1).
+1. ~~Draf SPTJM~~ Selesai 4 Des 2026: `lib/surat/model.ts` + `features/cek/DrafBerkas.tsx` (surat permohonan, SPTJM, salin, cetak).
+2. ~~Playwright~~ Terpasang 4 Des 2026: `web/e2e/` (33 uji: skenario A/B/C, privasi, tema, offline ubin peta, CSP, axe). Belum tercakup: uji offline "API mati → data cadangan" (butuh build dengan `NEXT_PUBLIC_API_BASE_URL`) dan uji kontrak terhadap staging.
+3. ~~Audit axe dan Lighthouse~~ Dijalankan 4 Des 2026. axe: 0 pelanggaran di 10 rute × 2 tema (pin peta bertumpuk memakai pengecualian WCAG 2.5.8 "Equivalent", padanannya tampilan Daftar). Lighthouse ponsel: aksesibilitas/praktik/SEO 96–100, CLS 0. Sisa: performa Beranda 63–73 (bundel gsap + lenis + ilustrasi ±150 KB, TBT 0,4–0,8 s) dan peta 69–87 (LCP adalah ubin OSM).
+4. **Endpoint kontrak yang belum dipakai**: `GET /v1/wilayah`, `GET /v1/kantor/{id}`. (`/v1/meta` dan `/v1/berkas` sudah dipakai sejak 4 Des 2026 lewat `lib/api/meta.ts`, `lib/api/berkas.ts`, skema Zod di `lib/api/skema.ts`; cadangan lokal bila server gagal.) Detail kantor juga masih dari file lokal; dari API baru indeksnya.
+5. ~~"Letak nama di dokumen"~~ Selesai 4 Des 2026: `components/nama/LetakNama.tsx`, data di `lib/data/letak-nama.ts`. Bagan perlu dicocokkan dengan blanko asli.
 6. **Turnstile asli**. `LaporWizard.tsx` masih memakai token uji Cloudflare; menunggu akun Cloudflare tim (K-05).
 7. **Data kantor**. Semua kantor `terverifikasi: false`. Kantor Jakarta Timur dan Selatan masih data simulasi prototipe. Yang paling lemah di tiga kota baru: lokasi Sudin Pendidikan Jakarta Barat (masih ditaruh di kompleks Walikota), gedung BPJS Jakarta Utara dan Barat (pin di ruas jalan), alamat PN Jakarta Utara (dari OpenStreetMap; situs resminya menolak akses otomatis). Setelah mengubah koordinat, jalankan `npm run rute`, lalu `npm run seed`.
 8. Pindai OCR (F11, P2, opsional).
