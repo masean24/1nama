@@ -14,7 +14,7 @@ const JALAN = [
  */
 export function TigaJalan() {
   return (
-    <section aria-labelledby="h-jalan" className="relative py-24 md:py-32" data-seg>
+    <section aria-labelledby="h-jalan" className="relative py-10 md:py-12" data-seg>
       <SegLine />
       <div className="page-gutter page-max">
         <h2 id="h-jalan" className="text-section" data-reveal>
@@ -22,12 +22,12 @@ export function TigaJalan() {
           <br />
           satu tujuan.
         </h2>
-        <ul className="mt-12 grid gap-5 md:grid-cols-3" data-stagger>
+        <ul className="mt-7 grid gap-4 md:mt-8 md:grid-cols-3 md:gap-5" data-stagger>
           {JALAN.map((j) => (
             <li key={j.no}>
               <Link
                 href={j.href}
-                className="group relative block aspect-[376/480] overflow-hidden rounded-card bg-brand-strong text-on-photo"
+                className="group relative block aspect-[4/3] overflow-hidden rounded-card bg-brand-strong text-on-photo md:aspect-[11/10]"
               >
                 <Image
                   src={j.foto}
@@ -45,7 +45,7 @@ export function TigaJalan() {
                   Ilustrasi
                 </span>
                 <span className="absolute inset-x-5 bottom-5">
-                  <span className="block text-[30px] leading-tight tracking-[-0.02em]">{j.judul}</span>
+                  <span className="block text-[24px] leading-tight tracking-[-0.02em] lg:text-[26px]">{j.judul}</span>
                   <span className="mt-1 block text-[14px] text-on-photo-muted">{j.sub}</span>
                 </span>
               </Link>

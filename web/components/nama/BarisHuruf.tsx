@@ -10,7 +10,7 @@ import { daftarSelisih, type Cell } from "@/lib/rules";
 export function BarisHuruf({ cells, size = "lg" }: { cells: Cell[]; size?: "lg" | "md" }) {
   const box =
     size === "lg"
-      ? "h-[clamp(34px,4.7vw,60px)] w-[clamp(22px,3.3vw,52px)] text-[clamp(15px,1.9vw,24px)]"
+      ? "h-[clamp(30px,2.9vw,38px)] w-[clamp(22px,2.5vw,36px)] text-[clamp(14px,1.35vw,17px)]"
       : "h-9 w-[clamp(18px,2.6vw,30px)] text-[clamp(13px,1.4vw,17px)]";
   return (
     <span className="flex max-w-full flex-nowrap gap-[clamp(3px,0.45vw,6px)] overflow-x-auto font-mono font-medium [scrollbar-width:none]" aria-hidden="true" data-cells>

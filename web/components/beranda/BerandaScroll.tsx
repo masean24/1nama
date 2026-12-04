@@ -66,7 +66,7 @@ export function BerandaScroll({ children }: { children: ReactNode }) {
               scale: 1,
               duration: 0.5,
               ease: "back.out(3)",
-              scrollTrigger: { trigger: sec, start: "top+=120 75%", toggleActions: "play none none reverse" },
+              scrollTrigger: { trigger: sec, start: "top+=60 75%", toggleActions: "play none none reverse" },
             });
           }
 

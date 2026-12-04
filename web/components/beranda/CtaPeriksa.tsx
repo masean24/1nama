@@ -17,9 +17,9 @@ export function CtaPeriksa() {
   const setName = useCek((s) => s.setName);
 
   return (
-    <section aria-labelledby="h-cta" className="relative bg-panel py-24 md:py-32" data-seg>
+    <section aria-labelledby="h-cta" className="relative bg-panel py-10 md:py-12" data-seg>
       <SegLine />
-      <div className="page-gutter page-max grid items-center gap-10 lg:grid-cols-[1fr_440px]">
+      <div className="page-gutter page-max grid items-center gap-8 lg:grid-cols-[1fr_440px]">
         <h2 id="h-cta" className="text-section" data-reveal>
           Periksa namamu
           <br />

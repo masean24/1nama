@@ -18,28 +18,28 @@ const BARIS = [
  */
 export function LimaDokumen() {
   return (
-    <section id="cara-kerja" aria-labelledby="h-lima" className="relative py-24 md:py-32" data-seg>
+    <section id="cara-kerja" aria-labelledby="h-lima" className="relative scroll-mt-16 py-10 md:scroll-mt-[72px] md:py-12" data-seg>
       <SegLine />
       <div className="page-gutter page-max">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+        <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto] lg:gap-10">
           <div>
             <h2 id="h-lima" className="text-section" data-reveal>
               Lima dokumen.
               <br />
               Satu nama yang sama.
             </h2>
-            <p className="mt-6 max-w-[470px] text-[17px] leading-[1.65] text-muted md:text-[19px]" data-reveal>
+            <p className="mt-4 max-w-[460px] text-[16px] leading-[1.6] text-muted md:text-[17px]" data-reveal>
               Huruf yang tidak sama dengan Akta dan KK langsung menyala, lengkap dengan kantor tujuannya.
             </p>
           </div>
-          <div className="relative w-full max-w-[470px] justify-self-end" data-float>
+          <div className="relative w-full max-w-[280px] justify-self-end lg:max-w-[300px]" data-float>
             <Image
               src="/img/lima/tumpukan-terang.png"
               alt=""
               width={492}
               height={270}
               className="h-auto w-full [[data-tema=gelap]_&]:hidden"
-              sizes="(min-width: 1024px) 470px, 90vw"
+              sizes="(min-width: 1024px) 300px, 85vw"
             />
             <Image
               src="/img/lima/tumpukan-gelap.png"
@@ -47,13 +47,13 @@ export function LimaDokumen() {
               width={492}
               height={270}
               className="hidden h-auto w-full [[data-tema=gelap]_&]:block"
-              sizes="(min-width: 1024px) 470px, 90vw"
+              sizes="(min-width: 1024px) 300px, 85vw"
             />
           </div>
         </div>
 
         <figure
-          className="mt-16 overflow-hidden rounded-card border border-line bg-panel"
+          className="mt-6 overflow-hidden rounded-card border border-line bg-panel"
           style={{ viewTransitionName: "komparator" }}
           aria-labelledby="meja-cap"
           data-meja
@@ -61,13 +61,13 @@ export function LimaDokumen() {
           <figcaption id="meja-cap" className="sr-only">
             Contoh Meja Huruf: nama Nur Hidayah di Akta dan KK sebagai acuan, dibandingkan dengan KTP-el dan Ijazah.
           </figcaption>
-          <ul className="divide-y divide-transparent px-4 py-6 md:px-8 md:py-10">
+          <ul className="divide-y divide-transparent px-4 py-3 md:px-6 md:py-4">
             {BARIS.map((b) => {
               const cells = align(b.nama, ACUAN);
               return (
                 <li
                   key={b.label}
-                  className="grid grid-cols-[1fr] items-center gap-3 py-3 md:grid-cols-[160px_1fr_auto] md:gap-4 lg:grid-cols-[200px_1fr_140px] lg:gap-6 md:py-4"
+                  className="grid grid-cols-[1fr] items-center gap-3 py-1.5 md:grid-cols-[160px_1fr_auto] md:gap-4 md:py-2 lg:grid-cols-[200px_1fr_140px] lg:gap-6"
                   aria-label={`${b.label}: ${b.nama}. ${b.catatan ? `${b.catatan}, ${labelSelisih(cells)}.` : "Acuan."}`}
                   data-meja-row
                 >
@@ -88,7 +88,7 @@ export function LimaDokumen() {
               );
             })}
           </ul>
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-panel-2 px-4 py-4 text-[15px] md:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-panel-2 px-4 py-3 text-[14px] md:px-7 md:text-[15px]">
             <p className="flex items-center gap-3">
               <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 text-ok" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                 <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />

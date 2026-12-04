@@ -297,7 +297,7 @@ html.lenis body {
   font-weight: 400;
 }
 .text-section {
-  font-size: clamp(34px, 5vw, 60px);
+  font-size: clamp(28px, 3.6vw, 48px);
   line-height: 1.06;
   letter-spacing: -0.04em;
   font-weight: 400;

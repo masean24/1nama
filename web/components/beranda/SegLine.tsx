@@ -9,7 +9,7 @@ export function SegLine({ tone = "steel" }: { tone?: "steel" | "band" }) {
   return (
     <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-[clamp(8px,2.2vw,28px)] hidden w-px md:block">
       <span className={`seg-line absolute inset-0 ${color}`} data-seg-line />
-      <span className={`absolute left-1/2 top-[120px] size-3 -translate-x-1/2 rounded-full border-2 ${dot}`} data-seg-dot>
+      <span className={`absolute left-1/2 top-[60px] size-3 -translate-x-1/2 rounded-full border-2 ${dot}`} data-seg-dot>
         <span className="absolute inset-0.5 rounded-full bg-accent" style={{ transform: "scale(0)" }} data-seg-fill />
       </span>
     </span>

@@ -24,7 +24,11 @@ export function SmoothScroll() {
 
     const instance = new Lenis({ lerp: 0.11, wheelMultiplier: 1, anchors: { offset: -80 } });
     lenis = instance;
-    pasangPenggulir((target) => instance.scrollTo(target, { offset: -80, duration: 1.1 }));
+    pasangPenggulir((target) => {
+      const el = typeof target === "string" ? document.querySelector(target) : target instanceof HTMLElement ? target : null;
+      const hasScrollMargin = el ? parseFloat(getComputedStyle(el).scrollMarginTop) > 0 : false;
+      instance.scrollTo(target, { offset: hasScrollMargin ? 0 : -72, duration: 1.1 });
+    });
     instance.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => instance.raf(time * 1000);
     gsap.ticker.add(tick);
