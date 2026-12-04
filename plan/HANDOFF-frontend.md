@@ -1,6 +1,8 @@
-# Serah terima frontend · 4 Desember 2026
+# Serah terima frontend · 5 Desember 2026
 
-Dokumen ini untuk teman yang melanjutkan `web/` sementara. Isinya: keadaan kode di commit `168ad93`, cara menjalankan, apa yang sudah jalan, apa yang belum, dan jebakan yang sudah ditemukan. Aturan proyek tetap di [AGENTS.md](../AGENTS.md); dokumen ini tidak menggantikannya.
+Dokumen ini untuk teman yang melanjutkan `web/` sementara. Isinya: keadaan kode di `main` per commit `dbdd5a4` (5 Des 2026), cara menjalankan, apa yang sudah jalan, apa yang belum, dan jebakan yang sudah ditemukan. Aturan proyek tetap di [AGENTS.md](../AGENTS.md); dokumen ini tidak menggantikannya.
+
+**Dokumen ini diperbarui di setiap perubahan.** Siapa pun yang mengubah `web/` (atau data yang dipakai `web/`) memperbarui bagian yang terdampak di sini dan menambah satu baris di §10 dalam commit yang sama.
 
 ## 1. Mulai dari sini
 
@@ -17,7 +19,7 @@ Baca berurutan, kira-kira satu jam:
 ```powershell
 cd web; npm install
 cd web; npm run dev          # http://localhost:3000
-cd web; npm run test         # Vitest, saat ini 56 uji lulus
+cd web; npm run test         # Vitest, saat ini 95 uji lulus
 cd web; npm run lint
 cd web; npm run typecheck
 cd web; npm run build        # build produksi (output standalone untuk Docker)
@@ -31,26 +33,26 @@ Skenario demo juri bisa dimuat lewat URL: `/cek?contoh=a`, `/cek?contoh=b`, `/ce
 
 | Folder | Isi |
 | --- | --- |
-| `web/app/page.tsx` | Beranda (hero kerumunan, Meja Huruf, pita tarif, tiga jalan) |
+| `web/app/page.tsx` | Beranda (hero kerumunan, Lima Dokumen + Meja Huruf, pita tarif, tiga jalan, ajakan) |
 | `web/app/(alat)/` | Semua halaman alat dengan header `TopBar`: `cek`, `cek/diagnosis`, `cek/rute`, `cek/berkas`, `peta`, `lapor`, `progres`, `tentang` |
 | `web/features/<fitur>/` | Komponen per fitur: `cek`, `peta`, `lapor`, `progres` |
 | `web/components/ui/` | Komponen bersama. Navigasi: `nav.tsx` (satu-satunya daftar menu, dipakai desktop dan Tab Bar), `NavUtama`, `TabBar`, `TombolKembali`, `LangkahAlur` (stepper alur Cek Nama) |
-| `web/components/beranda/` | Bagian-bagian Beranda |
+| `web/components/beranda/` | Bagian-bagian Beranda. Gerak gulir semuanya di `BerandaScroll.tsx` (GSAP, dibaca dari atribut `data-*`). `KartuIntip.tsx`: kartu KK yang bisa diintip menjadi KTP-el |
 | `web/lib/rules/` | Mesin aturan nama. Murni, tanpa React atau API browser. Setiap perubahan perilaku membawa uji di `rules.test.ts` |
-| `web/lib/data/kantor.ts` | Data kantor lima kota, koordinat (`LOKASI`), checklist, indeks simulasi |
+| `web/lib/data/kantor.ts` | Data 21 kantor lima kota, koordinat (`LOKASI`), checklist, indeks simulasi |
 | `web/lib/data/rute-kantor.json` | Garis jalan antarkantor, hasil `npm run rute` (OSRM). Jangan diedit tangan |
 | `web/lib/api/` | Klien `GET /v1/kantor` dan `POST /v1/laporan`, beserta mock saat env kosong |
 | `web/lib/peta/rute.ts` | Dekoder polyline, `ruasAntara`, `ruteUrut`, tautan Google Maps |
 | `web/stores/` | Zustand: `cek.ts` (isian Cek Nama, kunci `satunama:v1:cek`), `progres.ts`. Semua hanya di `localStorage` perangkat warga |
 | `web/scripts/` | `rute-kantor.mjs` (`npm run rute`), `seed-kantor.mts` (`npm run seed`), `build-peeps.mjs` |
 | `plan/api/openapi.yaml` | Kontrak API. Frontend hanya memanggil endpoint yang ada di sini |
-| `plan/api/seed-kantor-dki.json` | 12 kantor Jakarta Pusat, Utara, Barat untuk dimasukkan teman backend |
+| `plan/api/seed-kantor-dki.json` | 21 kantor lima kota untuk dimasukkan teman backend (hasil `npm run seed`) |
 
 ## 4. Yang sudah jalan
 
 | Fitur | Rute | Catatan |
 | --- | --- | --- |
-| Beranda | `/` | Hero, Meja Huruf, pita tarif, tiga jalan, CTA |
+| Beranda | `/` | Hero (benang Nur Hidayah ke logo), Lima Dokumen dengan KartuIntip (lensa cair), Meja Huruf, pita tarif (hitung turun Rp 150.000 → Rp 0, alur tiga langkah bila diminta bayar), tiga jalan, ajakan. Seksi Lima Dokumen, Biaya, dan Tiga Jalan masing-masing setinggi satu layar |
 | Data & dokumen | `/cek` | Domisili lima kota, keperluan, tenggat, lima dokumen |
 | Diagnosis | `/cek/diagnosis` | Komparator huruf, jalur, guardrail Akta ≠ KK (R1), skor (R3) |
 | Rute & peta | `/cek/rute` | Urutan kantor bernomor, garis jalan OSRM, jarak dan waktu per ruas, Rute Hemat lewat MPP (R4), cek tenggat (R5), tombol Google Maps |
@@ -70,9 +72,11 @@ Skenario demo juri bisa dimuat lewat URL: `/cek?contoh=a`, `/cek?contoh=b`, `/ce
 4. **Endpoint kontrak yang belum dipakai**: `GET /v1/wilayah`, `GET /v1/kantor/{id}`. (`/v1/meta` dan `/v1/berkas` sudah dipakai sejak 4 Des 2026 lewat `lib/api/meta.ts`, `lib/api/berkas.ts`, skema Zod di `lib/api/skema.ts`; cadangan lokal bila server gagal.) Detail kantor juga masih dari file lokal; dari API baru indeksnya.
 5. ~~"Letak nama di dokumen"~~ Selesai 4 Des 2026: `components/nama/LetakNama.tsx`, data di `lib/data/letak-nama.ts`. Bagan perlu dicocokkan dengan blanko asli.
 6. **Turnstile asli**. `LaporWizard.tsx` masih memakai token uji Cloudflare; menunggu akun Cloudflare tim (K-05).
-7. **Data kantor**. Semua kantor `terverifikasi: false`. Kantor Jakarta Timur dan Selatan masih data simulasi prototipe. Yang paling lemah di tiga kota baru: lokasi Sudin Pendidikan Jakarta Barat (masih ditaruh di kompleks Walikota), gedung BPJS Jakarta Utara dan Barat (pin di ruas jalan), alamat PN Jakarta Utara (dari OpenStreetMap; situs resminya menolak akses otomatis). Setelah mengubah koordinat, jalankan `npm run rute`, lalu `npm run seed`.
+7. **Data kantor**. Sejak 4 Des 2026 (`b1858e2`) alamat, jam layanan, dan koordinat OpenStreetMap 21 kantor di lima kota sudah dicek dan `simulasi: false`. Semua masih `terverifikasi: false` karena SLA dan tarif belum dicocokkan ke maklumat standar pelayanan tiap kantor; UI memberi label "Perkiraan". Setelah mengubah koordinat, jalankan `npm run rute`, lalu `npm run seed`.
 8. Pindai OCR (F11, P2, opsional).
-9. Uji di ponsel asli (satu Android, satu iPhone).
+9. Uji di ponsel asli (satu Android, satu iPhone), termasuk tekan-dan-tahan KartuIntip di Beranda.
+10. **Seksi Beranda di ponsel**: Lima Dokumen setinggi ±1.010 px di layar 812 px, jadi di ponsel satu seksi masih lebih dari satu layar. Di laptop dan desktop (1280×720 ke atas) sudah pas.
+11. **Performa KartuIntip** belum diukur di Lighthouse; lensa memakai filter SVG per bingkai saat kursor bergerak (loop berhenti sendiri saat diam).
 
 ## 6. Jebakan yang sudah ditemukan
 
@@ -83,6 +87,11 @@ Skenario demo juri bisa dimuat lewat URL: `/cek?contoh=a`, `/cek?contoh=b`, `/ce
 - **CSS HMR kadang basi** (kelas baru tidak muncul, garis rute jadi biru bawaan Leaflet). Matikan dan jalankan ulang `npm run dev`.
 - **Warna hanya lewat token** (`bg-panel`, `text-muted`, `fill-accent`). Tidak ada hex di komponen. Logo "Satu S" di `components/ui/Logo.tsx` juga memakai token, jadi ikut tema.
 - **Header sama di semua halaman.** Menu diambil dari `components/ui/nav.tsx`. Jangan membuat menu khusus per halaman; dulu itu membingungkan pengguna.
+- **Logo dan menu tidak boleh bergeser antarhalaman.** `SiteHeader` (Beranda) dan `TopBar` (halaman lain) memakai grid yang sama: `grid-cols-[1fr_auto]`, mulai `md` `grid-cols-[1fr_auto_1fr]`. Logo selalu paling kiri; tombol Kembali di TopBar ada di kanan logo setelah garis pemisah. Mengubah salah satu header berarti mengubah keduanya.
+- **Nama view-transition membuat elemen "terbang".** Elemen dengan `viewTransitionName` yang sama di dua halaman bermorf dari posisi lama ke posisi baru. Tombol "Periksa nama" di hero dulu bernama `cta-lanjut` dan meluncur ke tombol bawah `/cek`; namanya sudah dicabut. Beri nama hanya pada elemen yang memang sama di kedua halaman (logo, komparator, kolom Akta).
+- **Mask SVG tidak bisa dipakai elemen HTML di Chrome.** Lensa KartuIntip karena itu menaruh kedua kartu HTML di dalam `<foreignObject>` 600×400 dan memasang `<mask>` pada `<g>` SVG. Ukuran isi kartu memakai `cqw` dari `@container` di dalam foreignObject.
+- **Teks hiasan tetap diperiksa axe.** Teks di kartu KK/KTP-el (`aria-hidden`) tetap kena aturan kontras; `opacity-60/75` pada teks gagal. Pakai warna penuh.
+- **Repo tidak memakai Prettier.** Menjalankan `prettier --write` mengubah format seluruh berkas dan membuat diff ratusan baris. Ikuti gaya yang ada (lebar baris ±140).
 - **Nama warga tidak boleh ke mana pun.** Bukan ke URL, bukan ke server Next.js sendiri, bukan ke log. Draf surat dirender di halaman saja.
 
 ## 7. Deploy
@@ -94,6 +103,7 @@ Skenario demo juri bisa dimuat lewat URL: `/cek?contoh=a`, `/cek?contoh=b`, `/ce
 - Ikuti kontrak. Butuh data baru dari backend? Usulkan perubahan `openapi.yaml` dan catat di [04 §8](04-kontrak-api.md#8-riwayat-perubahan-kontrak). Kode backend bukan wilayah frontend.
 - Stage file satu per satu dengan nama. Jangan `git add -A`; periksa daftar staged agar tidak ada file env.
 - Tidak menambah trailer `Co-Authored-By` untuk asisten AI di commit.
+- Perbarui dokumen ini di commit yang sama dengan perubahannya, lalu catat di §10.
 - `prototype/` dibekukan sebagai rujukan perilaku. `Konsep MVP Web … 2027.md` tidak pernah diubah. File Figma teman (`5kuTiCuo1HG480PyeLBsvw`) hanya dibaca.
 - Pita "bukan situs resmi" di atas sudah dihapus atas keputusan pemilik proyek; pernyataannya tetap di footer dan halaman Tentang.
 - Subagen proyek ada di `.claude/agents/` (a11y-qa, privacy-guard, copy-id, api-contract, rules-engine, figma-to-component). Cara memakainya di [06-agen-dan-skill.md](06-agen-dan-skill.md).
@@ -101,3 +111,14 @@ Skenario demo juri bisa dimuat lewat URL: `/cek?contoh=a`, `/cek?contoh=b`, `/ce
 ## 9. Keputusan yang masih terbuka
 
 K-10 (tenggat lomba dan pembagian jalur), K-12 (stack dan hosting backend), K-16 (domain). Lihat [08-keputusan.md](08-keputusan.md) §2.
+
+## 10. Riwayat perubahan
+
+Satu baris per perubahan, terbaru di atas.
+
+| Tanggal | Commit | Perubahan |
+| --- | --- | --- |
+| 5 Des 2026 | `dbdd5a4` | Beranda: logo dan menu header tidak bergeser antarhalaman; tombol "Periksa nama" hero tidak lagi terbang; hero memakai logo, cabang KTP-el bertemu benang Nur Hidayah; Lima Dokumen, Biaya, Tiga Jalan satu seksi satu layar; KartuIntip (KK → KTP-el, lensa cair); pita tarif hitung turun Rp 150.000 → Rp 0 dengan alur tiga langkah, kartu statistik dihapus; tulisan footer di tengah |
+| 4 Des 2026 | `b1858e2` | Alamat, jam layanan, dan koordinat OSM 21 kantor DKI diverifikasi; seed backend diperbarui |
+| 4 Des 2026 | `a0f1812` | Ubin OSM tidak lagi diblokir 403: `TileLayer` mengirim Referer origin saja (`UbinOsm.tsx`) |
+| 4 Des 2026 | `a126054` | Audit frontend: a11y, mesin aturan, draf SPTJM, `/v1/meta` dan `/v1/berkas`, Playwright e2e |
