@@ -8,12 +8,13 @@ Satu Nama adalah web app untuk Techcomfest 2027 (SDG 16). Warga mengetik nama da
 
 ## Status saat ini
 
-**Tahap perencanaan.** Belum ada kode aplikasi. Jangan membuat scaffold, menginstal paket, atau menulis kode aplikasi sampai pemilik proyek menyatakan tahap pembangunan dimulai. Bila diminta "pelajari", "rencanakan", atau "review", hasilnya dokumen atau jawaban, bukan kode.
+**Tahap pembangunan.** `web/` sudah berjalan; keadaan terakhir, sisa pekerjaan, dan jebakan yang sudah ditemukan ada di [plan/HANDOFF-frontend.md](plan/HANDOFF-frontend.md). Bila diminta "pelajari", "rencanakan", atau "review", hasilnya dokumen atau jawaban, bukan kode.
 
 ## Baca dulu
 
 | Untuk | Baca |
 | --- | --- |
+| Melanjutkan frontend | [plan/HANDOFF-frontend.md](plan/HANDOFF-frontend.md) |
 | Gambaran semua rencana | [plan/README.md](plan/README.md) |
 | Apa yang dibangun | [plan/01-prd.md](plan/01-prd.md) |
 | Rute dan layar | [plan/02-arsitektur-informasi.md](plan/02-arsitektur-informasi.md) |
@@ -53,17 +54,18 @@ Satu Nama adalah web app untuk Techcomfest 2027 (SDG 16). Warga mengetik nama da
 - Warna dan ukuran hanya lewat token (`bg-panel`, `text-muted`), tidak ada nilai hex di komponen.
 - Tidak ada `dangerouslySetInnerHTML` untuk teks yang berasal dari pengguna.
 
-## Perintah (setelah scaffold)
-
-Belum berlaku sampai `web/` ada. Rencana:
+## Perintah
 
 ```powershell
 cd web; npm run dev          # server pengembangan di http://localhost:3000
 cd web; npm run test         # Vitest (mesin aturan, util)
-cd web; npm run test:e2e     # Playwright: skenario A/B/C, privasi, a11y
 cd web; npm run lint
 cd web; npm run typecheck
+cd web; npm run rute         # hitung ulang garis jalan antarkantor setelah koordinat berubah
+cd web; npm run seed         # tulis plan/api/seed-kantor-dki.json untuk backend
 ```
+
+`npm run test:e2e` (Playwright: skenario A/B/C, privasi, a11y) masih rencana; Playwright belum dipasang.
 
 Prototipe lama tetap bisa dijalankan dengan `python -m http.server 5180 --directory prototype` dan diuji dengan `node prototype/js/rules.test.mjs`.
 

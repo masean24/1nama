@@ -2,7 +2,7 @@
 
 Folder ini berisi seluruh perencanaan untuk membangun website Satu Nama. Tujuannya satu: sebelum ada satu baris kode aplikasi, semua orang sudah tahu apa yang dibangun, di mana file diletakkan, siapa mengerjakan apa, bagaimana frontend dan backend saling bicara, dan kapan sebuah pekerjaan dianggap selesai.
 
-> **Status:** perencanaan. Belum ada scaffold atau kode aplikasi. Pembangunan dimulai setelah tim menyetujui dokumen ini dan menutup keputusan terbuka di [08-keputusan.md](08-keputusan.md).
+> **Status:** pembangunan. `web/` sudah berjalan. Untuk melanjutkan frontend, mulai dari [HANDOFF-frontend.md](HANDOFF-frontend.md).
 
 ## Keputusan yang sudah diambil
 
