@@ -40,12 +40,15 @@ const H = 240;
 export function Crowd() {
   return (
     <div className="pointer-events-none relative w-full overflow-hidden text-text" aria-hidden="true" data-crowd>
-      <div className="relative mx-auto w-full max-w-[1440px]" style={{ aspectRatio: `1280 / ${H}` }}>
+      <div
+        className="relative left-1/2 mx-auto w-[max(100%,640px)] -translate-x-1/2 sm:left-0 sm:w-full sm:translate-x-0 lg:w-[var(--scene-w,100%)] lg:max-w-[1440px]"
+        style={{ aspectRatio: `1280 / ${H}` }}
+      >
         <Petak />
-        <div className="absolute inset-y-0 right-full hidden w-full min-[1441px]:block" style={{ transform: "scaleX(-1)" }}>
+        <div className="absolute inset-y-0 right-full hidden w-full lg:block" style={{ transform: "scaleX(-1)" }}>
           <Petak />
         </div>
-        <div className="absolute inset-y-0 left-full hidden w-full min-[1441px]:block" style={{ transform: "scaleX(-1)" }}>
+        <div className="absolute inset-y-0 left-full hidden w-full lg:block" style={{ transform: "scaleX(-1)" }}>
           <Petak />
         </div>
       </div>

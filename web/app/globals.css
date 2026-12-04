@@ -389,6 +389,21 @@ html.lenis body {
   opacity: 0.45;
 }
 
+/* ---------- Hero Beranda: proporsional terhadap lebar & tinggi layar desktop ---------- */
+@media (min-width: 1024px) {
+  .hero-stage {
+    --hero-h: clamp(480px, min(calc(100dvh - 72px), calc(min(100vw, 1440px) * 784 / 1280)), 882px);
+    --scene-w: calc(var(--hero-h) * 1280 / 784);
+    height: var(--hero-h);
+    container-type: size;
+  }
+  .hero-scene {
+    width: var(--scene-w);
+    height: var(--hero-h);
+    container-type: inline-size;
+  }
+}
+
 /* ---------- Peta Transparansi (Leaflet) ---------- */
 /*
  * Pin kantor: tetesan berisi ikon jenis kantor (features/peta/ikon-kantor.tsx).

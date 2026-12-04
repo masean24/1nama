@@ -10,10 +10,10 @@ import type { Cell } from "@/lib/rules";
 export function BarisHuruf({ cells, size = "lg" }: { cells: Cell[]; size?: "lg" | "md" }) {
   const box =
     size === "lg"
-      ? "h-[clamp(34px,4.7vw,60px)] w-[clamp(24px,4.05vw,52px)] text-[clamp(15px,1.9vw,24px)]"
+      ? "h-[clamp(34px,4.7vw,60px)] w-[clamp(22px,3.3vw,52px)] text-[clamp(15px,1.9vw,24px)]"
       : "h-9 w-[clamp(18px,2.6vw,30px)] text-[clamp(13px,1.4vw,17px)]";
   return (
-    <span className="flex flex-nowrap gap-[clamp(3px,0.45vw,6px)] font-mono font-medium" aria-hidden="true" data-cells>
+    <span className="flex max-w-full flex-nowrap gap-[clamp(3px,0.45vw,6px)] overflow-x-auto font-mono font-medium [scrollbar-width:none]" aria-hidden="true" data-cells>
       {cells.map((c, i) => {
         const shown = c.st === "gap" ? (c.ref === " " ? "␣" : c.ref) : c.ch;
         if (c.st === "same" && c.ch === " ") return <span key={i} className={`${box} shrink-0`} />;

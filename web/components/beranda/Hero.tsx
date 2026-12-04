@@ -24,13 +24,15 @@ function Bubble({ tone, chip, text, delay, x, y }: { tone: ChipTone; chip: strin
   const reduce = useReducedMotion();
   return (
     <motion.p
-      className="absolute flex h-10 items-center gap-2.5 whitespace-nowrap rounded-[12px] border border-line bg-panel py-1 pl-1.5 pr-3.5 text-[14px] shadow-card"
+      className="absolute flex h-[3.125cqw] items-center gap-[0.78cqw] whitespace-nowrap rounded-[0.94cqw] border border-line bg-panel py-[0.31cqw] pl-[0.47cqw] pr-[1.09cqw] text-[1.09cqw] shadow-card"
       style={{ left: pct(x, W), top: pct(y, H) }}
       initial={reduce ? false : { opacity: 0, scale: 0.6, y: 12 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ type: "spring", visualDuration: 0.5, bounce: 0.45, delay }}
     >
-      <Chip tone={tone}>{chip}</Chip>
+      <Chip tone={tone} style={{ height: "1.875cqw", paddingInline: "0.78cqw", fontSize: "0.94cqw" }}>
+        {chip}
+      </Chip>
       {text}
     </motion.p>
   );
@@ -58,21 +60,29 @@ function useTyping(text: string, start: number, perChar = 0.085) {
   return reduce ? text : text.slice(0, n);
 }
 
-function ComposePill({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
+function ComposePill({ className = "", style, scaled = false }: { className?: string; style?: React.CSSProperties; scaled?: boolean }) {
   const reduce = useReducedMotion();
   const typed = useTyping(TEKS_ACUAN, 2.0);
   return (
     <motion.p
-      className={`flex h-8 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-panel pl-1 pr-3 shadow-card ${className}`}
+      className={`flex items-center whitespace-nowrap rounded-full border border-line bg-panel shadow-card ${
+        scaled ? "h-[2.5cqw] gap-[0.625cqw] pl-[0.31cqw] pr-[0.94cqw]" : "h-8 gap-2 pl-1 pr-3"
+      } ${className}`}
       style={style}
       initial={reduce ? false : { opacity: 0, x: 16 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5, delay: 1.8, ease: [0.22, 1, 0.36, 1] }}
     >
-      <span className="rounded-full bg-panel-2 px-2.5 py-0.5 font-mono text-[11px] text-muted">Acuan · Akta &amp; KK</span>
-      <span className="font-mono text-[13px]">
+      <span
+        className={`rounded-full bg-panel-2 font-mono text-muted ${
+          scaled ? "px-[0.78cqw] py-[0.16cqw] text-[0.86cqw]" : "px-2.5 py-0.5 text-[11px]"
+        }`}
+      >
+        Acuan · Akta &amp; KK
+      </span>
+      <span className={`font-mono ${scaled ? "text-[1.02cqw]" : "text-[13px]"}`}>
         {typed}
-        <span className="caret ml-px inline-block h-3.5 w-px translate-y-0.5 bg-text" />
+        <span className={`caret ml-px inline-block w-px translate-y-0.5 bg-text ${scaled ? "h-[1.1cqw]" : "h-3.5"}`} />
       </span>
     </motion.p>
   );
@@ -105,18 +115,21 @@ export function Hero() {
         className="pointer-events-none absolute -right-40 top-20 size-[620px] rounded-full opacity-60 blur-3xl"
         style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--c-accent) 22%, transparent), transparent)" }}
       />
-      <div className="relative mx-auto max-w-[1440px] lg:aspect-[1280/784]">
-        <div className="page-gutter relative z-10 pt-10 lg:absolute lg:inset-x-0 lg:top-[9.4%] lg:pt-0" data-hero-copy>
-          <h1 id="h-hero" className="text-display hero-in max-w-[760px] text-text" style={{ ["--d" as string]: "0.1s" }}>
+      <div className="hero-stage relative mx-auto max-w-[1440px]">
+        <div className="page-gutter relative z-10 pt-10 lg:absolute lg:inset-x-0 lg:top-[clamp(20px,6.5cqh,74px)] lg:pt-0" data-hero-copy>
+          <h1 id="h-hero" className="text-display hero-in max-w-[760px] text-text lg:text-[clamp(36px,min(5.2vw,8cqh),66px)]" style={{ ["--d" as string]: "0.1s" }}>
             <span className="stabilo">Satu huruf beda</span>.
             <br />
             Kami tunjukkan jalannya.
           </h1>
-          <p className="hero-in mt-6 max-w-[560px] text-[17px] leading-[1.65] text-muted md:text-[19px]" style={{ ["--d" as string]: "0.3s" }}>
+          <p
+            className="hero-in mt-6 max-w-[560px] text-[17px] leading-[1.65] text-muted md:text-[19px] lg:mt-[clamp(12px,2.8cqh,24px)] lg:text-[clamp(15px,2.4cqh,19px)] lg:leading-[1.55]"
+            style={{ ["--d" as string]: "0.3s" }}
+          >
             Bandingkan nama di KTP-el, ijazah, dan BPJS dengan Akta dan KK. Kamu langsung tahu huruf mana yang beda, kantor mana yang dituju,
             dan berapa biayanya.
           </p>
-          <div className="hero-in mt-8 flex flex-wrap gap-3" style={{ ["--d" as string]: "0.45s" }}>
+          <div className="hero-in mt-8 flex flex-wrap gap-3 lg:mt-[clamp(16px,3.6cqh,32px)]" style={{ ["--d" as string]: "0.45s" }}>
             <ButtonLink href="/cek" variant="primary" style={{ viewTransitionName: "cta-lanjut" }}>
               Periksa nama
             </ButtonLink>
@@ -127,7 +140,7 @@ export function Hero() {
         </div>
 
         {/* Ilustrasi alur (desktop). Hiasan: isinya sudah dikatakan teks di kiri. */}
-        <div className="absolute inset-0 hidden lg:block" aria-hidden="true">
+        <div className="hero-scene pointer-events-none absolute inset-y-0 left-1/2 hidden -translate-x-1/2 lg:block" aria-hidden="true">
           <svg className="absolute inset-0 size-full overflow-visible" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" fill="none">
             <defs>
               <filter id="comet-glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -173,24 +186,24 @@ export function Hero() {
           </svg>
 
           <motion.span
-            className="absolute grid size-16 place-items-center rounded-[18px] bg-brand-strong text-[20px] font-medium text-bg shadow-sn"
+            className="absolute grid size-[5cqw] place-items-center rounded-[1.4cqw] bg-brand-strong text-[1.56cqw] font-medium text-bg shadow-sn"
             style={{ left: pct(1028, W), top: pct(224, H) }}
             {...pop(1.6)}
           >
             SN
           </motion.span>
-          <ComposePill className="absolute" style={{ left: pct(935, W), top: pct(304, H) }} />
+          <ComposePill className="absolute" scaled style={{ left: pct(935, W), top: pct(304, H) }} />
 
           <Bubble tone="warn" chip="Beda 1 huruf" text="Ijazah: Nur Hidayat" delay={0.9} x={157} y={496} />
           <Bubble tone="brand" chip="Beda spasi" text="KTP-el: Nurhidayah" delay={1.4} x={700} y={496} />
           <Bubble tone="ok" chip="Sesuai" text="Ijazah sudah sama dengan Akta" delay={4.4} x={967} y={496} />
 
           <motion.span
-            className="absolute grid size-[26px] place-items-center rounded-full bg-ok text-bg"
+            className="absolute grid size-[2.03cqw] place-items-center rounded-full bg-ok text-bg"
             style={{ left: pct(1153, W), top: pct(574, H) }}
             {...pop(5.6)}
           >
-            <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+            <svg viewBox="0 0 16 16" className="size-[1.09cqw]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
               <path d="m4 8.4 2.6 2.6L12 5.6" />
             </svg>
           </motion.span>

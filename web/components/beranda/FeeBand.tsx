@@ -17,7 +17,7 @@ const RINCIAN = [
  */
 export function FeeBand() {
   return (
-    <section id="biaya" aria-labelledby="h-biaya" className="relative text-on-band" data-seg data-band>
+    <section id="biaya" aria-labelledby="h-biaya" className="relative overflow-x-clip text-on-band" data-seg data-band>
       <div aria-hidden="true" className="absolute inset-0 bg-band" data-band-bg />
       <SegLine tone="band" />
       <div className="page-gutter page-max relative py-24 md:py-28">
@@ -54,7 +54,7 @@ export function FeeBand() {
           </div>
 
           {/* Struk contoh. Tabel asli agar terbaca pembaca layar. */}
-          <div className="relative" data-receipt>
+          <div className="relative mx-auto w-full max-w-[440px] lg:mx-0 lg:max-w-none" data-receipt>
             <div className="relative z-10 h-9 rounded-[10px] bg-paper-ink" aria-hidden="true">
               <span className="absolute inset-x-6 top-1/2 h-1 -translate-y-1/2 rounded-full bg-paper/15" />
               <span className="absolute right-3 top-3 size-1.5 rounded-full bg-ok" />

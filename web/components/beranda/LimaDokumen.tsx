@@ -67,7 +67,7 @@ export function LimaDokumen() {
               return (
                 <li
                   key={b.label}
-                  className="grid grid-cols-[1fr] items-center gap-3 py-3 md:grid-cols-[200px_1fr_140px] md:gap-6 md:py-4"
+                  className="grid grid-cols-[1fr] items-center gap-3 py-3 md:grid-cols-[160px_1fr_auto] md:gap-4 lg:grid-cols-[200px_1fr_140px] lg:gap-6 md:py-4"
                   aria-label={`${b.label}: ${b.nama}. ${b.catatan ? `${b.catatan}, ${labelSelisih(cells)}.` : "Acuan."}`}
                   data-meja-row
                 >

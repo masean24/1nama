@@ -35,8 +35,8 @@ export function Footer({ dicekPada = "30 Nov 2026" }: { dicekPada?: string }) {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-panel-2" data-no-print>
       <div className="page-gutter page-max pt-16 md:pt-20">
-        <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
-          <div className="max-w-[340px]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
+          <div className="max-w-[340px] sm:col-span-2 lg:col-span-1">
             <Logo anchor={false} />
             <p className="mt-4 text-[14px] leading-[1.6] text-muted">
               Membantu warga DKI Jakarta menyamakan nama di KTP-el, ijazah, dan BPJS dengan Akta Kelahiran dan KK, lengkap dengan kantor

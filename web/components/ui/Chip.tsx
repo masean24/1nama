@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export type ChipTone = "ok" | "warn" | "bad" | "court" | "brand" | "neutral" | "simulasi";
 
@@ -13,9 +13,22 @@ const tones: Record<ChipTone, string> = {
 };
 
 /** Warna chip selalu disertai teks; makna tidak pernah hanya lewat warna. */
-export function Chip({ tone = "neutral", children, className = "" }: { tone?: ChipTone; children: ReactNode; className?: string }) {
+export function Chip({
+  tone = "neutral",
+  children,
+  className = "",
+  style,
+}: {
+  tone?: ChipTone;
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}) {
   return (
-    <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium leading-none whitespace-nowrap ${tones[tone]} ${className}`}>
+    <span
+      style={style}
+      className={`inline-flex h-6 items-center rounded-full px-2.5 text-[12px] font-medium leading-none whitespace-nowrap ${tones[tone]} ${className}`}
+    >
       {children}
     </span>
   );

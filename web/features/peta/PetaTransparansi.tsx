@@ -20,7 +20,7 @@ const PetaLeaflet = dynamic(() => import("./PetaLeaflet"), {
   loading: () => <div className="size-full animate-pulse bg-panel-2" aria-hidden="true" />,
 });
 
-const MQ = "(min-width: 768px)";
+const MQ = "(min-width: 1024px)";
 const subscribe = (cb: () => void) => {
   const m = window.matchMedia(MQ);
   m.addEventListener("change", cb);
@@ -124,7 +124,7 @@ export function PetaTransparansi() {
               <>
                 <section
                   aria-labelledby="judul-peta"
-                  className="absolute top-4 left-4 z-[500] w-[340px] max-h-[calc(100%-32px)] overflow-y-auto rounded-card border border-line bg-panel p-5 shadow-card"
+                  className="absolute top-4 left-4 z-[500] w-[300px] max-h-[calc(100%-32px)] overflow-y-auto rounded-card border border-line bg-panel p-5 shadow-card xl:w-[340px]"
                   data-lenis-prevent
                 >
                   <JudulPeta />
@@ -132,7 +132,7 @@ export function PetaTransparansi() {
                   <Legenda className="mt-6" />
                   <CatatanData className="mt-5" />
                 </section>
-                <div className="absolute top-4 right-4 z-[500] flex w-[360px] flex-col items-end gap-3">
+                <div className="absolute top-4 right-4 z-[500] flex w-[320px] flex-col items-end gap-3 xl:w-[360px]">
                   <TombolDaftar onClick={() => ubahUrl({ tampil: "daftar" })} />
                   <AnimatePresence mode="popLayout">
                     {kantorTerpilih && (
@@ -182,7 +182,7 @@ export function PetaTransparansi() {
             {muat.status === "galat" && (
               <p
                 role="alert"
-                className="absolute top-[104px] left-1/2 z-[600] w-[min(360px,calc(100%-32px))] -translate-x-1/2 rounded-card border border-line bg-warn-soft px-4 py-3 text-[14px] text-warn shadow-card md:top-auto md:bottom-4"
+                className="absolute top-[104px] left-1/2 z-[600] w-[min(360px,calc(100%-32px))] -translate-x-1/2 rounded-card border border-line bg-warn-soft px-4 py-3 text-[14px] text-warn shadow-card lg:top-auto lg:bottom-4"
               >
                 Indeks laporan warga gagal dimuat. Data kantor tetap tampil; coba muat ulang halaman.
               </p>
