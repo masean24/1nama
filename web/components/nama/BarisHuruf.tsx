@@ -1,4 +1,4 @@
-import type { Cell } from "@/lib/rules";
+import { daftarSelisih, type Cell } from "@/lib/rules";
 
 /*
  * Satu baris nama sebagai sel huruf (Char Highlight di Figma).
@@ -35,14 +35,23 @@ export function BarisHuruf({ cells, size = "lg" }: { cells: Cell[]; size?: "lg" 
   );
 }
 
-/** Kalimat pembaca layar untuk satu baris: huruf mana yang beda. */
+/** "spasi", "huruf A", atau "tanda '" untuk dibacakan. */
+export function sebutKarakter(ch: string): string {
+  if (ch === " ") return "spasi";
+  return /\p{L}/u.test(ch) ? `huruf ${ch}` : `tanda ${ch}`;
+}
+
+function letak(ke: number): string {
+  return ke === 0 ? "di awal" : `setelah huruf ke-${ke}`;
+}
+
+/** Kalimat pembaca layar untuk satu baris: huruf mana yang beda. Nomor huruf dihitung tanpa spasi. */
 export function labelSelisih(cells: Cell[]): string {
-  const parts: string[] = [];
-  cells.forEach((c, i) => {
-    const pos = `posisi ${i + 1}`;
-    if (c.st === "sub") parts.push(`${pos} tertulis ${c.ch}, acuan ${c.ref === " " ? "spasi" : c.ref}`);
-    if (c.st === "gap") parts.push(`${pos} kurang ${c.ref === " " ? "spasi" : `huruf ${c.ref}`}`);
-    if (c.st === "ins") parts.push(`${pos} ada tambahan ${c.ch === " " ? "spasi" : `huruf ${c.ch}`}`);
+  const parts = daftarSelisih(cells).map((s) => {
+    if (s.st === "gap") return `kurang ${sebutKarakter(s.ch)} ${letak(s.ke)}`;
+    if (s.ch === " ") return s.st === "sub" ? `spasi ${letak(s.ke)}, acuan ${sebutKarakter(s.ref)}` : `tambahan spasi ${letak(s.ke)}`;
+    if (s.st === "sub") return `huruf ke-${s.ke} tertulis ${s.ch}, acuan ${s.ref === " " ? "spasi" : s.ref}`;
+    return `tambahan ${sebutKarakter(s.ch)} di huruf ke-${s.ke}`;
   });
   return parts.length ? parts.join("; ") : "sama dengan acuan";
 }

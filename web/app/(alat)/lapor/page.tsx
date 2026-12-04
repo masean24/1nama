@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { LaporHalaman } from "@/features/lapor/LaporHalaman";
 
-export const metadata: Metadata = { title: "Lapor pengalaman" };
+export const metadata: Metadata = { title: "Lapor pengalaman", alternates: { canonical: "/lapor" } };
 
 export default function LaporPage() {
   return (

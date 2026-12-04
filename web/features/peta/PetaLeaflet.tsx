@@ -3,10 +3,11 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useMemo, useRef } from "react";
-import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
+import { MapContainer, Marker, useMap } from "react-leaflet";
 import { JENIS_SINGKAT, STATUS_LABEL, type KantorPeta } from "./data";
 import { htmlPinKantor } from "./ikon-kantor";
 import { usePetaTerpasang } from "./usePetaTerpasang";
+import { UbinOsm } from "./UbinOsm";
 
 /*
  * Peta Leaflet + ubin OpenStreetMap (plan/03: dimuat dinamis tanpa SSR).
@@ -61,11 +62,7 @@ export default function PetaLeaflet({
       className="peta-ubin size-full"
       attributionControl
     >
-      <TileLayer
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">kontributor OpenStreetMap</a>'
-        maxZoom={19}
-      />
+      <UbinOsm pesan="Buka tampilan Daftar untuk melihat semua kantor dan indeksnya." />
       <Pengatur kantor={kantor} terpilih={terpilih} ruang={ruang} />
       {kantor.map((k, i) => (
         <Pin key={`${k.id}-${terpilih === k.id}`} k={k} i={i} aktif={terpilih === k.id} onPilih={onPilih} />

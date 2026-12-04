@@ -4,7 +4,7 @@ import { PageTransition } from "@/components/motion/PageTransition";
 import { CekForm } from "@/features/cek/CekForm";
 import { ContohLoader } from "@/features/cek/ContohLoader";
 
-export const metadata: Metadata = { title: "Nama di dokumenmu" };
+export const metadata: Metadata = { title: "Nama di dokumenmu", alternates: { canonical: "/cek" } };
 
 export default function CekPage() {
   return (

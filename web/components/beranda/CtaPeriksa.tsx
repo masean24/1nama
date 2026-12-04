@@ -37,7 +37,7 @@ export function CtaPeriksa() {
             Nama sesuai Akta Kelahiran
           </label>
           <div
-            className="mt-3 flex h-14 items-center rounded-full border border-line bg-bg pl-5 pr-1.5 focus-within:border-steel"
+            className="mt-3 flex h-14 items-center rounded-full border border-field bg-bg pl-5 pr-1.5 fokus-dalam"
             style={{ viewTransitionName: "kolom-akta" }}
           >
             <input

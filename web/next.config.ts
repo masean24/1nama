@@ -1,10 +1,56 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+
+// Asal API (bila ada). Hanya asal ini dan situs sendiri yang boleh dihubungi skrip halaman.
+const apiOrigin = (() => {
+  const raw = process.env.NEXT_PUBLIC_API_BASE_URL;
+  if (!raw) return "";
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return "";
+  }
+})();
+
+/*
+ * CSP tanpa nonce (node_modules/next/dist/docs/01-app/02-guides/content-security-policy.md): halaman tetap statis.
+ * Yang terpenting untuk privasi adalah connect-src: skrip hanya boleh menghubungi situs ini dan API kontrak,
+ * jadi nama warga tidak bisa terkirim ke tempat lain walau ada skrip yang keliru (AGENTS.md aturan 1).
+ * Petak peta dari tile.openstreetmap.org dimuat sebagai gambar.
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' blob: data: https://tile.openstreetmap.org",
+  "font-src 'self'",
+  `connect-src 'self'${apiOrigin ? ` ${apiOrigin}` : ""}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "Referrer-Policy", value: "no-referrer" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  // Kamera dibuka lagi saat fitur Pindai (F11) dibangun.
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+];
+
 const nextConfig: NextConfig = {
   // Coolify menjalankan image Docker; output standalone menyalin hanya berkas yang dibutuhkan server.
   output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/(.*)", headers: securityHeaders }];
+  },
   turbopack: {
     rules: {
       "*.css": {

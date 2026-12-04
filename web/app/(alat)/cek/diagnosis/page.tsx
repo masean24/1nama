@@ -4,7 +4,7 @@ import { PageTransition } from "@/components/motion/PageTransition";
 import { ContohLoader } from "@/features/cek/ContohLoader";
 import { Diagnosis } from "@/features/cek/Diagnosis";
 
-export const metadata: Metadata = { title: "Diagnosis" };
+export const metadata: Metadata = { title: "Diagnosis", alternates: { canonical: "/cek/diagnosis" } };
 
 export default function DiagnosisPage() {
   return (

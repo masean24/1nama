@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { ProgresView } from "@/features/progres/ProgresView";
 
-export const metadata: Metadata = { title: "Progres Saya" };
+export const metadata: Metadata = { title: "Progres Saya", alternates: { canonical: "/progres" } };
 
 export default function ProgresPage() {
   return (

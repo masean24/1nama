@@ -34,7 +34,7 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
       onClick={toggle}
       aria-pressed={gelap}
       aria-label={compact ? `Ganti ke mode ${next}` : "Mode gelap"}
-      className="relative inline-flex h-9 items-center rounded-full bg-brand-soft p-1 text-text"
+      className="relative inline-flex h-9 items-center rounded-full bg-brand-soft p-1 text-text before:absolute before:inset-x-0 before:-inset-y-1 before:content-['']"
     >
       <motion.span
         layout

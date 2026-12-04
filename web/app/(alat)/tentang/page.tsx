@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { PageHeading } from "@/components/ui/PageHeading";
 
-export const metadata: Metadata = { title: "Tentang & Sumber" };
+export const metadata: Metadata = { title: "Tentang & Sumber", alternates: { canonical: "/tentang" } };
 
 /** Ambang indeks; sama dengan bawaan hitungIndeks() dan INDEKS_MIN_LAPORAN / INDEKS_AMBANG_BEBAS_PUNGLI di backend (plan/09). */
 const MIN_LAPORAN = 5;

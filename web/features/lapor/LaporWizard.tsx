@@ -20,6 +20,7 @@ import {
   type KisaranRp,
   type Layanan,
 } from "@/lib/lapor/model";
+import { useMeta } from "@/stores/use-meta";
 
 /*
  * Wizard Lapor (Figma 07 · Lapor): 1 Apa yang terjadi, 2 Detail, 3 Periksa, lalu Terkirim / Batas harian.
@@ -117,7 +118,7 @@ export function LaporWizard({ kantorAwal, onTutup, judulId }: { kantorAwal?: str
           type="button"
           onClick={onTutup}
           aria-label="Tutup"
-          className="-mr-2 -mt-1 grid size-10 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-panel-2 hover:text-text"
+          className="-mr-2 -mt-1 grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-panel-2 hover:text-text"
         >
           <svg viewBox="0 0 16 16" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
@@ -296,7 +297,7 @@ function Langkah1({
               value={kantorId}
               onChange={(e) => setKantorId(e.target.value)}
               aria-invalid={cobaLanjut && !kantor}
-              className="h-12 w-full appearance-none rounded-[12px] border border-line bg-panel pl-4 pr-10 text-[16px]"
+              className="h-12 w-full appearance-none rounded-[12px] border border-field bg-panel pl-4 pr-10 text-[16px]"
             >
               <option value="">Pilih kantor</option>
               {semuaKantor().map(({ kota, kantor: daftar }) => (
@@ -375,7 +376,7 @@ function Pilihan<T extends string>({
           return (
             <label
               key={o.id}
-              className={`relative inline-flex h-10 cursor-pointer items-center rounded-full border px-4 text-[14px] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 ${
+              className={`relative inline-flex h-11 cursor-pointer items-center rounded-full border px-4 text-[14px] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 ${
                 on ? "border-transparent text-bg" : "border-line bg-panel text-text hover:border-steel"
               }`}
             >
@@ -409,7 +410,7 @@ function LamaHari({ nilai, onUbah, galat }: { nilai: string; onUbah: (v: string)
           value={nilai}
           onChange={(e) => onUbah(e.target.value.replace(/\D/g, "").slice(0, 3))}
           aria-invalid={!!galat}
-          className="h-12 w-28 rounded-[12px] border border-line bg-panel px-4 text-[16px]"
+          className="h-12 w-28 rounded-[12px] border border-field bg-panel px-4 text-[16px]"
         />
         <span className="text-muted">hari</span>
       </div>
@@ -430,7 +431,7 @@ function PilihBulan({ nilai, onUbah, opsi }: { nilai: string; onUbah: (v: string
           id={id}
           value={nilai}
           onChange={(e) => onUbah(e.target.value)}
-          className="h-12 w-full appearance-none rounded-[12px] border border-line bg-panel pl-4 pr-10 text-[16px]"
+          className="h-12 w-full appearance-none rounded-[12px] border border-field bg-panel pl-4 pr-10 text-[16px]"
         >
           {opsi.map((b) => (
             <option key={b.nilai} value={b.nilai}>
@@ -491,10 +492,11 @@ function Terkirim({ gagal, namaKantor, hasil, draf }: { gagal: boolean; namaKant
 }
 
 function PerubahanIndeks({ namaKantor, sebelum, sesudah }: { namaKantor: string; sebelum: Indeks; sesudah: Indeks }) {
+  const { indeksMinLaporan } = useMeta();
   if (sesudah.persenTidakDiminta === null) {
     return (
       <p className="mt-5 text-[15px] text-muted">
-        {namaKantor} sekarang punya {sesudah.n} laporan. Indeks tampil setelah minimal 5 laporan.
+        {namaKantor} sekarang punya {sesudah.n} laporan. Indeks tampil setelah minimal {indeksMinLaporan} laporan.
       </p>
     );
   }

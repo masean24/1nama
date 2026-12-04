@@ -6,7 +6,9 @@ Mesin ini berbasis aturan, deterministik, tanpa jaringan, dan berjalan di browse
 
 ## 1. Normalisasi
 
-Setiap nama dirapikan sebelum dibandingkan: spasi ganda dijadikan satu, spasi di ujung dibuang, huruf diubah ke kapital. "nur  hidayah" dan "Nur Hidayah" dianggap sama.
+Setiap nama dirapikan sebelum dibandingkan: apostrof lengkung (’ ‘ ʼ) dijadikan apostrof biasa ('), spasi ganda dijadikan satu, spasi di ujung dibuang, huruf diubah ke kapital. "nur  hidayah" dan "Nur Hidayah" dianggap sama.
+
+Setelah itu gelar dilepas (`lepasGelar`): gelar depan Prof., Dr., Drs., Dra., drg., drh., Ir., H. (harus bertitik), Hj., KH, Haji, Hajjah, Ustadz; semua yang ada setelah koma pertama; dan kata penutup berpola gelar seperti `S.Kom.` atau `M.T.I.`. Bila tidak ada nama yang tersisa, nama dipakai apa adanya. Penjajaran huruf untuk tampilan tetap memakai nama lengkap.
 
 ## 2. Dokumen acuan
 
@@ -14,14 +16,16 @@ Urutan acuan: **Akta Kelahiran → Kartu Keluarga → KTP-el**. Dokumen pertama 
 
 ## 3. Jenis selisih (per dokumen terhadap acuan)
 
-Diperiksa berurutan; aturan pertama yang cocok dipakai.
+Diperiksa berurutan; aturan pertama yang cocok dipakai. Aturan 2 dan seterusnya dinilai pada nama tanpa gelar.
 
 | Urutan | Jenis | Aturan | Contoh | Jalur |
 | --- | --- | --- | --- | --- |
 | 1 | `cocok` | Sama persis setelah normalisasi | Nur Hidayah / NUR HIDAYAH | — |
+| 1a | `gelar` | Sama setelah gelar dilepas. Dihitung **sesuai acuan**: gelar pendidikan dan keagamaan bukan bagian nama dan boleh dicantumkan di KK dan KTP-el (Permendagri 73/2022) | Dr. Nur Hidayah, S.Kom. / Nur Hidayah | — |
 | 2 | `spasi` | Sama setelah semua spasi dibuang | Nurhidayah / Nur Hidayah | Pembetulan |
+| 2a | `tanda` | Sama setelah spasi dan tanda `' . , -` dibuang | Siti Ma'rifah / Siti Marifah; Al-Farisi / Al Farisi | Pembetulan |
 | 3 | `ejaan` | Sama setelah ejaan lama diubah ke ejaan baru: `oe→u`, `tj→c`, `sj→sy`, `nj→ny`, `ch→kh`, `dj→j`, lalu (varian kedua) `j→y` | Soemantri / Sumantri; Hidajat / Hidayat; Moehammad Hidajat / Muhammad Hidayat | Pembetulan |
-| 4 | `singkatan` | Jumlah kata sama, dan setiap kata yang beda adalah singkatan 1–3 huruf dari kata lawannya | M. Rizki / Muhammad Rizki | Pembetulan |
+| 4 | `singkatan` | Jumlah kata sama, dan setiap kata yang beda adalah singkatan 1–3 huruf dari kata lawannya, atau singkatan lazim Muhammad (M, Moh, Moch, Muh, Much, Mhd, Muhd, Mohd) dari salah satu ejaan Muhammad | M. Rizki / Muhammad Rizki; Moh. Rizki / Muhammad Rizki | Pembetulan |
 | 5 | `huruf` | Jarak Levenshtein (tanpa spasi) ≤ 2 dan selisih jumlah kata ≤ 1 | Nur Hidayat / Nur Hidayah | Pembetulan |
 | 6 | `kata` | Semua kata dari nama yang lebih pendek muncul berurutan di nama yang lebih panjang | Dewi Lestari / Dewi Ayu Lestari | Warga memilih |
 | 7 | `huruf` | Jarak / panjang terpanjang ≤ 25% (nama panjang dengan 3+ salah ketik) | Mohamad Riski Pratama / Muhammad Rizki Pratama (jarak 3) | Pembetulan |

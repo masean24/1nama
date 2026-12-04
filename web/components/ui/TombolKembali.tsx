@@ -32,7 +32,7 @@ export function TombolKembali() {
     <button
       type="button"
       onClick={kembali}
-      className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-panel pr-3 pl-2.5 text-[14px] font-medium text-text transition-colors hover:bg-panel-2 max-lg:w-10 max-lg:justify-center max-lg:p-0"
+      className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-line bg-panel pr-3 pl-2.5 text-[14px] font-medium text-text transition-colors hover:bg-panel-2 max-lg:w-11 max-lg:justify-center max-lg:p-0"
     >
       <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12.5 4.5 7 10l5.5 5.5" />

@@ -120,7 +120,7 @@ export function Rute() {
               : selesai <= batas
                 ? `Keburu. Perkiraan selesai ${fmtTanggal(selesai)}, sebelum tenggat ${fmtTanggal(batas)}.`
                 : `Mepet. Perkiraan selesai ${fmtTanggal(selesai)}, lewat dari tenggat ${fmtTanggal(batas)}. Datang di hari pertama dengan berkas lengkap.`}
-            <span className="block text-[13px] opacity-80">Dihitung dari batas atas waktu proses tiap kantor, hari kerja Senin–Jumat. Libur nasional belum dihitung.</span>
+            <span className="mt-1 block text-[13px]">Dihitung dari batas atas waktu proses tiap kantor, hari kerja Senin–Jumat. Libur nasional belum dihitung.</span>
           </p>
         )}
 

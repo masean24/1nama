@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { Chip } from "@/components/ui/Chip";
+import { LetakNama } from "@/components/nama/LetakNama";
 import { PageHeading } from "@/components/ui/PageHeading";
 import { KOTA, type KotaId } from "@/lib/data/kantor";
 import { DOCS, type DocId } from "@/lib/rules";
@@ -35,7 +36,7 @@ function KartuDokumen({ id, peran }: { id: DocId; peran: "acuan" | "wajib" | "op
   const nama = useCekView((s) => s.names[id] ?? "");
   const setName = useCek((s) => s.setName);
   const [luar, setLuar] = useState(false);
-  const label = id === "ijazah" ? "Ijazah SMA" : doc.label;
+  const label = id === "ijazah" ? "Ijazah terakhir" : doc.label;
 
   return (
     <motion.div layout="position" className="border-b border-line pb-5" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
@@ -56,8 +57,9 @@ function KartuDokumen({ id, peran }: { id: DocId; peran: "acuan" | "wajib" | "op
         maxLength={60}
         placeholder="Ketik persis seperti tertulis"
         style={id === "akta" ? { viewTransitionName: "kolom-akta" } : undefined}
-        className="mt-3 h-12 w-full rounded-[10px] border border-line bg-panel px-4 font-mono text-[16px] tracking-[0.02em] outline-none transition-colors placeholder:font-sans placeholder:text-[15px] placeholder:tracking-normal placeholder:text-muted focus:border-steel"
+        className="mt-3 h-12 w-full rounded-[10px] border border-field bg-panel px-4 font-mono text-[16px] tracking-[0.02em] transition-colors placeholder:font-sans placeholder:text-[15px] placeholder:tracking-normal placeholder:text-muted"
       />
+      <LetakNama id={id} label={id === "ijazah" ? "Ijazah" : doc.short === "BPJS" ? "kartu BPJS" : doc.short} />
       {(id === "akta" || id === "ijazah") && (
         <>
           <label className="mt-3 flex items-center gap-2.5 text-[14px] text-muted">
@@ -110,7 +112,7 @@ export function CekForm() {
                 id={kotaId}
                 value={kota}
                 onChange={(e) => set({ kota: e.target.value as KotaId })}
-                className="h-12 w-full appearance-none rounded-[10px] border border-line bg-panel px-4 text-[16px] outline-none focus:border-steel"
+                className="h-12 w-full appearance-none rounded-[10px] border border-field bg-panel px-4 text-[16px]"
               >
                 {KOTA.map((k) => (
                   <option key={k.id} value={k.id}>
@@ -134,7 +136,7 @@ export function CekForm() {
                 return (
                   <label
                     key={k}
-                    className={`relative inline-flex h-10 cursor-pointer items-center rounded-full border px-4 text-[14px] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 ${
+                    className={`relative inline-flex h-11 cursor-pointer items-center rounded-full border px-4 text-[14px] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 ${
                       on ? "border-transparent text-bg" : "border-line bg-panel text-text hover:border-steel"
                     }`}
                   >
@@ -159,7 +161,7 @@ export function CekForm() {
             <label htmlFor={tglId} className="text-[15px] font-medium">
               Tenggat <span className="font-normal text-muted">(opsional)</span>
             </label>
-            <div className="mt-2.5 flex h-12 items-center gap-3 rounded-[10px] border border-line bg-panel px-4 focus-within:border-steel">
+            <div className="mt-2.5 flex h-12 items-center gap-3 rounded-[10px] border border-field bg-panel px-4 fokus-dalam">
               <input
                 id={tglId}
                 type="date"
@@ -212,7 +214,7 @@ export function CekForm() {
               if (pakaiBpjs) useCek.getState().setName("bpjs", "");
               set({ pakaiBpjs: !pakaiBpjs });
             }}
-            className="rounded-full px-3 py-1.5 font-medium hover:bg-panel-2"
+            className="inline-flex min-h-11 items-center rounded-full px-4 font-medium hover:bg-panel-2"
             aria-pressed={pakaiBpjs}
           >
             {pakaiBpjs ? "− Hapus BPJS Kesehatan" : "+ BPJS Kesehatan"}
@@ -243,7 +245,7 @@ export function CekForm() {
           {(["a", "b", "c"] as const).map((c, i) => (
             <span key={c}>
               {i > 0 && " · "}
-              <button type="button" onClick={() => useCek.getState().muatContoh(c)} className="underline underline-offset-4 hover:text-text">
+              <button type="button" onClick={() => useCek.getState().muatContoh(c)} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-text">
                 Skenario {c.toUpperCase()}
               </button>
             </span>

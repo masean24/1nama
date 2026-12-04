@@ -46,7 +46,7 @@ export function FeeBand() {
               <div>
                 <p className="font-medium">Diminta bayar di loket?</p>
                 <p className="mt-1 text-[14px] leading-[1.5]">Jangan bayar. Laporkan tanpa nama, ceritakan kantor dan waktunya.</p>
-                <ButtonLink href="/lapor" variant="brand" size="sm" className="mt-3 h-9">
+                <ButtonLink href="/lapor" variant="brand" size="sm" className="mt-3">
                   Laporkan pungli <span aria-hidden="true">↗</span>
                 </ButtonLink>
               </div>

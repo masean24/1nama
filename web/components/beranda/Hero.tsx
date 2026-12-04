@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import { scrollToTarget } from "@/components/motion/SmoothScroll";
+import { scrollToTarget } from "@/components/motion/scroll-target";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Chip, type ChipTone } from "@/components/ui/Chip";
 import { Crowd } from "./Crowd";

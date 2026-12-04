@@ -11,7 +11,7 @@
 
 export type DocId = "akta" | "kk" | "ktp" | "ijazah" | "bpjs";
 export type OfficeKind = "dukcapil" | "sekolah" | "pn" | "bpjs" | "mpp";
-export type Kind = "cocok" | "spasi" | "ejaan" | "singkatan" | "huruf" | "kata" | "beda-jauh";
+export type Kind = "cocok" | "gelar" | "spasi" | "tanda" | "ejaan" | "singkatan" | "huruf" | "kata" | "beda-jauh";
 export type Path = "pembetulan" | "perubahan" | "selaras";
 export type Needs = "konfirmasi-pemilik" | "pilih-nama";
 export type CellState = "same" | "sub" | "ins" | "gap";
@@ -78,7 +78,9 @@ const REFERENCE_ORDER: DocId[] = ["akta", "kk", "ktp"];
 
 export const KIND_LABEL: Record<Kind, string> = {
   cocok: "Cocok",
+  gelar: "Beda gelar",
   spasi: "Spasi",
+  tanda: "Tanda baca",
   ejaan: "Ejaan lama",
   singkatan: "Disingkat",
   huruf: "Salah huruf",
@@ -86,13 +88,47 @@ export const KIND_LABEL: Record<Kind, string> = {
   "beda-jauh": "Beda jauh",
 };
 
-const REDAKSIONAL: Partial<Record<Kind, true>> = { spasi: true, ejaan: true, singkatan: true, huruf: true };
+const REDAKSIONAL: Partial<Record<Kind, true>> = { spasi: true, tanda: true, ejaan: true, singkatan: true, huruf: true };
+
+/**
+ * Jenis yang dihitung sama dengan acuan: tidak ada yang perlu diurus.
+ * "gelar": nama sama setelah gelar dilepas. Gelar pendidikan dan keagamaan bukan bagian nama; Permendagri 73/2022
+ * mengatur pencantumannya terpisah dari nama dan membolehkannya di KK dan KTP-el. Ijazah perguruan tinggi
+ * memang memuat gelar.
+ */
+export function sesuaiAcuan(kind: Kind | null | undefined): boolean {
+  return kind === "cocok" || kind === "gelar";
+}
 
 export function tidy(name: string | null | undefined): string {
   return String(name ?? "")
+    .replace(/[‘’ʼ`´]/g, "'") // apostrof lengkung, modifier, aksen -> apostrof biasa
     .replace(/\s+/g, " ")
     .trim()
     .toUpperCase();
+}
+
+// Gelar depan yang dikenali. Huruf tunggal "H." hanya dilepas bila bertitik, agar inisial biasa tidak ikut hilang.
+const GELAR_DEPAN = new Set(["PROF", "DR", "DRS", "DRA", "DRG", "DRH", "IR", "HJ", "KH", "HAJI", "HAJJAH", "USTADZ", "USTAZ"]);
+// Gelar belakang tanpa koma, misal "S.KOM" atau "M.T.I.": huruf, titik, lalu huruf atau titik lagi.
+const POLA_GELAR_BELAKANG = /^[A-Z]{1,3}\.[A-Z.]+$/;
+
+/** Lepas gelar depan dan belakang. Bila semua kata ternyata gelar, nama dikembalikan apa adanya. */
+export function lepasGelar(name: string): string {
+  const koma = name.indexOf(",");
+  const inti = (koma === -1 ? name : name.slice(0, koma)).trim();
+  const kata = inti.split(" ").filter(Boolean);
+  const gelarDepan = (w: string) => GELAR_DEPAN.has(w.replace(/\.$/, "")) || w === "H.";
+  let a = 0;
+  while (a < kata.length && gelarDepan(kata[a]!)) a++;
+  let b = kata.length;
+  while (b > a && POLA_GELAR_BELAKANG.test(kata[b - 1]!)) b--;
+  // Tidak ada nama yang tersisa: berarti tebakan gelar keliru, kembalikan apa adanya.
+  return a < b ? kata.slice(a, b).join(" ") : name;
+}
+
+function noPunct(s: string): string {
+  return s.replace(/['.,\-]/g, "");
 }
 
 function noSpace(s: string): string {
@@ -165,8 +201,42 @@ export function align(target: string, ref: string): Cell[] {
   return cells.reverse();
 }
 
+export interface Selisih {
+  st: Exclude<CellState, "same">;
+  /** Karakter di nama yang diperiksa (sub, ins) atau karakter acuan yang hilang (gap). */
+  ch: string;
+  /** Untuk sub: karakter acuan yang seharusnya. */
+  ref: string;
+  /**
+   * Nomor huruf di nama yang diperiksa, dihitung tanpa spasi (cara orang menghitung huruf).
+   * sub/ins: huruf itu sendiri. gap: huruf terakhir sebelum bagian yang hilang (0 = di awal).
+   */
+  ke: number;
+}
+
+/** Daftar selisih dari hasil align(), dengan nomor huruf yang tidak ikut menghitung sel gap atau spasi. */
+export function daftarSelisih(cells: Cell[]): Selisih[] {
+  const out: Selisih[] = [];
+  let n = 0;
+  for (const c of cells) {
+    if (c.st === "gap") {
+      out.push({ st: "gap", ch: c.ref, ref: c.ref, ke: n });
+      continue;
+    }
+    if (c.ch !== " ") n++;
+    if (c.st === "sub" || c.st === "ins") out.push({ st: c.st, ch: c.ch, ref: c.ref, ke: n });
+  }
+  return out;
+}
+
+// "Muhammad" punya banyak ejaan dan singkatan yang lazim di dokumen Indonesia.
+const MUHAMMAD = /^M[UO]C?H?AM+[AE][DT]$/;
+const SINGKATAN_MUHAMMAD = new Set(["M", "MOH", "MOCH", "MUH", "MUCH", "MHD", "MUHD", "MOHD"]);
+
 function isAbbreviationOf(shortWord: string, longWord: string): boolean {
   const s = shortWord.replace(/\.$/, "");
+  const l = longWord.replace(/\.$/, "");
+  if (SINGKATAN_MUHAMMAD.has(s) && (MUHAMMAD.test(l) || (SINGKATAN_MUHAMMAD.has(l) && s !== l))) return true;
   return s.length >= 1 && s.length <= 3 && longWord.length > s.length && longWord.indexOf(s) === 0;
 }
 
@@ -178,11 +248,16 @@ function isSubsequence(small: string[], big: string[]): boolean {
 }
 
 export function classify(target: string, ref: string): Kind | null {
-  const t = tidy(target);
-  const r = tidy(ref);
-  if (!t || !r) return null;
-  if (t === r) return "cocok";
+  const t0 = tidy(target);
+  const r0 = tidy(ref);
+  if (!t0 || !r0) return null;
+  if (t0 === r0) return "cocok";
+  // Gelar dilepas dulu; selisih lain dinilai pada nama tanpa gelar.
+  const t = lepasGelar(t0);
+  const r = lepasGelar(r0);
+  if (t === r) return "gelar";
   if (noSpace(t) === noSpace(r)) return "spasi";
+  if (noPunct(noSpace(t)) === noPunct(noSpace(r))) return "tanda";
   if (canonSpelling(t, false) === canonSpelling(r, false) || canonSpelling(t, true) === canonSpelling(r, true)) return "ejaan";
 
   const tw = t.split(" ");
@@ -254,7 +329,7 @@ function rowsHas(rows: Row[], id: DocId): boolean {
 
 function buildSteps(rows: Row[], ref: DocId, path: Path | null): Step[] {
   if (path === "selaras" || !path) return [];
-  const offIds = rows.filter((r) => r.name && r.kind !== "cocok").map((r) => r.doc.id);
+  const offIds = rows.filter((r) => r.name && !sesuaiAcuan(r.kind)).map((r) => r.doc.id);
   const steps: Step[] = [];
 
   if (path === "perubahan") {
@@ -309,7 +384,7 @@ export function diagnose(names: Names, opts: DiagnoseOptions = {}): Diagnosis {
   });
 
   const present = rows.filter((r) => r.name);
-  const off = present.filter((r) => r.kind !== "cocok");
+  const off = present.filter((r) => !sesuaiAcuan(r.kind));
   const hasFar = off.some((r) => r.kind === "beda-jauh");
   const hasWord = off.some((r) => r.kind === "kata");
 
@@ -324,7 +399,7 @@ export function diagnose(names: Names, opts: DiagnoseOptions = {}): Diagnosis {
 
   // R1 (plan/03 §7, keputusan K-06): Akta dan KK harus selaras dulu sebelum dokumen lain.
   const kkRow = rows.find((r) => r.doc.id === "kk");
-  const guardrailOn = ref === "akta" && !!kkRow?.name && kkRow.kind !== "cocok";
+  const guardrailOn = ref === "akta" && !!kkRow?.name && !sesuaiAcuan(kkRow.kind);
 
   return {
     reference: ref,
