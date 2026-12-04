@@ -1,6 +1,6 @@
 {
   "catatan": "Kantor baru untuk Jakarta Pusat, Utara, dan Barat (plan/08 K-11), bentuk skema Kantor tanpa indeks. Semua terverifikasi:false: alamat dan lokasi dari situs resmi atau OpenStreetMap, sedangkan jam (kecuali yang tertulis di JAM_RESMI), waktu proses, dan tarif masih perkiraan. MPP bersama memakai jakarta-selatan-mpp yang sudah ada.",
-  "dibuat": "2026-12-03",
+  "dibuat": "2026-12-04",
   "data": [
     {
       "id": "jakarta-pusat-dukcapil",
@@ -45,7 +45,7 @@
       },
       "loket": [],
       "sumber": "https://kependudukancapil.jakarta.go.id/sudin-jp/",
-      "dicekPada": "2026-12-03",
+      "dicekPada": "2026-12-04",
       "terverifikasi": false
     },
     {
@@ -85,7 +85,7 @@
       },
       "loket": [],
       "sumber": "https://www.openstreetmap.org/way/496804898",
-      "dicekPada": "2026-12-03",
+      "dicekPada": "2026-12-04",
       "terverifikasi": false
     },
     {
@@ -127,7 +127,7 @@
       "sla": null,
       "loket": [],
       "sumber": "https://pn-jakartapusat.go.id/",
-      "dicekPada": "2026-12-03",
+      "dicekPada": "2026-12-04",
       "terverifikasi": false
     },
     {
@@ -167,7 +167,56 @@
       },
       "loket": [],
       "sumber": "https://www.openstreetmap.org/way/482206240",
-      "dicekPada": "2026-12-03",
+      "dicekPada": "2026-12-04",
+      "terverifikasi": false
+    },
+    {
+      "id": "jakarta-selatan-mpp",
+      "kota": "jakarta-pusat",
+      "jenis": "mpp",
+      "nama": "Mal Pelayanan Publik DKI Jakarta",
+      "alamat": "Jl. H.R. Rasuna Said Kav. C-22, Karet Kuningan, Setiabudi",
+      "lokasi": {
+        "lat": -6.2236,
+        "lng": 106.831
+      },
+      "jamLayanan": [
+        {
+          "hari": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "buka": "07:30",
+          "tutup": "16:00"
+        },
+        {
+          "hari": [
+            5
+          ],
+          "buka": "07:30",
+          "tutup": "16:30"
+        }
+      ],
+      "zonaWaktu": "Asia/Jakarta",
+      "layananDaring": "Luring",
+      "tarif": {
+        "gratis": true,
+        "label": "Rp 0",
+        "catatan": "Loket instansi di satu gedung."
+      },
+      "sla": {
+        "min": 1,
+        "max": 3,
+        "satuan": "hari-kerja"
+      },
+      "loket": [
+        "dukcapil",
+        "bpjs"
+      ],
+      "sumber": "https://pelayanan.jakarta.go.id/",
+      "dicekPada": "2026-12-04",
       "terverifikasi": false
     },
     {
@@ -175,10 +224,10 @@
       "kota": "jakarta-utara",
       "jenis": "dukcapil",
       "nama": "Sudin Dukcapil Jakarta Utara",
-      "alamat": "Kantor Walikota Jakarta Utara, Jl. Yos Sudarso No. 27-29, Kebon Bawang, Tanjung Priok",
+      "alamat": "Jl. Berdikari No. 2, Rawa Badak Utara, Koja",
       "lokasi": {
-        "lat": -6.12018,
-        "lng": 106.89184
+        "lat": -6.11804,
+        "lng": 106.89427
       },
       "jamLayanan": [
         {
@@ -206,8 +255,8 @@
         "satuan": "hari-kerja"
       },
       "loket": [],
-      "sumber": "https://utara.jakarta.go.id/",
-      "dicekPada": "2026-12-03",
+      "sumber": "https://kependudukancapil.jakarta.go.id/",
+      "dicekPada": "2026-12-04",
       "terverifikasi": false
     },
     {
@@ -247,7 +296,7 @@
       },
       "loket": [],
       "sumber": "https://www.openstreetmap.org/way/517664788",
-      "dicekPada": "2026-12-03",
+      "dicekPada": "2026-12-04",
       "terverifikasi": false
     },
     {
@@ -255,7 +304,7 @@
       "kota": "jakarta-utara",
       "jenis": "pn",
       "nama": "Pengadilan Negeri Jakarta Utara",
-      "alamat": "Jl. Danau Sunter Barat, Sunter Agung, Tanjung Priok",
+      "alamat": "Jl. Laksamana R.E. Martadinata No. 4, Sunter Agung, Tanjung Priok",
       "lokasi": {
         "lat": -6.12703,
         "lng": 106.85686
@@ -266,11 +315,17 @@
             1,
             2,
             3,
-            4,
-            5
+            4
           ],
           "buka": "08:00",
-          "tutup": "15:00"
+          "tutup": "15:30"
+        },
+        {
+          "hari": [
+            5
+          ],
+          "buka": "07:30",
+          "tutup": "15:30"
         }
       ],
       "zonaWaktu": "Asia/Jakarta",
@@ -282,8 +337,8 @@
       },
       "sla": null,
       "loket": [],
-      "sumber": "https://www.openstreetmap.org/relation/7570854",
-      "dicekPada": "2026-12-03",
+      "sumber": "https://pn-jakartautara.go.id/",
+      "dicekPada": "2026-12-04",
       "terverifikasi": false
     },
     {
@@ -323,7 +378,7 @@
       },
       "loket": [],
       "sumber": "https://finance.detik.com/moneter/d-7047763/2-cara-mencari-kantor-bpjs-kesehatan-terdekat-mudah-lho",
-      "dicekPada": "2026-12-03",
+      "dicekPada": "2026-12-04",
       "terverifikasi": false
     },
     {
@@ -331,10 +386,10 @@
       "kota": "jakarta-barat",
       "jenis": "dukcapil",
       "nama": "Sudin Dukcapil Jakarta Barat",
-      "alamat": "Kantor Walikota Jakarta Barat, Jl. Kembangan Raya No. 2, Kembangan Selatan, Kembangan",
+      "alamat": "Jl. Meruya Utara No. 5, Meruya Utara, Kembangan",
       "lokasi": {
-        "lat": -6.18597,
-        "lng": 106.73766
+        "lat": -6.19809,
+        "lng": 106.73705
       },
       "jamLayanan": [
         {
@@ -362,8 +417,8 @@
         "satuan": "hari-kerja"
       },
       "loket": [],
-      "sumber": "https://barat.jakarta.go.id/",
-      "dicekPada": "2026-12-03",
+      "sumber": "https://kependudukancapil.jakarta.go.id/",
+      "dicekPada": "2026-12-04",
       "terverifikasi": false
     },
     {
@@ -371,7 +426,7 @@
       "kota": "jakarta-barat",
       "jenis": "sekolah",
       "nama": "Sudin Pendidikan Wilayah I Jakarta Barat",
-      "alamat": "Perkiraan: kompleks Kantor Walikota Jakarta Barat, Jl. Kembangan Raya No. 2. Atau langsung ke sekolah asal",
+      "alamat": "Kantor Walikota Jakarta Barat, Gedung B Lt. 11, Jl. Kembangan Raya No. 2, Kembangan Selatan, Kembangan. Atau langsung ke sekolah asal",
       "lokasi": {
         "lat": -6.18597,
         "lng": 106.73766
@@ -403,7 +458,7 @@
       },
       "loket": [],
       "sumber": "https://barat.jakarta.go.id/",
-      "dicekPada": "2026-12-03",
+      "dicekPada": "2026-12-04",
       "terverifikasi": false
     },
     {
@@ -422,11 +477,17 @@
             1,
             2,
             3,
-            4,
+            4
+          ],
+          "buka": "08:00",
+          "tutup": "16:30"
+        },
+        {
+          "hari": [
             5
           ],
           "buka": "08:00",
-          "tutup": "15:00"
+          "tutup": "17:00"
         }
       ],
       "zonaWaktu": "Asia/Jakarta",
@@ -438,8 +499,8 @@
       },
       "sla": null,
       "loket": [],
-      "sumber": "https://www.openstreetmap.org/way/156928896",
-      "dicekPada": "2026-12-03",
+      "sumber": "https://www.pn-jakartabarat.go.id/",
+      "dicekPada": "2026-12-04",
       "terverifikasi": false
     },
     {
@@ -479,7 +540,343 @@
       },
       "loket": [],
       "sumber": "https://finance.detik.com/moneter/d-7047763/2-cara-mencari-kantor-bpjs-kesehatan-terdekat-mudah-lho",
-      "dicekPada": "2026-12-03",
+      "dicekPada": "2026-12-04",
+      "terverifikasi": false
+    },
+    {
+      "id": "jakarta-timur-dukcapil",
+      "kota": "jakarta-timur",
+      "jenis": "dukcapil",
+      "nama": "Sudin Dukcapil Jakarta Timur",
+      "alamat": "Jl. Laksamana Malahayati Kav. Agraria Blok E No. 5, Duren Sawit",
+      "lokasi": {
+        "lat": -6.24785,
+        "lng": 106.91744
+      },
+      "jamLayanan": [
+        {
+          "hari": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "buka": "07:30",
+          "tutup": "16:00"
+        },
+        {
+          "hari": [
+            5
+          ],
+          "buka": "07:30",
+          "tutup": "16:30"
+        }
+      ],
+      "zonaWaktu": "Asia/Jakarta",
+      "layananDaring": "Sebagian layanan daring",
+      "tarif": {
+        "gratis": true,
+        "label": "Rp 0",
+        "catatan": "Layanan dokumen kependudukan tidak dipungut biaya (UU 24/2013 Pasal 79A)."
+      },
+      "sla": {
+        "min": 1,
+        "max": 3,
+        "satuan": "hari-kerja"
+      },
+      "loket": [],
+      "sumber": "https://kependudukancapil.jakarta.go.id/",
+      "dicekPada": "2026-12-04",
+      "terverifikasi": false
+    },
+    {
+      "id": "jakarta-timur-sekolah",
+      "kota": "jakarta-timur",
+      "jenis": "sekolah",
+      "nama": "Sudin Pendidikan Wilayah I Jakarta Timur",
+      "alamat": "Komplek Kantor Walikota Jakarta Timur, Jl. Dr. Sumarno, Pulogebang, Cakung. Atau langsung ke sekolah asal",
+      "lokasi": {
+        "lat": -6.21401,
+        "lng": 106.94472
+      },
+      "jamLayanan": [
+        {
+          "hari": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "buka": "08:00",
+          "tutup": "15:00"
+        }
+      ],
+      "zonaWaktu": "Asia/Jakarta",
+      "layananDaring": "Luring",
+      "tarif": {
+        "gratis": true,
+        "label": "Rp 0",
+        "catatan": "Surat keterangan dari satuan pendidikan; tanyakan biaya ke sekolah atau Sudin."
+      },
+      "sla": {
+        "min": 3,
+        "max": 7,
+        "satuan": "hari-kerja"
+      },
+      "loket": [],
+      "sumber": "https://timur.jakarta.go.id/",
+      "dicekPada": "2026-12-04",
+      "terverifikasi": false
+    },
+    {
+      "id": "jakarta-timur-pn",
+      "kota": "jakarta-timur",
+      "jenis": "pn",
+      "nama": "Pengadilan Negeri Jakarta Timur",
+      "alamat": "Jl. Dr. Sumarno No. 1 (Sentra Primer), Penggilingan, Cakung",
+      "lokasi": {
+        "lat": -6.21157,
+        "lng": 106.94026
+      },
+      "jamLayanan": [
+        {
+          "hari": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "buka": "08:00",
+          "tutup": "15:30"
+        },
+        {
+          "hari": [
+            5
+          ],
+          "buka": "07:30",
+          "tutup": "15:30"
+        }
+      ],
+      "zonaWaktu": "Asia/Jakarta",
+      "layananDaring": "e-Court untuk sebagian perkara",
+      "tarif": {
+        "gratis": false,
+        "label": "Biaya panjar perkara",
+        "catatan": "Ditetapkan pengadilan; minta rinciannya tertulis."
+      },
+      "sla": null,
+      "loket": [],
+      "sumber": "https://pn-jakartatimur.go.id/",
+      "dicekPada": "2026-12-04",
+      "terverifikasi": false
+    },
+    {
+      "id": "jakarta-timur-bpjs",
+      "kota": "jakarta-timur",
+      "jenis": "bpjs",
+      "nama": "BPJS Kesehatan Kantor Cabang Jakarta Timur",
+      "alamat": "Jl. Sunan Giri No. 5B, Rawamangun, Pulo Gadung",
+      "lokasi": {
+        "lat": -6.19455,
+        "lng": 106.88375
+      },
+      "jamLayanan": [
+        {
+          "hari": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "buka": "08:00",
+          "tutup": "15:00"
+        }
+      ],
+      "zonaWaktu": "Asia/Jakarta",
+      "layananDaring": "Aplikasi Mobile JKN",
+      "tarif": {
+        "gratis": true,
+        "label": "Rp 0",
+        "catatan": "Perubahan data peserta tidak dipungut biaya."
+      },
+      "sla": {
+        "min": 1,
+        "max": 1,
+        "satuan": "hari-kerja"
+      },
+      "loket": [],
+      "sumber": "https://www.openstreetmap.org/way/496252461",
+      "dicekPada": "2026-12-04",
+      "terverifikasi": false
+    },
+    {
+      "id": "jakarta-selatan-dukcapil",
+      "kota": "jakarta-selatan",
+      "jenis": "dukcapil",
+      "nama": "Sudin Dukcapil Jakarta Selatan",
+      "alamat": "Jl. Radio V No. 1, Kramat Pela, Kebayoran Baru",
+      "lokasi": {
+        "lat": -6.24816,
+        "lng": 106.79284
+      },
+      "jamLayanan": [
+        {
+          "hari": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "buka": "07:30",
+          "tutup": "16:00"
+        },
+        {
+          "hari": [
+            5
+          ],
+          "buka": "07:30",
+          "tutup": "16:30"
+        }
+      ],
+      "zonaWaktu": "Asia/Jakarta",
+      "layananDaring": "Sebagian layanan daring",
+      "tarif": {
+        "gratis": true,
+        "label": "Rp 0",
+        "catatan": "Layanan dokumen kependudukan tidak dipungut biaya (UU 24/2013 Pasal 79A)."
+      },
+      "sla": {
+        "min": 1,
+        "max": 3,
+        "satuan": "hari-kerja"
+      },
+      "loket": [],
+      "sumber": "https://kependudukancapil.jakarta.go.id/",
+      "dicekPada": "2026-12-04",
+      "terverifikasi": false
+    },
+    {
+      "id": "jakarta-selatan-sekolah",
+      "kota": "jakarta-selatan",
+      "jenis": "sekolah",
+      "nama": "Sudin Pendidikan Wilayah I Jakarta Selatan",
+      "alamat": "Kantor Walikota Jakarta Selatan, Gedung A Lt. 11, Jl. Prapanca Raya No. 9, Petogogan, Kebayoran Baru. Atau langsung ke sekolah asal",
+      "lokasi": {
+        "lat": -6.24785,
+        "lng": 106.80774
+      },
+      "jamLayanan": [
+        {
+          "hari": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "buka": "08:00",
+          "tutup": "15:00"
+        }
+      ],
+      "zonaWaktu": "Asia/Jakarta",
+      "layananDaring": "Luring",
+      "tarif": {
+        "gratis": true,
+        "label": "Rp 0",
+        "catatan": "Surat keterangan dari satuan pendidikan; tanyakan biaya ke sekolah atau Sudin."
+      },
+      "sla": {
+        "min": 3,
+        "max": 7,
+        "satuan": "hari-kerja"
+      },
+      "loket": [],
+      "sumber": "https://disdik.jakarta.go.id/js1/",
+      "dicekPada": "2026-12-04",
+      "terverifikasi": false
+    },
+    {
+      "id": "jakarta-selatan-pn",
+      "kota": "jakarta-selatan",
+      "jenis": "pn",
+      "nama": "Pengadilan Negeri Jakarta Selatan",
+      "alamat": "Jl. Ampera Raya No. 133, Ragunan, Pasar Minggu (layanan sementara Jl. Harsono RM No. 22A selama renovasi)",
+      "lokasi": {
+        "lat": -6.28178,
+        "lng": 106.81947
+      },
+      "jamLayanan": [
+        {
+          "hari": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "buka": "08:30",
+          "tutup": "16:00"
+        },
+        {
+          "hari": [
+            5
+          ],
+          "buka": "08:30",
+          "tutup": "16:30"
+        }
+      ],
+      "zonaWaktu": "Asia/Jakarta",
+      "layananDaring": "e-Court untuk sebagian perkara",
+      "tarif": {
+        "gratis": false,
+        "label": "Biaya panjar perkara",
+        "catatan": "Ditetapkan pengadilan; minta rinciannya tertulis."
+      },
+      "sla": null,
+      "loket": [],
+      "sumber": "https://pn-jakartaselatan.go.id/",
+      "dicekPada": "2026-12-04",
+      "terverifikasi": false
+    },
+    {
+      "id": "jakarta-selatan-bpjs",
+      "kota": "jakarta-selatan",
+      "jenis": "bpjs",
+      "nama": "BPJS Kesehatan Kantor Cabang Jakarta Selatan",
+      "alamat": "Jl. Raya Pasar Minggu No. 17, Pancoran",
+      "lokasi": {
+        "lat": -6.24949,
+        "lng": 106.84321
+      },
+      "jamLayanan": [
+        {
+          "hari": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "buka": "08:00",
+          "tutup": "15:00"
+        }
+      ],
+      "zonaWaktu": "Asia/Jakarta",
+      "layananDaring": "Aplikasi Mobile JKN",
+      "tarif": {
+        "gratis": true,
+        "label": "Rp 0",
+        "catatan": "Perubahan data peserta tidak dipungut biaya."
+      },
+      "sla": {
+        "min": 1,
+        "max": 1,
+        "satuan": "hari-kerja"
+      },
+      "loket": [],
+      "sumber": "https://www.openstreetmap.org/way/484854602",
+      "dicekPada": "2026-12-04",
       "terverifikasi": false
     }
   ]

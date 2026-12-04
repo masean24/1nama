@@ -22,6 +22,34 @@ const JAM_RESMI: Record<string, Jam[]> = {
     { hari: [1, 2, 3, 4], buka: "08:30", tutup: "16:00" },
     { hari: [5], buka: "08:30", tutup: "16:30" },
   ],
+  "jakarta-utara-pn": [
+    { hari: [1, 2, 3, 4], buka: "08:00", tutup: "15:30" },
+    { hari: [5], buka: "07:30", tutup: "15:30" },
+  ],
+  "jakarta-barat-pn": [
+    { hari: [1, 2, 3, 4], buka: "08:00", tutup: "16:30" },
+    { hari: [5], buka: "08:00", tutup: "17:00" },
+  ],
+  "jakarta-timur-dukcapil": [
+    { hari: [1, 2, 3, 4], buka: "07:30", tutup: "16:00" },
+    { hari: [5], buka: "07:30", tutup: "16:30" },
+  ],
+  "jakarta-timur-pn": [
+    { hari: [1, 2, 3, 4], buka: "08:00", tutup: "15:30" },
+    { hari: [5], buka: "07:30", tutup: "15:30" },
+  ],
+  "jakarta-selatan-dukcapil": [
+    { hari: [1, 2, 3, 4], buka: "07:30", tutup: "16:00" },
+    { hari: [5], buka: "07:30", tutup: "16:30" },
+  ],
+  "jakarta-selatan-pn": [
+    { hari: [1, 2, 3, 4], buka: "08:30", tutup: "16:00" },
+    { hari: [5], buka: "08:30", tutup: "16:30" },
+  ],
+  "jakarta-selatan-mpp": [
+    { hari: [1, 2, 3, 4], buka: "07:30", tutup: "16:00" },
+    { hari: [5], buka: "07:30", tutup: "16:30" },
+  ],
 };
 const JAM_UMUM: Jam[] = [{ hari: [1, 2, 3, 4, 5], buka: "08:00", tutup: "15:00" }];
 

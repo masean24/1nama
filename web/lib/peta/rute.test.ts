@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { kantorById } from "../data/kantor";
 import { dekodePolyline, formatDurasi, formatJarak, ruasAntara, ruteUrut, tautanGoogleMaps } from "./rute";
 
 describe("dekodePolyline", () => {
@@ -27,9 +28,11 @@ describe("ruasAntara", () => {
     const r = ruasAntara("jakarta-timur-dukcapil", "jakarta-timur-sekolah")!;
     const [awalLat, awalLng] = r.titik[0]!;
     const [akhirLat, akhirLng] = r.titik.at(-1)!;
-    // Koordinat kantor: Dukcapil [-6.2129, 106.944], Sekolah [-6.215, 106.8695]; OSRM menempel ke jalan terdekat.
-    expect(Math.abs(awalLat + 6.2129) + Math.abs(awalLng - 106.944)).toBeLessThan(0.01);
-    expect(Math.abs(akhirLat + 6.215) + Math.abs(akhirLng - 106.8695)).toBeLessThan(0.01);
+    const [latAsal, lngAsal] = kantorById("jakarta-timur-dukcapil")!.lokasi;
+    const [latTujuan, lngTujuan] = kantorById("jakarta-timur-sekolah")!.lokasi;
+    // OSRM menempel ke jalan terdekat dari koordinat kantor.
+    expect(Math.abs(awalLat - latAsal) + Math.abs(awalLng - lngAsal)).toBeLessThan(0.01);
+    expect(Math.abs(akhirLat - latTujuan) + Math.abs(akhirLng - lngTujuan)).toBeLessThan(0.01);
   });
 
   it("null untuk kantor yang sama atau pasangan tanpa data", () => {
