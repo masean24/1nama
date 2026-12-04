@@ -20,6 +20,9 @@ export function UbinOsm({ pesan }: { pesan: string }) {
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">kontributor OpenStreetMap</a>'
         maxZoom={19}
+        // Situs memasang Referrer-Policy: no-referrer. OSM menolak (403) ubin tanpa Referer,
+        // jadi khusus ubin kirim origin saja. Path tidak ikut, dan nama warga tidak pernah ada di URL.
+        referrerPolicy="strict-origin-when-cross-origin"
         eventHandlers={{
           tileload: () => {
             hitung.current.muat += 1;
