@@ -65,7 +65,6 @@ export const berkasButir = pgTable("berkas_butir", {
   sumber: text("sumber").notNull(),
   dicekPada: text("dicek_pada").notNull(),
   terverifikasi: boolean("terverifikasi").notNull().default(false),
-  transit: jsonb("transit").$type<TitikTransitRow[]>().notNull().default(sql`'[]'::jsonb`),
 });
 
 /**
