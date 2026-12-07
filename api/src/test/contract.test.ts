@@ -55,7 +55,7 @@ describe("Kontrak OpenAPI (plan/api/openapi.yaml)", () => {
   beforeAll(async () => {
     const rawYaml = readFileSync(resolve(process.cwd(), "../plan/api/openapi.yaml"), "utf8");
     spec = YAML.parse(rawYaml);
-    expect(spec.info.version).toBe("1.0.0");
+    expect(spec.info.version).toBe("1.1.0");
 
     const normalizedComponents = normalizeOpenApiSchema(spec.components.schemas) as Record<string, unknown>;
     ajv = new Ajv({ strict: false, allErrors: true });
@@ -127,7 +127,7 @@ describe("Kontrak OpenAPI (plan/api/openapi.yaml)", () => {
     expect(html).toContain("/openapi.yaml");
   });
 
-  it("memvalidasi seluruh respons GET dan POST terhadap skema openapi.yaml 1.0.0", async () => {
+  it("memvalidasi seluruh respons GET dan POST terhadap skema openapi.yaml 1.1.0", async () => {
     const app = createApp({
       db: conn.db,
       config: TEST_CONFIG,

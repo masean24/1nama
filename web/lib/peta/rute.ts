@@ -68,6 +68,18 @@ export function formatJarak(m: number): string {
   return m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toLocaleString("id-ID", { maximumFractionDigits: 1 })} km`;
 }
 
+/** Jarak garis lurus (meter) antara dua koordinat. Dipakai murni di browser tanpa permintaan jaringan. */
+export function jarakHaversineM(a: Titik, b: Titik): number {
+  const R = 6371000;
+  const rad = Math.PI / 180;
+  const dLat = (b[0] - a[0]) * rad;
+  const dLng = (b[1] - a[1]) * rad;
+  const x =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLng / 2) ** 2;
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)));
+}
+
 /** Waktu berkendara tanpa macet, dibulatkan ke 5 menit, minimal 5 menit. */
 export function formatDurasi(s: number): string {
   const menit = Math.max(5, Math.round(s / 300) * 5);
@@ -77,15 +89,54 @@ export function formatDurasi(s: number): string {
   return sisa ? `${jam} jam ${sisa} menit` : `${jam} jam`;
 }
 
+export type ModaNavigasi = "transit" | "two-wheeler" | "driving";
+
+export interface TujuanMaps {
+  nama: string;
+  kotaLabel?: string;
+  lokasi: Titik;
+}
+
+const formatTujuan = (t: TujuanMaps | Titik): string => {
+  if (Array.isArray(t)) return `${t[0]},${t[1]}`;
+  const nama = t.nama.trim();
+  const bawah = nama.toLowerCase();
+  if (bawah.includes("dki jakarta")) return nama;
+  if (t.kotaLabel && !bawah.includes(t.kotaLabel.toLowerCase())) {
+    return `${nama}, ${t.kotaLabel}, DKI Jakarta`;
+  }
+  return `${nama}, DKI Jakarta`;
+};
+
 /**
- * Tautan Google Maps Directions (URL publik, tanpa API key): kantor terakhir jadi tujuan,
- * kantor sebelumnya jadi titik singgah berurutan. Titik awal sengaja dikosongkan agar Google Maps
- * memakai lokasi perangkat di sisi warga; Satu Nama tidak membaca atau mengirim lokasi itu.
+ * Tautan Google Maps Directions (URL publik, tanpa API key):
+ * memakai nama resmi kantor + kota (bukan koordinat mentah yang kerap meleset di reverse-geocoding).
+ * Untuk moda angkutan umum (`transit`), Google Maps tidak mendukung multi-waypoints sehingga
+ * langsung menuju kantor target. Titik awal sengaja kosong agar lokasi perangkat hanya dibaca Google Maps.
  */
-export function tautanGoogleMaps(titik: Titik[]): string | null {
-  if (!titik.length) return null;
-  const fmt = ([lat, lng]: Titik) => `${lat},${lng}`;
-  const p = new URLSearchParams({ api: "1", destination: fmt(titik[titik.length - 1]!), travelmode: "driving" });
-  if (titik.length > 1) p.set("waypoints", titik.slice(0, -1).map(fmt).join("|"));
+export function tautanGoogleMaps(tujuan: (TujuanMaps | Titik)[], moda: ModaNavigasi = "driving"): string | null {
+  if (!tujuan.length) return null;
+  const daftar: string[] = [];
+  for (const item of tujuan) {
+    const teks = formatTujuan(item);
+    if (teks !== daftar[daftar.length - 1]) daftar.push(teks);
+  }
+  if (!daftar.length) return null;
+
+  if (moda === "transit") {
+    const p = new URLSearchParams({
+      api: "1",
+      destination: daftar[0]!,
+      travelmode: "transit",
+    });
+    return `https://www.google.com/maps/dir/?${p.toString()}`;
+  }
+
+  const p = new URLSearchParams({
+    api: "1",
+    destination: daftar[daftar.length - 1]!,
+    travelmode: moda,
+  });
+  if (daftar.length > 1) p.set("waypoints", daftar.slice(0, -1).join("|"));
   return `https://www.google.com/maps/dir/?${p.toString()}`;
 }

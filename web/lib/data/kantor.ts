@@ -1,4 +1,6 @@
 import type { OfficeKind } from "@/lib/rules";
+import type { Titik } from "@/lib/peta/rute";
+import dataTransit from "./transit-kantor.json" with { type: "json" };
 
 /*
  * Data kantor lima kota administrasi DKI Jakarta (plan/08 K-11).
@@ -19,6 +21,21 @@ export const KOTA = [
 
 export type KotaId = (typeof KOTA)[number]["id"];
 
+export type ModaTransit = "transjakarta" | "krl" | "mrt" | "lrt";
+
+export interface TitikTransit {
+  nama: string;
+  moda: ModaTransit;
+  rute: string[];
+  lokasi: Titik;
+  jarakM: number;
+}
+
+export const SUMBER_TRANSIT = {
+  sumber: dataTransit.sumber,
+  dibuat: dataTransit.dibuat,
+};
+
 export interface Kantor {
   id: string;
   jenis: OfficeKind;
@@ -38,10 +55,12 @@ export interface Kantor {
   sumber: string;
   dicekPada: string;
   /** [lat, lng]. Kota simulasi: dari prototype/js/data.js. Kota lain: OpenStreetMap. */
-  lokasi: [number, number];
+  lokasi: Titik;
+  /** Daftar halte/stasiun angkutan umum terdekat (hingga 3 titik dalam 1,5 km). */
+  transit: TitikTransit[];
 }
 
-type KantorTanpaLokasi = Omit<Kantor, "lokasi">;
+type KantorTanpaLokasi = Omit<Kantor, "lokasi" | "transit">;
 
 const LOKASI: Record<string, [number, number]> = {
   // OpenStreetMap (Nominatim), dicek 4 Des 2026. Kode osm di kolom sumber tiap kantor.
@@ -70,7 +89,10 @@ const LOKASI: Record<string, [number, number]> = {
   "jakarta-barat-bpjs": [-6.20694, 106.7693],
 };
 
-const denganLokasi = (daftar: KantorTanpaLokasi[]): Kantor[] => daftar.map((k) => ({ ...k, lokasi: LOKASI[k.id]! }));
+const TRANSIT = dataTransit.transit as unknown as Record<string, TitikTransit[]>;
+
+const denganLokasi = (daftar: KantorTanpaLokasi[]): Kantor[] =>
+  daftar.map((k) => ({ ...k, lokasi: LOKASI[k.id]!, transit: TRANSIT[k.id] ?? [] }));
 
 export const JENIS_LABEL: Record<OfficeKind, string> = {
   dukcapil: "Dukcapil",
@@ -152,7 +174,7 @@ function kotaNyata(slug: KotaId, isi: Record<Exclude<OfficeKind, "mpp">, IsianNy
       })),
     ),
     // MPP DKI di Kuningan melayani warga semua kota (Rute Hemat).
-    { ...MPP, lokasi: LOKASI[MPP.id]! },
+    { ...MPP, lokasi: LOKASI[MPP.id]!, transit: TRANSIT[MPP.id] ?? [] },
   ];
 }
 

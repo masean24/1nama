@@ -28,8 +28,11 @@ CREATE TABLE IF NOT EXISTS kantor (
   loket text[] NOT NULL DEFAULT '{}'::text[],
   sumber text NOT NULL,
   dicek_pada text NOT NULL CHECK (dicek_pada ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'),
-  terverifikasi boolean NOT NULL DEFAULT false
+  terverifikasi boolean NOT NULL DEFAULT false,
+  transit jsonb NOT NULL DEFAULT '[]'::jsonb
 );
+
+ALTER TABLE kantor ADD COLUMN IF NOT EXISTS transit jsonb NOT NULL DEFAULT '[]'::jsonb;
 
 CREATE TABLE IF NOT EXISTS berkas_butir (
   id text PRIMARY KEY,
@@ -42,8 +45,11 @@ CREATE TABLE IF NOT EXISTS berkas_butir (
   urutan smallint NOT NULL,
   sumber text NOT NULL,
   dicek_pada text NOT NULL CHECK (dicek_pada ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'),
-  terverifikasi boolean NOT NULL DEFAULT false
+  terverifikasi boolean NOT NULL DEFAULT false,
+  transit jsonb NOT NULL DEFAULT '[]'::jsonb
 );
+
+ALTER TABLE kantor ADD COLUMN IF NOT EXISTS transit jsonb NOT NULL DEFAULT '[]'::jsonb;
 
 CREATE TABLE IF NOT EXISTS laporan (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

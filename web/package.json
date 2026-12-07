@@ -12,6 +12,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "peeps": "node scripts/build-peeps.mjs",
     "rute": "node scripts/rute-kantor.mjs",
+    "transit": "node scripts/transit-kantor.mjs",
     "seed": "node scripts/seed-kantor.mts"
   },
   "dependencies": {

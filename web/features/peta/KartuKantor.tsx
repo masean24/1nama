@@ -2,12 +2,15 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useId, useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClass } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { SourceNote } from "@/components/ui/SourceNote";
 import { JENIS_LABEL } from "@/lib/data/kantor";
+import { formatJarak, tautanGoogleMaps } from "@/lib/peta/rute";
 import { useMeta } from "@/stores/use-meta";
+import { DaftarTransit } from "./DaftarTransit";
 import { JENIS_SINGKAT, LAYANAN_KANTOR, labelKota, type KantorPeta } from "./data";
+import { MODA_LABEL } from "./ikon-kantor";
 
 const fmtHari = (n: number) => n.toLocaleString("id-ID", { maximumFractionDigits: 1 });
 
@@ -47,17 +50,21 @@ export function KartuKantor({
   onLapor,
   onTutup,
   onLihatPeta,
+  jarakM = null,
   bayangan = false,
 }: {
   k: KantorPeta;
   onLapor: (id: string) => void;
   onTutup?: () => void;
   onLihatPeta?: (id: string) => void;
+  jarakM?: number | null;
   bayangan?: boolean;
 }) {
   const [detail, setDetail] = useState(false);
   const idDetail = useId();
   const reduce = useReducedMotion();
+  const tautanMaps = tautanGoogleMaps([{ nama: k.nama, kotaLabel: labelKota(k.kota), lokasi: k.lokasi }], "transit");
+  const transitPertama = k.transit[0] ?? null;
 
   return (
     <article
@@ -68,6 +75,7 @@ export function KartuKantor({
         <div className="flex flex-wrap items-center gap-2">
           <Chip tone={k.jenis === "pn" ? "court" : "brand"}>{JENIS_SINGKAT[k.jenis]}</Chip>
           <span className="text-[13px] text-muted">{labelKota(k.kota)}</span>
+          {jarakM !== null && <Chip tone="ok">±{formatJarak(jarakM)} darimu</Chip>}
         </div>
         {onTutup && (
           <button
@@ -89,6 +97,11 @@ export function KartuKantor({
       <div className="mt-4 space-y-2">
         <RingkasIndeks k={k} />
         <WaktuProses k={k} />
+        {transitPertama && (
+          <p className="text-[13px] text-muted">
+            Transit terdekat: <span className="text-text">{transitPertama.nama}</span> ({MODA_LABEL[transitPertama.moda]}, ±{formatJarak(transitPertama.jarakM)})
+          </p>
+        )}
       </div>
 
       <button
@@ -136,6 +149,7 @@ export function KartuKantor({
               <dt className="text-muted">Daring</dt>
               <dd>{k.layananDaring}</dd>
             </dl>
+            <DaftarTransit transit={k.transit} className="mt-4" />
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <Chip tone="simulasi">{k.simulasi ? "Data simulasi" : "Perkiraan, cek ke kantor"}</Chip>
             </div>
@@ -152,6 +166,17 @@ export function KartuKantor({
           <Button variant="secondary" size="sm" onClick={() => onLihatPeta(k.id)}>
             Lihat di peta
           </Button>
+        )}
+        {tautanMaps && (
+          <a
+            href={tautanMaps}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClass("secondary", "sm")}
+          >
+            Rute Maps ↗
+            <span className="sr-only"> ke {k.nama} (tab baru)</span>
+          </a>
         )}
       </div>
     </article>

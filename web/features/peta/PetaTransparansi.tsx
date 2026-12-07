@@ -4,10 +4,12 @@ import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/r
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Chip } from "@/components/ui/Chip";
 import { LaporDialog } from "@/features/lapor/LaporDialog";
 import { KOTA, kantorDi, type KotaId } from "@/lib/data/kantor";
+import { jarakHaversineM } from "@/lib/peta/rute";
+import { useLokasiWarga, type StatusLokasiWarga } from "@/lib/peta/use-lokasi-warga";
 import type { OfficeKind } from "@/lib/rules";
 import { useCekHydrated } from "@/stores/use-hydrated";
 import { useMeta } from "@/stores/use-meta";
@@ -49,6 +51,7 @@ export function PetaTransparansi() {
   const [terpilih, setTerpilih] = useState<string | null>(null);
   const [lapor, setLapor] = useState<string | null>(null);
   const [versi, setVersi] = useState(0);
+  const [urutDaftar, setUrutDaftar] = useState<"terbaik" | "terdekat">("terbaik");
 
   // Indeks dimuat setelah hidrasi dan dimuat ulang (`versi`) setelah laporan terkirim.
   const muat = useIndeksKantor(ready, versi);
@@ -61,6 +64,40 @@ export function PetaTransparansi() {
     () => semua.filter((k) => (jenis === "semua" || k.jenis === jenis) && (kota === "semua" || k.kota === kota)),
     [semua, jenis, kota],
   );
+  const tampakRef = useRef<KantorPeta[]>(tampak);
+  useEffect(() => {
+    tampakRef.current = tampak;
+  }, [tampak]);
+
+  const lokasi = useLokasiWarga((pos) => {
+    const daftarSaatIni = tampakRef.current;
+    if (!daftarSaatIni.length) return;
+    let idTerdekat: string | null = null;
+    let minJarak = Infinity;
+    for (const k of daftarSaatIni) {
+      const j = jarakHaversineM(pos, k.lokasi);
+      if (j < minJarak) {
+        minJarak = j;
+        idTerdekat = k.id;
+      }
+    }
+    if (idTerdekat) {
+      setTerpilih((prev) => prev ?? idTerdekat);
+      setUrutDaftar("terdekat");
+    }
+  });
+
+  const jarakPerId = useMemo(() => {
+    const pos = lokasi.posisi;
+    if (!pos) return null;
+    return new Map(semua.map((k) => [k.id, jarakHaversineM(pos, k.lokasi)]));
+  }, [lokasi.posisi, semua]);
+
+  const matikanLokasi = () => {
+    lokasi.matikan();
+    setUrutDaftar("terbaik");
+  };
+
   const kantorTerpilih = tampak.find((k) => k.id === terpilih) ?? null;
 
   const ubahUrl = useCallback(
@@ -108,6 +145,12 @@ export function PetaTransparansi() {
               kantor={tampak}
               kota={kota}
               filter={filter}
+              jarakPerId={jarakPerId}
+              urutDaftar={jarakPerId ? urutDaftar : "terbaik"}
+              onUrutDaftar={setUrutDaftar}
+              statusLokasi={lokasi.status}
+              onAktifLokasi={lokasi.aktifkan}
+              onMatikanLokasi={matikanLokasi}
               onPeta={(id) => {
                 setTerpilih(id ?? null);
                 ubahUrl({ tampil: null });
@@ -118,7 +161,14 @@ export function PetaTransparansi() {
         ) : (
           <motion.div key="peta" {...geser(1)} className="relative isolate h-[calc(100dvh-65px-64px-env(safe-area-inset-bottom))] overflow-hidden md:h-[calc(100dvh-73px)]">
             <div className="absolute inset-0" data-lenis-prevent>
-              <PetaLeaflet kantor={tampak} terpilih={terpilih} onPilih={setTerpilih} ruang={desktop ? RUANG_DESKTOP : RUANG_HP} />
+              <PetaLeaflet
+                kantor={tampak}
+                terpilih={terpilih}
+                onPilih={setTerpilih}
+                ruang={desktop ? RUANG_DESKTOP : RUANG_HP}
+                lokasiWarga={lokasi.posisi}
+                transit={kantorTerpilih?.transit ?? []}
+              />
             </div>
 
             {desktop ? (
@@ -130,6 +180,14 @@ export function PetaTransparansi() {
                 >
                   <JudulPeta />
                   <div className="mt-5">{filter}</div>
+                  <div className="mt-4">
+                    <TombolLokasi status={lokasi.status} onAktif={lokasi.aktifkan} onMatikan={matikanLokasi} penuh />
+                    {(lokasi.status === "ditolak" || lokasi.status === "tidak-tersedia") && (
+                      <p role="status" className="mt-2 text-[12px] text-warn">
+                        {lokasi.status === "ditolak" ? "Izin lokasi ditolak peramban." : "Lokasi perangkat tidak tersedia."}
+                      </p>
+                    )}
+                  </div>
                   <Legenda className="mt-6" />
                   <CatatanData className="mt-5" />
                 </section>
@@ -143,7 +201,13 @@ export function PetaTransparansi() {
                         className="max-h-[calc(100dvh-73px-96px)] w-full overflow-y-auto rounded-card"
                         data-lenis-prevent
                       >
-                        <KartuKantor k={kantorTerpilih} onLapor={setLapor} onTutup={() => setTerpilih(null)} bayangan />
+                        <KartuKantor
+                          k={kantorTerpilih}
+                          jarakM={jarakPerId?.get(kantorTerpilih.id) ?? null}
+                          onLapor={setLapor}
+                          onTutup={() => setTerpilih(null)}
+                          bayangan
+                        />
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -161,7 +225,13 @@ export function PetaTransparansi() {
                   <AnimatePresence mode="popLayout" initial={false}>
                     {kantorTerpilih ? (
                       <motion.div key={kantorTerpilih.id} {...naik()} className="max-h-[60dvh] overflow-y-auto rounded-card" data-lenis-prevent>
-                        <KartuKantor k={kantorTerpilih} onLapor={setLapor} onTutup={() => setTerpilih(null)} bayangan />
+                        <KartuKantor
+                          k={kantorTerpilih}
+                          jarakM={jarakPerId?.get(kantorTerpilih.id) ?? null}
+                          onLapor={setLapor}
+                          onTutup={() => setTerpilih(null)}
+                          bayangan
+                        />
                       </motion.div>
                     ) : (
                       <motion.section key="ringkas" {...naik()} aria-label="Ringkasan peta" className="rounded-card border border-line bg-panel p-4 shadow-card">
@@ -172,7 +242,10 @@ export function PetaTransparansi() {
                           <Chip tone="simulasi">Data simulasi</Chip>
                         </div>
                         <Legenda ringkas className="mt-3" />
-                        <TombolDaftar onClick={() => ubahUrl({ tampil: "daftar" })} penuh className="mt-4" />
+                        <div className="mt-4 grid grid-cols-2 gap-2">
+                          <TombolLokasi status={lokasi.status} onAktif={lokasi.aktifkan} onMatikan={matikanLokasi} penuh />
+                          <TombolDaftar onClick={() => ubahUrl({ tampil: "daftar" })} penuh />
+                        </div>
                       </motion.section>
                     )}
                   </AnimatePresence>
@@ -386,21 +459,74 @@ function TombolDaftar({ onClick, penuh = false, className = "" }: { onClick: () 
   );
 }
 
+function TombolLokasi({
+  status,
+  onAktif,
+  onMatikan,
+  penuh = false,
+}: {
+  status: StatusLokasiWarga;
+  onAktif: () => void;
+  onMatikan: () => void;
+  penuh?: boolean;
+}) {
+  const aktif = status === "aktif";
+  return (
+    <button
+      type="button"
+      onClick={aktif ? onMatikan : onAktif}
+      aria-pressed={aktif}
+      className={`inline-flex h-11 items-center justify-center gap-2 rounded-full border px-4 text-[14px] font-medium shadow-card transition-colors ${
+        aktif
+          ? "border-brand-strong bg-brand-strong text-bg"
+          : "border-line bg-panel text-text hover:border-steel"
+      } ${penuh ? "w-full" : ""}`}
+    >
+      <svg viewBox="0 0 20 20" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+        <circle cx="10" cy="10" r="6" />
+        <circle cx="10" cy="10" r="2" fill="currentColor" stroke="none" />
+        <path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5" strokeLinecap="round" />
+      </svg>
+      <span className="truncate">
+        {status === "meminta" ? "Mencari…" : aktif ? "Matikan lokasi" : "Terdekat dariku"}
+      </span>
+    </button>
+  );
+}
+
 function Daftar({
   kantor,
   kota,
   filter,
+  jarakPerId,
+  urutDaftar,
+  onUrutDaftar,
+  statusLokasi,
+  onAktifLokasi,
+  onMatikanLokasi,
   onPeta,
   onLapor,
 }: {
   kantor: KantorPeta[];
   kota: FilterKota;
   filter: ReactNode;
+  jarakPerId: Map<string, number> | null;
+  urutDaftar: "terbaik" | "terdekat";
+  onUrutDaftar: (u: "terbaik" | "terdekat") => void;
+  statusLokasi: StatusLokasiWarga;
+  onAktifLokasi: () => void;
+  onMatikanLokasi: () => void;
   onPeta: (id?: string) => void;
   onLapor: (id: string) => void;
 }) {
   const reduce = useReducedMotion();
-  const urut = useMemo(() => [...kantor].sort(urutkanTerbaik), [kantor]);
+  const urut = useMemo(() => {
+    const salin = [...kantor];
+    if (urutDaftar === "terdekat" && jarakPerId) {
+      return salin.sort((a, b) => (jarakPerId.get(a.id) ?? Infinity) - (jarakPerId.get(b.id) ?? Infinity));
+    }
+    return salin.sort(urutkanTerbaik);
+  }, [kantor, urutDaftar, jarakPerId]);
   return (
     <div className="page-gutter page-max py-8 md:py-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -409,26 +535,55 @@ function Daftar({
             Daftar kantor
           </h1>
           <p className="mt-2 max-w-[560px] text-muted">
-            {urut.length} kantor di {kota === "semua" ? "Jakarta" : labelKota(kota)}, diurutkan dari indeks warga terbaik.
+            {urut.length} kantor di {kota === "semua" ? "Jakarta" : labelKota(kota)},{" "}
+            {urutDaftar === "terdekat" && jarakPerId ? "diurutkan dari jarak terdekat darimu." : "diurutkan dari indeks warga terbaik."}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => onPeta()}
-          className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-panel px-4 text-[14px] font-medium transition-colors hover:border-steel"
-        >
-          <svg viewBox="0 0 20 20" className="size-4" aria-hidden="true">
-            <path d="M10 18s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z" fill="none" stroke="currentColor" strokeWidth="1.6" />
-            <circle cx="10" cy="8" r="2" fill="currentColor" />
-          </svg>
-          Peta
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <TombolLokasi status={statusLokasi} onAktif={onAktifLokasi} onMatikan={onMatikanLokasi} />
+          <button
+            type="button"
+            onClick={() => onPeta()}
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-panel px-4 text-[14px] font-medium transition-colors hover:border-steel"
+          >
+            <svg viewBox="0 0 20 20" className="size-4" aria-hidden="true">
+              <path d="M10 18s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              <circle cx="10" cy="8" r="2" fill="currentColor" />
+            </svg>
+            Peta
+          </button>
+        </div>
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-[1fr_260px] md:items-start">{filter}</div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
-        <p className="text-[14px] text-muted">Urutkan: indeks terbaik</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[14px] text-muted">Urutkan:</span>
+          <button
+            type="button"
+            onClick={() => onUrutDaftar("terbaik")}
+            aria-pressed={urutDaftar === "terbaik"}
+            className={`h-11 rounded-full border px-3.5 text-[13px] font-medium transition-colors ${
+              urutDaftar === "terbaik" ? "border-brand-strong bg-brand-strong text-bg" : "border-line bg-panel text-text hover:border-steel"
+            }`}
+          >
+            Indeks terbaik
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (!jarakPerId) onAktifLokasi();
+              else onUrutDaftar("terdekat");
+            }}
+            aria-pressed={urutDaftar === "terdekat" && !!jarakPerId}
+            className={`h-11 rounded-full border px-3.5 text-[13px] font-medium transition-colors ${
+              urutDaftar === "terdekat" && jarakPerId ? "border-brand-strong bg-brand-strong text-bg" : "border-line bg-panel text-text hover:border-steel"
+            }`}
+          >
+            Terdekat dariku
+          </button>
+        </div>
         <CatatanData />
       </div>
 
@@ -442,7 +597,7 @@ function Daftar({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.32, delay: reduce ? 0 : Math.min(i, 8) * 0.04, ease: [0.22, 1, 0.36, 1] }}
             >
-              <KartuKantor k={k} onLapor={onLapor} onLihatPeta={onPeta} />
+              <KartuKantor k={k} jarakM={jarakPerId?.get(k.id) ?? null} onLapor={onLapor} onLihatPeta={onPeta} />
             </motion.li>
           ))}
         </ul>

@@ -520,7 +520,58 @@ html.lenis body {
 .garis-rute { stroke: var(--c-text); }
 .garis-rute-aktif { stroke: var(--c-accent); }
 .garis-redup { stroke-opacity: 0.35; }
+.garis-warga { stroke: var(--c-muted); stroke-opacity: 0.85; }
+
+/* Penanda halte/stasiun angkutan umum dan titik lokasi perangkat di browser. */
+.pin-transit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: var(--c-panel);
+  color: var(--c-text);
+  border: 2px solid var(--c-brand-strong);
+  font: 700 10px/1 var(--font-onest), system-ui, sans-serif;
+  box-shadow: 0 2px 6px color-mix(in oklab, var(--c-text) 24%, transparent);
+}
+.pin-transit-rel {
+  background: var(--c-brand-strong);
+  color: var(--c-bg);
+  border-color: var(--c-panel);
+}
+
+.pin-warga {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.pin-warga::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--c-accent) 45%, transparent);
+  animation: warga-denyut 2.2s ease-out infinite;
+}
+.pin-warga::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 9999px;
+  background: var(--c-brand-strong);
+  border: 3px solid var(--c-accent);
+  box-shadow: 0 2px 6px color-mix(in oklab, var(--c-text) 35%, transparent);
+}
+@keyframes warga-denyut {
+  0% { transform: scale(0.75); opacity: 0.9; }
+  75%, 100% { transform: scale(1.45); opacity: 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .pin-kantor { animation: none !important; transition: none; }
+  .pin-warga::before { animation: none !important; opacity: 0.35; }
 }

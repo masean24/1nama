@@ -69,6 +69,13 @@ const keKontrak = (k: Kantor, kota: string) => ({
   sumber: k.sumber,
   dicekPada: k.dicekPada,
   terverifikasi: k.terverifikasi,
+  transit: k.transit.map((t) => ({
+    nama: t.nama,
+    moda: t.moda,
+    rute: t.rute,
+    lokasi: { lat: t.lokasi[0], lng: t.lokasi[1] },
+    jarakM: t.jarakM,
+  })),
 });
 
 const data = semuaKantor().flatMap(({ kota, kantor }) => kantor.filter((k) => !k.simulasi).map((k) => keKontrak(k, kota)));

@@ -1,4 +1,5 @@
-import type { JamLayananRow } from "./schema.js";
+import type { JamLayananRow, TitikTransitRow } from "./schema.js";
+import { SEED_TRANSIT } from "./seed-transit.js";
 
 export interface SeedWilayah {
   id: string;
@@ -28,6 +29,7 @@ export interface SeedKantor {
   sumber: string;
   dicekPada: string;
   terverifikasi: boolean;
+  transit: TitikTransitRow[];
 }
 
 export interface SeedBerkasButir {
@@ -81,7 +83,7 @@ export const SEED_WILAYAH: SeedWilayah[] = [
   { id: "jakarta-timur", nama: "Jakarta Timur", provinsi: "DKI Jakarta", lat: -6.2215, lng: 106.9105 },
 ];
 
-export const SEED_KANTOR: SeedKantor[] = [
+const SEED_KANTOR_TANPA_TRANSIT: Omit<SeedKantor, "transit">[] = [
   {
     id: "jakarta-timur-dukcapil",
     kota: "jakarta-timur",
@@ -524,6 +526,11 @@ export const SEED_KANTOR: SeedKantor[] = [
     terverifikasi: false,
   },
 ];
+
+export const SEED_KANTOR: SeedKantor[] = SEED_KANTOR_TANPA_TRANSIT.map((k) => ({
+  ...k,
+  transit: SEED_TRANSIT[k.id] ?? [],
+}));
 
 export const SEED_BERKAS: SeedBerkasButir[] = [
   // Dukcapil

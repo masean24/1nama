@@ -299,3 +299,4 @@ Data awal kantor, berkas, dan laporan simulasi diambil dari `prototype/js/data.j
 | --- | --- | --- | --- |
 | 2026-12-02 | 1.0-draf | Versi pertama | Menunggu frontend + backend |
 | 2026-12-02 | 1.0.0 | Kontrak dibekukan: konfirmasi K-02 (`lamaHari` opsional untuk `pungli`, wajib untuk `lambat` & `baik`) | Frontend + backend |
+| 2026-12-07 | 1.1.0 | Tambah kolom opsional `transit` (`TitikTransit[]`, `ModaTransit`) pada `Kantor` (non-breaking di `/v1`) | Frontend + backend |

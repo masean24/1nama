@@ -1,3 +1,4 @@
+import type { ModaTransit, TitikTransit } from "@/lib/data/kantor";
 import type { OfficeKind } from "@/lib/rules";
 
 /*
@@ -42,6 +43,30 @@ export function TetesanContoh({ kelas, className = "" }: { kelas: string; classN
       <path className="pin-bentuk" d={BENTUK} />
     </svg>
   );
+}
+
+export const MODA_SINGKAT: Record<ModaTransit, string> = {
+  transjakarta: "TJ",
+  krl: "KRL",
+  mrt: "MRT",
+  lrt: "LRT",
+};
+
+export const MODA_LABEL: Record<ModaTransit, string> = {
+  transjakarta: "TransJakarta",
+  krl: "KRL",
+  mrt: "MRT",
+  lrt: "LRT",
+};
+
+export function htmlPinTransit(t: TitikTransit): string {
+  const rel = t.moda !== "transjakarta";
+  const label = MODA_SINGKAT[t.moda];
+  return `<span class="pin-transit${rel ? " pin-transit-rel" : ""}" aria-hidden="true">${label}</span>`;
+}
+
+export function htmlPinWarga(): string {
+  return `<span class="pin-warga" aria-hidden="true"></span>`;
 }
 
 /** Ikon jenis kantor untuk legenda dan teks (React). */

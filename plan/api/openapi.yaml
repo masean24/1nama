@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Satu Nama API
-  version: 1.0.0
+  version: 1.1.0
   summary: Data kantor, checklist berkas, dan laporan warga anonim untuk Satu Nama.
   description: |
     Kontrak antara frontend (Next.js, tim frontend) dan backend (teman backend).
@@ -255,6 +255,9 @@ components:
     StatusIndeks:
       type: string
       enum: [sesuai, perhatian, kurang-data]
+    ModaTransit:
+      type: string
+      enum: [transjakarta, krl, mrt, lrt]
     Koordinat:
       type: object
       additionalProperties: false
@@ -268,6 +271,24 @@ components:
           type: number
           minimum: -180
           maximum: 180
+    TitikTransit:
+      type: object
+      additionalProperties: false
+      required: [nama, moda, rute, lokasi, jarakM]
+      properties:
+        nama:
+          type: string
+        moda:
+          $ref: '#/components/schemas/ModaTransit'
+        rute:
+          type: array
+          items:
+            type: string
+        lokasi:
+          $ref: '#/components/schemas/Koordinat'
+        jarakM:
+          type: integer
+          minimum: 0
     Meta:
       type: object
       additionalProperties: false
@@ -429,6 +450,11 @@ components:
           type: boolean
         indeks:
           $ref: '#/components/schemas/Indeks'
+        transit:
+          type: array
+          description: Daftar halte/stasiun angkutan umum terdekat (TransJakarta GTFS & stasiun rel Jakarta). Opsional di v1.1.0.
+          items:
+            $ref: '#/components/schemas/TitikTransit'
     ButirBerkas:
       type: object
       additionalProperties: false

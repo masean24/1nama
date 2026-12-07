@@ -4,7 +4,10 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useMemo, useRef } from "react";
 import { MapContainer, Marker, useMap } from "react-leaflet";
+import type { TitikTransit } from "@/lib/data/kantor";
+import type { Titik } from "@/lib/peta/rute";
 import { JENIS_SINGKAT, STATUS_LABEL, type KantorPeta } from "./data";
+import { LapisLokasiTransit } from "./LapisLokasiTransit";
 import { htmlPinKantor } from "./ikon-kantor";
 import { usePetaTerpasang } from "./usePetaTerpasang";
 import { UbinOsm } from "./UbinOsm";
@@ -43,12 +46,16 @@ export default function PetaLeaflet({
   terpilih,
   onPilih,
   ruang,
+  lokasiWarga = null,
+  transit = [],
 }: {
   kantor: KantorPeta[];
   terpilih: string | null;
   onPilih: (id: string) => void;
   /** Ruang yang tertutup panel di atas peta (px), agar pin tidak tersembunyi di baliknya. */
   ruang: Ruang;
+  lokasiWarga?: Titik | null;
+  transit?: TitikTransit[];
 }) {
   // Lepas peta saat halaman disembunyikan Next.js, pasang baru saat tampil lagi (usePetaTerpasang).
   if (!usePetaTerpasang()) return <div className="size-full bg-panel-2" aria-hidden="true" />;
@@ -67,6 +74,7 @@ export default function PetaLeaflet({
       {kantor.map((k, i) => (
         <Pin key={`${k.id}-${terpilih === k.id}`} k={k} i={i} aktif={terpilih === k.id} onPilih={onPilih} />
       ))}
+      <LapisLokasiTransit lokasiWarga={lokasiWarga} transit={transit} />
     </MapContainer>
   );
 }

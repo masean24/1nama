@@ -7,6 +7,16 @@ export interface JamLayananRow {
   tutup: string;
 }
 
+export type ModaTransit = "transjakarta" | "krl" | "mrt" | "lrt";
+
+export interface TitikTransitRow {
+  nama: string;
+  moda: ModaTransit;
+  rute: string[];
+  lokasi: { lat: number; lng: number };
+  jarakM: number;
+}
+
 export const wilayah = pgTable("wilayah", {
   id: text("id").primaryKey(),
   nama: text("nama").notNull(),
@@ -40,6 +50,7 @@ export const kantor = pgTable("kantor", {
   sumber: text("sumber").notNull(),
   dicekPada: text("dicek_pada").notNull(),
   terverifikasi: boolean("terverifikasi").notNull().default(false),
+  transit: jsonb("transit").$type<TitikTransitRow[]>().notNull().default(sql`'[]'::jsonb`),
 });
 
 export const berkasButir = pgTable("berkas_butir", {
@@ -54,6 +65,7 @@ export const berkasButir = pgTable("berkas_butir", {
   sumber: text("sumber").notNull(),
   dicekPada: text("dicek_pada").notNull(),
   terverifikasi: boolean("terverifikasi").notNull().default(false),
+  transit: jsonb("transit").$type<TitikTransitRow[]>().notNull().default(sql`'[]'::jsonb`),
 });
 
 /**

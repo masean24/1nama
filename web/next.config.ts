@@ -38,8 +38,8 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "no-referrer" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
-  // Kamera dibuka lagi saat fitur Pindai (F11) dibangun.
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+  // Kamera dibuka lagi saat fitur Pindai (F11) dibangun; lokasi dibuka untuk origin sendiri di peta rute & transparansi.
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), payment=(), usb=()" },
 ];
 
 const nextConfig: NextConfig = {

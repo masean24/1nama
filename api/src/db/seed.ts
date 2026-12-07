@@ -50,6 +50,7 @@ export async function runSeed(db: AppDb, options: SeedOptions = {}): Promise<voi
           sumber: k.sumber,
           dicekPada: k.dicekPada,
           terverifikasi: k.terverifikasi,
+          transit: k.transit,
         },
       });
   }

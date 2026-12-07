@@ -7,8 +7,12 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { PageHeading } from "@/components/ui/PageHeading";
 import { SourceNote } from "@/components/ui/SourceNote";
-import { JENIS_LABEL, KOTA, kantorDi, kantorJenis } from "@/lib/data/kantor";
+import { DaftarTransit } from "@/features/peta/DaftarTransit";
+import { kotaDari, labelKota } from "@/features/peta/data";
 import { useIndeksKantor } from "@/features/peta/useIndeksKantor";
+import { JENIS_LABEL, KOTA, kantorDi, kantorJenis } from "@/lib/data/kantor";
+import { formatJarak, jarakHaversineM, ruteUrut, tautanGoogleMaps, type Titik } from "@/lib/peta/rute";
+import { useLokasiWarga } from "@/lib/peta/use-lokasi-warga";
 import { gabungMpp, perkiraanSelesai, shortOf, type OfficeKind } from "@/lib/rules";
 import { useCek } from "@/stores/cek";
 import { useCekHydrated } from "@/stores/use-hydrated";
@@ -37,6 +41,7 @@ export function Rute() {
   const [versi, setVersi] = useState(0);
   const [aktif, setAktif] = useState<number | null>(null);
   const muat = useIndeksKantor(ready, versi);
+  const lokasi = useLokasiWarga();
   const lebar = useSyncExternalStore(langganLebar, () => window.matchMedia(MQ_LEBAR).matches, () => true);
 
   const kantor = kantorDi(kota);
@@ -54,10 +59,48 @@ export function Rute() {
     () =>
       steps.flatMap((s, i) => {
         const k = kantorJenis(kota, s.office);
-        return k ? [{ id: k.id, nomor: i + 1, nama: k.nama, lokasi: k.lokasi, jenis: s.office, simulasi: k.simulasi }] : [];
+        return k
+          ? [
+              {
+                id: k.id,
+                nomor: i + 1,
+                nama: k.nama,
+                kotaLabel: labelKota(kotaDari(k.id)),
+                lokasi: k.lokasi,
+                jenis: s.office,
+                simulasi: k.simulasi,
+                transit: k.transit,
+              },
+            ]
+          : [];
       }),
     [steps, kota],
   );
+
+  const stepsDasar = d.steps;
+  const perbandinganMpp = useMemo(() => {
+    if (!bisaHemat || !lokasi.posisi || !mpp) return null;
+    const totalRute = (posisi: Titik, list: typeof stepsDasar) => {
+      const daftarKantor = list.flatMap((s) => {
+        const k = kantorJenis(kota, s.office);
+        return k ? [k] : [];
+      });
+      if (!daftarKantor.length) return 0;
+      const keAwal = jarakHaversineM(posisi, daftarKantor[0]!.lokasi);
+      const byId = new Map(daftarKantor.map((k) => [k.id, k.lokasi]));
+      const antar = ruteUrut(daftarKantor.map((k) => k.id)).reduce(
+        (sum, r) => sum + (r.ruas?.jarakM ?? jarakHaversineM(byId.get(r.dari)!, byId.get(r.ke)!)),
+        0,
+      );
+      return keAwal + antar;
+    };
+    return {
+      jarakBiasaM: totalRute(lokasi.posisi, stepsDasar),
+      jarakMppM: totalRute(lokasi.posisi, gabungMpp(stepsDasar, mpp.loket ?? null)),
+      hematAktif: hemat,
+      namaMpp: mpp.nama,
+    };
+  }, [bisaHemat, lokasi.posisi, mpp, kota, stepsDasar, hemat]);
 
   // Pin diketuk: sorot langkahnya dan gulir kartunya ke layar.
   const pilihDariPeta = (nomor: number) => {
@@ -126,7 +169,16 @@ export function Rute() {
 
         {!lebar && (
           <div className="mt-6">
-            <PanelRute henti={henti} aktif={aktif} onPilih={setAktif} />
+            <PanelRute
+              henti={henti}
+              aktif={aktif}
+              onPilih={setAktif}
+              lokasiWarga={lokasi.posisi}
+              statusLokasi={lokasi.status}
+              onAktifLokasi={lokasi.aktifkan}
+              onMatikanLokasi={lokasi.matikan}
+              perbandinganMpp={perbandinganMpp}
+            />
           </div>
         )}
 
@@ -136,6 +188,10 @@ export function Rute() {
               {steps.map((s, i) => {
                 const k = kantorJenis(kota, s.office);
                 const indeks = k && muat.status === "siap" ? muat.indeks[k.id] : undefined;
+                const jarakDariWarga = k && lokasi.posisi ? jarakHaversineM(lokasi.posisi, k.lokasi) : null;
+                const mapsLangkah = k
+                  ? tautanGoogleMaps([{ nama: k.nama, kotaLabel: labelKota(kotaDari(k.id)), lokasi: k.lokasi }], "transit")
+                  : null;
                 return (
                   <motion.li
                     key={s.office}
@@ -197,13 +253,34 @@ export function Rute() {
                             </dl>
                             <div className="mt-4 flex flex-wrap items-center gap-2">
                               {i === 0 ? <Chip tone="ok">Bisa dimulai</Chip> : <Chip tone="neutral">Setelah langkah {i}</Chip>}
+                              {jarakDariWarga !== null && <Chip tone="brand">±{formatJarak(jarakDariWarga)} darimu</Chip>}
                               <Chip tone="simulasi">{k.simulasi ? "Data simulasi" : "Perkiraan, cek ke kantor"}</Chip>
                             </div>
-                            <div className="mt-4 flex flex-wrap gap-4 text-[14px] font-medium">
-                              <Link href={`/cek/berkas?langkah=${i + 1}`} transitionTypes={["nav-forward"]} className="underline-offset-4 hover:underline">
+                            <DaftarTransit transit={k.transit} className="mt-4" />
+                            <div className="mt-4 flex flex-wrap gap-3 text-[14px] font-medium">
+                              <Link
+                                href={`/cek/berkas?langkah=${i + 1}`}
+                                transitionTypes={["nav-forward"]}
+                                className="inline-flex min-h-[32px] items-center underline-offset-4 hover:underline"
+                              >
                                 Berkas untuk langkah ini →
                               </Link>
-                              <button type="button" onClick={() => setLaporKantor(k.id)} className="text-accent-text underline-offset-4 hover:underline">
+                              {mapsLangkah && (
+                                <a
+                                  href={mapsLangkah}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex min-h-[32px] items-center underline-offset-4 hover:underline"
+                                >
+                                  Rute umum di Google Maps ↗
+                                  <span className="sr-only"> ke {k.nama} (tab baru)</span>
+                                </a>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => setLaporKantor(k.id)}
+                                className="inline-flex min-h-[32px] items-center text-accent-text underline-offset-4 hover:underline"
+                              >
                                 Lapor pengalaman
                               </button>
                             </div>
@@ -225,7 +302,18 @@ export function Rute() {
       </div>
 
       <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start" aria-label="Peta dan langkah berikutnya">
-        {lebar && <PanelRute henti={henti} aktif={aktif} onPilih={pilihDariPeta} />}
+        {lebar && (
+          <PanelRute
+            henti={henti}
+            aktif={aktif}
+            onPilih={pilihDariPeta}
+            lokasiWarga={lokasi.posisi}
+            statusLokasi={lokasi.status}
+            onAktifLokasi={lokasi.aktifkan}
+            onMatikanLokasi={lokasi.matikan}
+            perbandinganMpp={perbandinganMpp}
+          />
+        )}
         <div className="rounded-card border border-line bg-panel-2 p-5">
           <p className="text-[14px] text-muted">Langkah berikutnya</p>
           <p className="mt-2 text-[17px] font-medium">Siapkan berkas dan draf surat untuk tiap kantor.</p>

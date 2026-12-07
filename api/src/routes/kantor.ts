@@ -44,6 +44,7 @@ export function formatKantor(
     dicekPada: row.dicekPada,
     terverifikasi: row.terverifikasi,
     indeks: hitungIndeks(reportRows, row.slaMax, config),
+    transit: row.transit ?? [],
   };
 }
 

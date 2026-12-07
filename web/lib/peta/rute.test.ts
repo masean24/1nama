@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { kantorById } from "../data/kantor";
-import { dekodePolyline, formatDurasi, formatJarak, ruasAntara, ruteUrut, tautanGoogleMaps } from "./rute";
+import { dekodePolyline, formatDurasi, formatJarak, jarakHaversineM, ruasAntara, ruteUrut, tautanGoogleMaps } from "./rute";
 
 describe("dekodePolyline", () => {
   it("mendekode contoh resmi algoritme polyline", () => {
@@ -72,16 +72,67 @@ describe("format", () => {
   });
 });
 
+describe("jarakHaversineM", () => {
+  it("mengembalikan 0 untuk titik yang sama dan jarak wajar untuk Jakarta", () => {
+    const a: [number, number] = [-6.24785, 106.91744];
+    const b: [number, number] = [-6.21401, 106.94472];
+    expect(jarakHaversineM(a, a)).toBe(0);
+    const d = jarakHaversineM(a, b);
+    expect(d).toBeGreaterThan(4000);
+    expect(d).toBeLessThan(6000);
+  });
+});
+
 describe("tautanGoogleMaps", () => {
-  it("kantor terakhir jadi tujuan, sisanya titik singgah, tanpa titik awal", () => {
-    const url = new URL(tautanGoogleMaps([[-6.2129, 106.944], [-6.215, 106.8695]])!);
+  it("memakai nama kantor dan kota sebagai tujuan serta tanpa titik awal", () => {
+    const url = new URL(
+      tautanGoogleMaps([
+        { nama: "Sudin Pendidikan Wilayah I Jakarta Timur", kotaLabel: "Jakarta Timur", lokasi: [-6.21401, 106.94472] },
+        { nama: "Sudin Dukcapil Jakarta Timur", kotaLabel: "Jakarta Timur", lokasi: [-6.24785, 106.91744] },
+      ])!,
+    );
     expect(url.origin + url.pathname).toBe("https://www.google.com/maps/dir/");
-    expect(url.searchParams.get("destination")).toBe("-6.215,106.8695");
-    expect(url.searchParams.get("waypoints")).toBe("-6.2129,106.944");
+    expect(url.searchParams.get("destination")).toBe("Sudin Dukcapil Jakarta Timur, DKI Jakarta");
+    expect(url.searchParams.get("waypoints")).toBe("Sudin Pendidikan Wilayah I Jakarta Timur, DKI Jakarta");
+    expect(url.searchParams.get("travelmode")).toBe("driving");
     expect(url.searchParams.has("origin")).toBe(false);
   });
 
-  it("null bila tidak ada kantor", () => {
+  it("moda angkutan umum langsung menuju satu tujuan tanpa waypoints", () => {
+    const url = new URL(
+      tautanGoogleMaps(
+        [
+          { nama: "Sudin Pendidikan Wilayah I Jakarta Timur", kotaLabel: "Jakarta Timur", lokasi: [-6.21401, 106.94472] },
+          { nama: "Sudin Dukcapil Jakarta Timur", kotaLabel: "Jakarta Timur", lokasi: [-6.24785, 106.91744] },
+        ],
+        "transit",
+      )!,
+    );
+    expect(url.searchParams.get("travelmode")).toBe("transit");
+    expect(url.searchParams.get("destination")).toBe("Sudin Pendidikan Wilayah I Jakarta Timur, DKI Jakarta");
+    expect(url.searchParams.has("waypoints")).toBe(false);
+    expect(url.searchParams.has("origin")).toBe(false);
+  });
+
+  it("moda motor tetap mendukung multi-waypoints", () => {
+    const url = new URL(
+      tautanGoogleMaps(
+        [
+          { nama: "Mal Pelayanan Publik DKI Jakarta", kotaLabel: "Jakarta Selatan", lokasi: [-6.2236, 106.831] },
+          { nama: "Sudin Pendidikan Wilayah I Jakarta Pusat", kotaLabel: "Jakarta Pusat", lokasi: [-6.17355, 106.81841] },
+        ],
+        "two-wheeler",
+      )!,
+    );
+    expect(url.searchParams.get("travelmode")).toBe("two-wheeler");
+    expect(url.searchParams.get("waypoints")).toBe("Mal Pelayanan Publik DKI Jakarta");
+    expect(url.searchParams.get("destination")).toBe("Sudin Pendidikan Wilayah I Jakarta Pusat, DKI Jakarta");
+  });
+
+  it("kompatibel mundur dengan koordinat mentah dan null bila kosong", () => {
+    const url = new URL(tautanGoogleMaps([[-6.2129, 106.944], [-6.215, 106.8695]])!);
+    expect(url.searchParams.get("destination")).toBe("-6.215,106.8695");
+    expect(url.searchParams.get("waypoints")).toBe("-6.2129,106.944");
     expect(tautanGoogleMaps([])).toBeNull();
   });
 });

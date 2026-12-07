@@ -97,12 +97,13 @@ describe("Satu Nama API integration", () => {
     const allRes = await app.request("/v1/kantor");
     expect(allRes.status).toBe(200);
     const allJson = (await allRes.json()) as {
-      data: Array<{ id: string; indeks: { n: number; status: string } }>;
+      data: Array<{ id: string; indeks: { n: number; status: string }; transit: Array<{ nama: string; moda: string; jarakM: number }> }>;
     };
     expect(allJson.data).toHaveLength(21);
     const jpDukcapil = allJson.data.find((k) => k.id === "jakarta-pusat-dukcapil");
     expect(jpDukcapil?.indeks.n).toBe(0);
     expect(jpDukcapil?.indeks.status).toBe("kurang-data");
+    expect(allJson.data.every((k) => Array.isArray(k.transit) && k.transit.length > 0)).toBe(true);
 
     const res = await app.request("/v1/kantor?kota=jakarta-selatan&jenis=dukcapil&jenis=mpp");
     expect(res.status).toBe(200);
@@ -120,10 +121,11 @@ describe("Satu Nama API integration", () => {
     const app = makeApp();
     const ok = await app.request("/v1/kantor/jakarta-timur-pn");
     expect(ok.status).toBe(200);
-    const okJson = (await ok.json()) as { data: { sla: null; tarif: { gratis: boolean }; indeks: { status: string } } };
+    const okJson = (await ok.json()) as { data: { sla: null; tarif: { gratis: boolean }; indeks: { status: string }; transit: Array<{ moda: string; jarakM: number }> } };
     expect(okJson.data.sla).toBeNull();
     expect(okJson.data.tarif.gratis).toBe(false);
     expect(okJson.data.indeks.status).toBe("kurang-data");
+    expect(okJson.data.transit.length).toBeGreaterThan(0);
 
     const missing = await app.request("/v1/kantor/tidak-ada");
     expect(missing.status).toBe(404);
