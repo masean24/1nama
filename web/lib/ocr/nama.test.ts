@@ -47,6 +47,13 @@ Jenis Kelamin : PEREMPUAN`;
     expect(kandidatNama("Mama Kepala Kenanga — BUDI HARTAMA, ST #ecamatan NATRAMAN", "kk")[0]).toBe("BUDI HARTAMA, ST");
   });
 
+  it("derau 1–2 huruf di ujung nama (dari foto di samping baris) dibuang, gelar setelah koma tetap", () => {
+    expect(kandidatNama("Nama : SITI RAHMAWATI PUTRI SS\nTempat/Tgl Lahir : BANDUNG", "ktp")[0]).toBe("SITI RAHMAWATI PUTRI");
+    expect(kandidatNama("Nama : BUDI HARTANA, ST", "ktp")[0]).toBe("BUDI HARTANA, ST");
+    // Nama dua kata tidak dipangkas: kata pendek di ujungnya bisa memang bagian nama.
+    expect(kandidatNama("Nama : ANDI AL", "ktp")[0]).toBe("ANDI AL");
+  });
+
   it("cadangan menolak baris pendek berangka Romawi seperti 'KE II'", () => {
     expect(kandidatNama("KE II\nLEMBAR III", "kk")).toEqual([]);
   });

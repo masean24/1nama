@@ -52,6 +52,19 @@ function potongEkor(s: string): string {
   );
 }
 
+/**
+ * Buang satu kata 1–2 huruf tanpa tanda baca di ujung nama ("SITI RAHMAWATI PUTRI SS"): derau dari foto atau garis di samping
+ * baris nama pada KTP. Hanya bila masih tersisa minimal tiga kata, dan bukan gelar setelah koma (", ST").
+ */
+function buangEkorPendek(nama: string): string {
+  const kata = nama.split(" ");
+  if (kata.length < 4) return nama;
+  const akhir = kata[kata.length - 1]!;
+  const sebelum = kata[kata.length - 2]!;
+  if (/^\p{L}{1,2}$/u.test(akhir) && !sebelum.endsWith(",")) return kata.slice(0, -1).join(" ");
+  return nama;
+}
+
 /** Angka Romawi (LEMBAR I–IV, "KE II") sering lolos sebagai baris kapital tetapi bukan bagian nama. */
 const ROMAWI = /^(?:I{1,3}|IV|V|VI{1,3}|IX|X)$/;
 
@@ -63,7 +76,7 @@ export function kandidatNama(teks: string, dok: DocId): string[] {
     .filter(Boolean);
   const hasil: { nama: string; skor: number }[] = [];
   const tambah = (mentah: string, skor: number) => {
-    const nama = rapikanNama(potongEkor(mentah));
+    const nama = buangEkorPendek(rapikanNama(potongEkor(mentah)));
     if (masukAkal(nama)) hasil.push({ nama, skor });
   };
 
