@@ -43,8 +43,17 @@ function masukAkal(nama: string): boolean {
 
 /** Potong nilai setelah label di tempat field berikutnya biasanya dimulai. */
 function potongEkor(s: string): string {
-  return s.split(/\s{3,}|\b(?:tempat|tgl|tanggal|lahir|nik|jenis kelamin|alamat|no\.?\s*peserta|anak ke)\b/i)[0] ?? s;
+  // Kolom kanan KK (Kode Desa, Kecamatan, Kabupaten/Kota, Provinsi) sering terbaca di baris yang sama dengan nama;
+  // "Kecamatan" kerap kehilangan huruf pertamanya ("#ecamatan").
+  return (
+    s.split(
+      /\s{3,}|\b(?:tempat|tgl|tanggal|lahir|nik|jenis kelamin|alamat|no\.?\s*peserta|anak ke|kode\s*desa|kode\s*pos|[a-z]?ecamatan|kabupaten|provinsi|kelurahan)\b/i,
+    )[0] ?? s
+  );
 }
+
+/** Angka Romawi (LEMBAR I–IV, "KE II") sering lolos sebagai baris kapital tetapi bukan bagian nama. */
+const ROMAWI = /^(?:I{1,3}|IV|V|VI{1,3}|IX|X)$/;
 
 /** Kandidat nama, paling mungkin lebih dulu (maksimal 3, tanpa duplikat). */
 export function kandidatNama(teks: string, dok: DocId): string[] {
@@ -66,8 +75,10 @@ export function kandidatNama(teks: string, dok: DocId): string[] {
   }
 
   baris.forEach((b, i) => {
-    // KK: "Nama Kepala Keluarga : ...". Labelnya rawan salah baca ("Narna", "Nam a").
-    const kk = /^n\s*[a@]\s*(?:m|rn)\s*[a@]\s+kepala\s+keluarga\s*[:;=.]?\s*(.*)$/i.exec(b);
+    // KK: "Nama Kepala Keluarga : ...". Labelnya rawan salah baca ("Narna", "Mama", "Keluarga" → "kersarga"),
+    // dan sering didahului derau dari lambang Garuda di kiri label ("SA Nama Kepala ..."), jadi tidak dikunci ke awal baris.
+    // "Kepala k…" sesudahnya membuat "Mama" tetap aman dianggap label.
+    const kk = /(?:^|\s)[nm]\s*[a@]\s*(?:m|rn)\s*[a@]\s+kepala\s+k\S{4,8}(?:\s*[:;=.—–-])*\s*(.*)$/i.exec(b);
     if (kk) {
       tambah(kk[1] || baris[i + 1] || "", dok === "kk" ? 95 : 60);
       return;
@@ -85,7 +96,8 @@ export function kandidatNama(teks: string, dok: DocId): string[] {
   for (const b of baris) {
     if (b !== b.toUpperCase() || /\d/.test(b)) continue;
     const kata = rapikanNama(b).split(" ").filter(Boolean);
-    if (kata.length >= 2 && kata.length <= 5 && !kata.some((k) => BUKAN_NAMA.has(k.replace(/[.,]/g, "")))) tambah(b, 20 + kata.length);
+    const bukan = (k: string) => BUKAN_NAMA.has(k.replace(/[.,]/g, "")) || ROMAWI.test(k.replace(/[.,]/g, ""));
+    if (kata.length >= 2 && kata.length <= 5 && !kata.some(bukan)) tambah(b, 20 + kata.length);
   }
 
   const urut = hasil.sort((a, b) => b.skor - a.skor).map((h) => h.nama);

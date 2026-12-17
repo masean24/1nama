@@ -30,6 +30,27 @@ Jenis Kelamin : PEREMPUAN`;
     expect(kandidatNama(teks, "kk")[0]).toBe("AHMAD SUBARJO");
   });
 
+  // Baris di bawah ini hasil OCR asli (tesseract.js, bahasa Indonesia) dari dua gambar KK pada 17 Des 2026.
+  it("KK: derau sebelum label (lambang Garuda) dan kolom kanan di baris yang sama", () => {
+    const teks = "KARTU KELUARGA |\nSA Nama Kepala Keluarga: ANDI SAPUTRA KodeDesa — : 317502 “al\nAlamat : Jl. Melati";
+    expect(kandidatNama(teks, "kk")[0]).toBe("ANDI SAPUTRA");
+    expect(kandidatNama("Si Nama Kepala Keluarga: ANDI SAPUTRA Kode Desa : 317502 Sal", "kk")[0]).toBe("ANDI SAPUTRA");
+  });
+
+  // Pola derau di bawah ini dari OCR KK sungguhan; nama dan kecamatannya diganti rekaan agar tidak ada data warga di repo.
+  it("KK: kata Keluarga salah baca dan Kecamatan terpotong di depan", () => {
+    expect(kandidatNama("Nama Kepala kersarga — BUDI HARTANA, ST #ecamatan MATRAMAN", "kk")[0]).toBe("BUDI HARTANA, ST");
+  });
+
+  it("KK: N terbaca M ('Mama Kepala') dan pemisah berulang", () => {
+    expect(kandidatNama("Mama Kepala Ketsarga — — RUDI HARTANA, ST #ecamatan MATRAMAN", "kk")[0]).toBe("RUDI HARTANA, ST");
+    expect(kandidatNama("Mama Kepala Kenanga — BUDI HARTAMA, ST #ecamatan NATRAMAN", "kk")[0]).toBe("BUDI HARTAMA, ST");
+  });
+
+  it("cadangan menolak baris pendek berangka Romawi seperti 'KE II'", () => {
+    expect(kandidatNama("KE II\nLEMBAR III", "kk")).toEqual([]);
+  });
+
   it("Nama Ibu / Nama Sekolah tidak dianggap nama pemilik", () => {
     const teks = "Nama Sekolah : SMA NEGERI 1\nNama : RINA AGUSTINA\nNama Orang Tua : BUDI SANTOSO";
     expect(kandidatNama(teks, "ijazah")).toEqual(["RINA AGUSTINA"]);
