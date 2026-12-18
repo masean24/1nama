@@ -156,7 +156,11 @@ export function Cerita() {
         pin.style.transformBox = "fill-box";
         pin.style.transformOrigin = "50% 100%";
       }
-      if (garis) garis.style.strokeDasharray = "1";
+      const totalRute = garis ? garis.getTotalLength() : 0;
+      if (garis && totalRute > 0) {
+        garis.style.strokeDasharray = `${totalRute} ${totalRute + 8}`;
+        garis.style.strokeDashoffset = String(totalRute);
+      }
 
       let heroDijeda = false;
       let lewatiFokus = false;
@@ -258,8 +262,17 @@ export function Cerita() {
           svg.setAttribute("viewBox", vbNow);
         }
 
-        // Garis rute tergambar (0.63 → 0.70) & 2 pin contoh (0.64, stagger 0.03)
-        if (garis) garis.style.strokeDashoffset = String(1 - seg(p, 0.63, 0.07));
+        // Garis rute tergambar utuh dari Pin 1 ke Pin 2 (0.63 → 0.70) & 2 pin contoh (0.64, stagger 0.03)
+        if (garis && totalRute > 0) {
+          const tRute = seg(p, 0.63, 0.07);
+          if (tRute >= 0.999) {
+            garis.style.strokeDasharray = "none";
+            garis.style.strokeDashoffset = "0";
+          } else {
+            garis.style.strokeDasharray = `${totalRute} ${totalRute + 8}`;
+            garis.style.strokeDashoffset = String(totalRute * (1 - tRute));
+          }
+        }
         for (let i = 0; i < pinContoh.length; i++) {
           const tPin = seg(p, 0.64 + i * 0.03, 0.025);
           const pin = pinContoh[i]!;
@@ -411,6 +424,7 @@ export function Cerita() {
 
   const lebarPinSemua = kam.lebarJakarta * (ponsel ? 0.062 : 0.02);
   const lebarPinContoh = kam.lebarTimur * (ponsel ? 0.09 : 0.045);
+  const tebalRute = kam.lebarTimur * (ponsel ? 0.012 : 0.004);
 
   return (
     <section ref={root} id="beranda" aria-labelledby="h-hero" className="cerita relative -mt-16 md:-mt-[72px]">
@@ -436,7 +450,7 @@ export function Cerita() {
                 </mask>
               </defs>
               <image href={asetSiap ? SRC_JALAN : undefined} x="0" y="0" width={LEBAR} height={TINGGI} mask={`url(#${idPeta}-tepi)`} />
-              <path d={RUTE_CONTOH} fill="none" className="stroke-accent" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" pathLength={1} data-cerita-rute />
+              <path d={RUTE_CONTOH} fill="none" className="stroke-accent" strokeWidth={tebalRute} strokeLinecap="round" strokeLinejoin="round" data-cerita-rute />
               <g className="cerita-pin-semua">
                 {PIN_SEMUA.map((p) => (
                   <g key={p.id} data-pin-kota={p.kota}>
