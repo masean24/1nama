@@ -27,7 +27,7 @@ cd web; npm run typecheck
 cd web; npm run build        # build produksi (output standalone untuk Docker)
 ```
 
-Variabel lingkungan ada satu, `NEXT_PUBLIC_API_BASE_URL`. Buat sendiri `web/.env.local` berisi `NEXT_PUBLIC_API_BASE_URL=https://api-1nama.xevora.me` (staging API teman backend). Bila dikosongkan, frontend memakai mock di `lib/api/` dan tetap bisa dipakai penuh. File env **tidak pernah** di-commit; `.gitignore` sudah menolak `.env*`, `*.env`, `env`, dan `env (*)`.
+Variabel lingkungan ada satu, `NEXT_PUBLIC_API_BASE_URL`. Buat sendiri `web/.env.local` berisi `NEXT_PUBLIC_API_BASE_URL=https://api.satunama.web.id` (staging API teman backend). Bila dikosongkan, frontend memakai mock di `lib/api/` dan tetap bisa dipakai penuh. File env **tidak pernah** di-commit; `.gitignore` sudah menolak `.env*`, `*.env`, `env`, dan `env (*)`.
 
 Skenario demo juri bisa dimuat lewat URL: `/cek?contoh=a`, `/cek?contoh=b`, `/cek?contoh=c` (lihat [docs/06](../docs/06-skenario-demo-juri.md)).
 

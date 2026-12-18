@@ -3,9 +3,9 @@
 Platform penyelarasan nama dokumen kependudukan & pendidikan serta peta transparansi layanan publik DKI Jakarta.  
 Dibangun untuk **Techcomfest 2027** — Kategori *Web Application*, Sub-Tema 1: **Smart Governance & Public Service (SDG 16)**.
 
-- **Aplikasi Live:** [https://1nama.xevora.me](https://1nama.xevora.me)
-- **Dokumentasi API Interaktif (Scalar):** [https://api-1nama.xevora.me/docs](https://api-1nama.xevora.me/docs)
-- **Spesifikasi OpenAPI 3.1 (v1.3.0):** [https://api-1nama.xevora.me/openapi.yaml](https://api-1nama.xevora.me/openapi.yaml)
+- **Aplikasi Live:** [https://satunama.web.id](https://satunama.web.id)
+- **Dokumentasi API Interaktif (Scalar):** [https://api.satunama.web.id/docs](https://api.satunama.web.id/docs)
+- **Spesifikasi OpenAPI 3.1 (v1.3.0):** [https://api.satunama.web.id/openapi.yaml](https://api.satunama.web.id/openapi.yaml)
 
 ---
 

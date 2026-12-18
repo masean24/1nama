@@ -445,24 +445,57 @@ html[data-vt-tema]::view-transition-new(root) {
   }
 }
 
+/* Lembar surat resmi di /cek/berkas: memakai huruf serif formal (standar surat dinas/permohonan Indonesia) di layar maupun cetak. */
+.kertas-surat {
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 22mm 25mm;
+    background: #ffffff;
+  }
+  html,
+  html[data-tema="gelap"],
+  body {
+    color-scheme: light !important;
+    --c-bg: #ffffff !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
   [data-no-print] {
     display: none !important;
   }
-  /* "Cetak draf" (features/cek/DrafBerkas.tsx): hanya lembar draf yang tercetak, tanpa header, menu, atau checklist. */
-  html[data-cetak] body * {
-    visibility: hidden;
+  /* "Cetak draf" (features/cek/DrafBerkas.tsx): hanya lembar surat resmi yang tercetak rapi A4 tanpa halaman kosong tambahan. */
+  html[data-cetak] body {
+    min-height: auto !important;
   }
-  html[data-cetak] [data-cetak-isi],
-  html[data-cetak] [data-cetak-isi] * {
-    visibility: visible;
+  html[data-cetak] [data-bukan-draf] {
+    display: none !important;
+  }
+  html[data-cetak] main,
+  html[data-cetak] main > div,
+  html[data-cetak] aside {
+    display: block !important;
+    position: static !important;
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
   html[data-cetak] [data-cetak-isi] {
-    position: absolute;
-    inset: 0 0 auto 0;
+    position: static;
+    width: 100%;
     padding: 0;
-    background: white;
+    margin: 0;
+    background: #ffffff;
+    color: #000000;
+    font-family: "Times New Roman", Times, Georgia, serif;
     font-size: 12pt;
+    line-height: 1.55;
+    box-shadow: none;
+    border-radius: 0;
   }
 }
 

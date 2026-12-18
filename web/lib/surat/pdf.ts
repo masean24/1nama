@@ -7,9 +7,10 @@ import { PDFDocument, rgb, StandardFonts, type PDFFont } from "pdf-lib";
 import { amanWinAnsi, type GayaBaris, type Halaman } from "./paket";
 
 const A4: [number, number] = [595.28, 841.89];
-const TEPI = 56;
-const INDENT = 12;
+const TEPI = 68;
+const INDENT = 14;
 const KOLOM_LABEL = 104;
+const LEBAR_TTD = 185;
 
 export async function buatPdfPaket(halaman: Halaman[], dibuatPada: Date): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
@@ -28,8 +29,9 @@ export async function buatPdfPaket(halaman: Halaman[], dibuatPada: Date): Promis
     subjudul: { font: tebal, ukuran: 12, warna: [0.1, 0.17, 0.21] },
     biasa: { font: sans, ukuran: 10.5, warna: [0.1, 0.17, 0.21] },
     kecil: { font: sans, ukuran: 8.5, warna: [0.38, 0.45, 0.5] },
-    surat: { font: serif, ukuran: 11.5, warna: [0, 0, 0] },
-    "surat-tengah": { font: serifTebal, ukuran: 12, warna: [0, 0, 0], tengah: true },
+    surat: { font: serif, ukuran: 12, warna: [0, 0, 0] },
+    "surat-tebal": { font: serifTebal, ukuran: 12, warna: [0, 0, 0] },
+    "surat-tengah": { font: serifTebal, ukuran: 12.5, warna: [0, 0, 0], tengah: true },
   };
 
   const lebarIsi = A4[0] - TEPI * 2;
@@ -42,28 +44,29 @@ export async function buatPdfPaket(halaman: Halaman[], dibuatPada: Date): Promis
 
     for (const b of h.baris) {
       const g = gaya[b.gaya];
-      const tinggi = g.ukuran * 1.45;
+      const tinggi = g.ukuran * 1.5;
       const awal = (b.indent ?? 0) * INDENT;
       const geser = b.label ? awal + KOLOM_LABEL : awal;
       const isi = b.label ? `: ${b.teks}` : b.teks;
+      const batasLebar = b.kanan ? LEBAR_TTD : lebarIsi - geser;
       y -= (b.jarak ?? 0) * tinggi;
       let pertama = true;
-      for (const potong of bungkus(amanWinAnsi(isi), g.font, g.ukuran, lebarIsi - geser)) {
-        if (y - tinggi < TEPI + 24) {
-          kaki(page, sans, nomor);
+      for (const potong of bungkus(amanWinAnsi(isi), g.font, g.ukuran, batasLebar)) {
+        if (y - tinggi < TEPI + (h.resmi ? 0 : 24)) {
+          if (!h.resmi) kaki(page, sans, nomor);
           page = doc.addPage(A4);
           nomor++;
           y = A4[1] - TEPI;
         }
         y -= tinggi;
         const lebar = g.font.widthOfTextAtSize(potong, g.ukuran);
-        const x = g.tengah ? (A4[0] - lebar) / 2 : TEPI + geser;
+        const x = g.tengah ? (A4[0] - lebar) / 2 : b.kanan ? A4[0] - TEPI - LEBAR_TTD : TEPI + geser;
         page.drawText(potong, { x, y, size: g.ukuran, font: g.font, color: rgb(...g.warna) });
         if (b.label && pertama) page.drawText(amanWinAnsi(b.label), { x: TEPI + awal, y, size: g.ukuran, font: g.font, color: rgb(...g.warna) });
         pertama = false;
       }
     }
-    kaki(page, sans, nomor);
+    if (!h.resmi) kaki(page, sans, nomor);
   }
   return doc.save();
 }

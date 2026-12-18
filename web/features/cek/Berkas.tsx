@@ -94,7 +94,7 @@ export function Berkas() {
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_480px] lg:gap-14">
-      <div className="min-w-0">
+      <div className="min-w-0" data-bukan-draf>
         <PageHeading sub="Centang yang sudah siap. Centang tersimpan di perangkat ini saja.">Berkas &amp; surat</PageHeading>
 
         <div role="tablist" aria-label="Langkah" className="mt-8 flex flex-wrap gap-2">

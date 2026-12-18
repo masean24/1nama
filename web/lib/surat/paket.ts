@@ -5,7 +5,7 @@
  */
 import { TITIK, type DrafSptjm, type DrafSurat } from "./model";
 
-export type GayaBaris = "judul" | "subjudul" | "biasa" | "kecil" | "surat" | "surat-tengah";
+export type GayaBaris = "judul" | "subjudul" | "biasa" | "kecil" | "surat" | "surat-tebal" | "surat-tengah";
 
 export interface Baris {
   teks: string;
@@ -16,10 +16,14 @@ export interface Baris {
   jarak?: number;
   /** Label kolom kiri (mis. "Nama"); teks digambar sejajar setelah titik dua. */
   label?: string;
+  /** Blok kanan halaman (mis. tanggal dan tanda tangan pada surat resmi). */
+  kanan?: boolean;
 }
 
 export interface Halaman {
   baris: Baris[];
+  /** Halaman surat resmi siap cetak (tanpa catatan kaki prototipe di bagian bawah). */
+  resmi?: boolean;
 }
 
 export interface KantorPaket {
@@ -74,39 +78,39 @@ const fmtJarak = (m: number) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${
 
 function halamanSurat(s: DrafSurat): Halaman {
   return {
+    resmi: true,
     baris: [
-      { teks: "DRAF · belum ditandatangani", gaya: "kecil" },
-      { teks: `Hal: ${s.hal}`, gaya: "surat", jarak: 1 },
-      { teks: "Kepada Yth.", gaya: "surat", jarak: 1 },
+      { teks: `Hal: ${s.hal}`, gaya: "surat-tebal" },
+      { teks: "Kepada Yth.", gaya: "surat", jarak: 1.2 },
       { teks: `Kepala ${s.kepada}`, gaya: "surat" },
       { teks: "di tempat", gaya: "surat" },
-      { teks: "Dengan hormat, saya yang bertanda tangan di bawah ini:", gaya: "surat", jarak: 1 },
+      { teks: "Dengan hormat, saya yang bertanda tangan di bawah ini:", gaya: "surat", jarak: 1.2 },
       ...s.identitas.map((b) => ({ label: b.label, teks: b.nilai, gaya: "surat" as const, indent: 1 })),
       { teks: s.isi, gaya: "surat", jarak: 1 },
       { teks: "Lampiran:", gaya: "surat", jarak: 1 },
       ...s.lampiran.map((l, i) => ({ teks: `${i + 1}. ${l}`, gaya: "surat" as const, indent: 1 })),
       { teks: "Demikian permohonan ini saya sampaikan. Atas perhatiannya saya ucapkan terima kasih.", gaya: "surat", jarak: 1 },
-      { teks: s.penanda, gaya: "surat", jarak: 2 },
-      { teks: "Hormat saya,", gaya: "surat" },
-      { teks: `( ${s.identitas[0]?.nilai ?? TITIK} )`, gaya: "surat", jarak: 4 },
+      { teks: s.penanda, gaya: "surat", jarak: 2, kanan: true },
+      { teks: "Hormat saya,", gaya: "surat", kanan: true },
+      { teks: `( ${s.identitas[0]?.nilai ?? TITIK} )`, gaya: "surat-tebal", jarak: 4, kanan: true },
     ],
   };
 }
 
 function halamanSptjm(s: DrafSptjm): Halaman {
   return {
+    resmi: true,
     baris: [
-      { teks: "DRAF · belum ditandatangani", gaya: "kecil" },
-      { teks: s.judul.toUpperCase(), gaya: "surat-tengah", jarak: 1 },
-      { teks: "Yang bertanda tangan di bawah ini:", gaya: "surat", jarak: 1 },
+      { teks: s.judul.toUpperCase(), gaya: "surat-tengah" },
+      { teks: "Yang bertanda tangan di bawah ini:", gaya: "surat", jarak: 1.5 },
       ...s.identitas.map((b) => ({ label: b.label, teks: b.nilai, gaya: "surat" as const, indent: 1 })),
       { teks: "Dengan ini menyatakan dengan sebenarnya bahwa:", gaya: "surat", jarak: 1 },
       ...s.pernyataan.map((p, i) => ({ teks: `${i + 1}. ${p}`, gaya: "surat" as const, indent: 1 })),
       { teks: "Demikian pernyataan ini saya buat dengan sadar dan tanpa paksaan dari pihak mana pun.", gaya: "surat", jarak: 1 },
-      { teks: s.penanda, gaya: "surat", jarak: 2 },
-      { teks: "Yang membuat pernyataan,", gaya: "surat" },
-      { teks: "[ meterai Rp10.000 ]", gaya: "kecil", jarak: 1 },
-      { teks: `( ${s.identitas[0]?.nilai ?? TITIK} )`, gaya: "surat", jarak: 2 },
+      { teks: s.penanda, gaya: "surat", jarak: 2, kanan: true },
+      { teks: "Yang membuat pernyataan,", gaya: "surat", kanan: true },
+      { teks: "[ meterai Rp10.000 ]", gaya: "kecil", jarak: 1.2, kanan: true },
+      { teks: `( ${s.identitas[0]?.nilai ?? TITIK} )`, gaya: "surat-tebal", jarak: 2.5, kanan: true },
       { teks: `Saksi 1: ( ${TITIK} )        Saksi 2: ( ${TITIK} )`, gaya: "surat", jarak: 3 },
     ],
   };
@@ -124,7 +128,7 @@ export function susunPaket(langkah: LangkahPaket[], dibuatPada: string): Halaman
         gaya: "biasa" as const,
         indent: 1,
       })),
-      { teks: "Datangi sesuai nomor. Bawa dokumen asli dan fotokopinya; tanda tangani draf surat di kantor bila diminta.", gaya: "biasa", jarak: 1 },
+      { teks: "Datangi sesuai nomor. Bawa dokumen asli dan fotokopinya; tanda tangani surat permohonan di kantor bila diminta.", gaya: "biasa", jarak: 1 },
       {
         teks: "Prototipe Techcomfest 2027. Bukan situs resmi pemerintah, bukan nasihat hukum. Cocokkan dengan standar pelayanan kantor tujuan.",
         gaya: "kecil",

@@ -76,47 +76,55 @@ export function DrafBerkas({ step }: { step: Step }) {
         </div>
       )}
 
-      <article data-cetak-isi className="rounded-[6px] bg-paper p-7 font-mono text-[13px] leading-[1.7] text-paper-ink shadow-card print:shadow-none">
-        <p className="mb-4 inline-block rounded bg-warn-soft px-2 py-0.5 font-sans text-[12px] text-warn" data-no-print>
-          Draf · belum ditandatangani
-        </p>
+      <article
+        data-cetak-isi
+        className="kertas-surat rounded-[6px] bg-paper p-7 text-[15px] leading-[1.65] text-paper-ink shadow-card sm:p-9 print:p-0 print:shadow-none"
+      >
         {aktif === "surat" ? (
           <>
-            <p>Hal: {surat.hal}</p>
-            <p className="mt-4">Kepada Yth.</p>
-            <p>Kepala {surat.kepada}</p>
-            <p>di tempat</p>
-            <p className="mt-4">Dengan hormat, saya yang bertanda tangan di bawah ini:</p>
+            <p>
+              <span className="font-bold">Hal:</span> {surat.hal}
+            </p>
+            <div className="mt-5">
+              <p>Kepada Yth.</p>
+              <p>Kepala {surat.kepada}</p>
+              <p>di tempat</p>
+            </div>
+            <p className="mt-5">Dengan hormat, saya yang bertanda tangan di bawah ini:</p>
             <Identitas baris={surat.identitas} />
-            <p className="mt-4">{surat.isi}</p>
+            <p className="mt-4 text-justify">{surat.isi}</p>
             <p className="mt-4">Lampiran:</p>
-            <ol className="list-decimal pl-6">
+            <ol className="mt-1 list-decimal space-y-0.5 pl-6">
               {surat.lampiran.map((l) => (
                 <li key={l}>{l}</li>
               ))}
             </ol>
-            <p className="mt-4">Demikian permohonan ini saya sampaikan. Atas perhatiannya saya ucapkan terima kasih.</p>
-            <p className="mt-6">{surat.penanda}</p>
-            <p>Hormat saya,</p>
-            <p className="mt-10">( {surat.identitas[0]?.nilai} )</p>
+            <p className="mt-4 text-justify">Demikian permohonan ini saya sampaikan. Atas perhatiannya saya ucapkan terima kasih.</p>
+            <div className="mt-8 ml-auto w-[15.5em] text-left">
+              <p>{surat.penanda}</p>
+              <p>Hormat saya,</p>
+              <p className="mt-14 font-bold">( {surat.identitas[0]?.nilai} )</p>
+            </div>
           </>
         ) : (
           <>
-            <p className="text-center font-medium uppercase">{sptjm.judul}</p>
-            <p className="mt-4">Yang bertanda tangan di bawah ini:</p>
+            <p className="border-b border-paper-ink/80 pb-2 text-center font-bold tracking-[0.02em] uppercase">{sptjm.judul}</p>
+            <p className="mt-5">Yang bertanda tangan di bawah ini:</p>
             <Identitas baris={sptjm.identitas} />
             <p className="mt-4">Dengan ini menyatakan dengan sebenarnya bahwa:</p>
-            <ol className="list-decimal pl-6">
+            <ol className="mt-1 list-decimal space-y-1 pl-6 text-justify">
               {sptjm.pernyataan.map((p) => (
                 <li key={p}>{p}</li>
               ))}
             </ol>
-            <p className="mt-4">Demikian pernyataan ini saya buat dengan sadar dan tanpa paksaan dari pihak mana pun.</p>
-            <p className="mt-6">{sptjm.penanda}</p>
-            <p>Yang membuat pernyataan,</p>
-            <p className="mt-3 inline-block border border-dashed border-paper-ink/40 px-2 py-3 text-[11px]">meterai Rp10.000</p>
-            <p className="mt-3">( {sptjm.identitas[0]?.nilai} )</p>
-            <div className="mt-6 grid grid-cols-2 gap-4">
+            <p className="mt-4 text-justify">Demikian pernyataan ini saya buat dengan sadar dan tanpa paksaan dari pihak mana pun.</p>
+            <div className="mt-8 ml-auto w-[15.5em] text-left">
+              <p>{sptjm.penanda}</p>
+              <p>Yang membuat pernyataan,</p>
+              <p className="my-3 inline-block border border-dashed border-paper-ink/40 px-2.5 py-2 text-[11px] italic">meterai Rp10.000</p>
+              <p className="mt-2 font-bold">( {sptjm.identitas[0]?.nilai} )</p>
+            </div>
+            <div className="mt-8 grid grid-cols-2 gap-8">
               <p>
                 Saksi 1
                 <GarisTtd />
@@ -161,11 +169,12 @@ export function DrafBerkas({ step }: { step: Step }) {
 
 function Identitas({ baris }: { baris: BarisIdentitas[] }) {
   return (
-    <div className="mt-2">
+    <div className="mt-3 space-y-0.5 pl-4">
       {baris.map((b) => (
-        <p key={b.label} className="grid grid-cols-[minmax(0,11em)_1fr]">
+        <p key={b.label} className="grid grid-cols-[minmax(0,9.5em)_0.8em_1fr]">
           <span>{b.label}</span>
-          <span>: {b.nilai}</span>
+          <span aria-hidden="true">:</span>
+          <span>{b.nilai}</span>
         </p>
       ))}
     </div>

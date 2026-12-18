@@ -51,7 +51,8 @@ Buat `web/.env.local` (diabaikan oleh `.gitignore`):
 
 | Variabel | Keterangan |
 | --- | --- |
-| `NEXT_PUBLIC_API_BASE_URL` | URL dasar backend (mis. `http://localhost:8080` atau `https://api-1nama.xevora.me`). Jika kosong, frontend berjalan penuh dalam mode mock lokal (fitur khusus server seperti cuaca, statistik, dan kecamatan disembunyikan halus). |
+| `NEXT_PUBLIC_SITE_URL` | Alamat publik situs untuk canonical, robots, dan sitemap (bawaan: `https://satunama.web.id`). |
+| `NEXT_PUBLIC_API_BASE_URL` | URL dasar backend (mis. `http://localhost:8080` atau `https://api.satunama.web.id`). Jika kosong, frontend berjalan penuh dalam mode mock lokal (fitur khusus server seperti cuaca, statistik, dan kecamatan disembunyikan halus). |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Site key publik **Cloudflare Turnstile** dari dashboard Cloudflare (harus berpasangan dengan `TURNSTILE_SECRET_KEY` di backend). Jika kosong di lokal, dipakai site key uji Cloudflare. |
 
 > Kedua variabel `NEXT_PUBLIC_*` ditanam saat `next build`, sehingga perubahan nilai memerlukan build ulang.

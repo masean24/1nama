@@ -55,8 +55,12 @@ describe("paket berkas PDF", () => {
     expect(teks(1)).toContain("[  ] Akta perkawinan bila ada (bila perlu)");
     expect(teks(1)).toContain("Halte A (TransJakarta, ±160 m)");
     expect(teks(2)).toContain(`( ${NAMA} )`);
+    expect(h[2]!.resmi).toBe(true);
+    expect(teks(2)).not.toMatch(/DRAF|belum ditandatangani/i);
     expect(h[2]!.baris.find((b) => b.label === "Nama")?.teks).toBe(NAMA);
     expect(teks(3)).toContain("meterai Rp10.000");
+    expect(h[3]!.resmi).toBe(true);
+    expect(teks(3)).not.toMatch(/DRAF|belum ditandatangani/i);
     // Sampul tidak memuat nama warga.
     expect(teks(0)).not.toContain(NAMA);
   });
