@@ -25,11 +25,11 @@ function Panah() {
 export function LangkahAlur() {
   const pathname = usePathname();
   const step = flowIndex(pathname);
-  const { names, setuju } = useCekView((s) => s);
+  const { names, setuju, contoh } = useCekView((s) => s);
   if (step < 0) return null;
 
   const terisi = (Object.values(names) as (string | undefined)[]).filter((v) => tidy(v)).length;
-  const siap = terisi >= 2 && setuju;
+  const siap = terisi >= 2 && (setuju || contoh);
 
   const padat = pathname === "/cek/rute";
 

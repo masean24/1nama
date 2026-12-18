@@ -107,7 +107,7 @@ function halamanSptjm(s: DrafSptjm): Halaman {
       { teks: "Yang membuat pernyataan,", gaya: "surat" },
       { teks: "[ meterai Rp10.000 ]", gaya: "kecil", jarak: 1 },
       { teks: `( ${s.identitas[0]?.nilai ?? TITIK} )`, gaya: "surat", jarak: 2 },
-      { teks: `Saksi 1: ( ${TITIK} )      Saksi 2: ( ${TITIK} )`, gaya: "surat", jarak: 3 },
+      { teks: `Saksi 1: ( ${TITIK} )        Saksi 2: ( ${TITIK} )`, gaya: "surat", jarak: 3 },
     ],
   };
 }

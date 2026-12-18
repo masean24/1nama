@@ -16,6 +16,8 @@ export interface CekState {
   keperluan: string | null;
   tenggat: string | null; // ISO yyyy-mm-dd
   setuju: boolean;
+  /** Isian berasal dari skenario demo (?contoh=), bukan nama warga. Hilang begitu warga mengetik nama sendiri. */
+  contoh: boolean;
   pakaiBpjs: boolean;
   pilihan: DiagnoseOptions;
   setName: (id: DocId, v: string) => void;
@@ -30,6 +32,7 @@ const awal = {
   keperluan: null,
   tenggat: null,
   setuju: false,
+  contoh: false,
   pakaiBpjs: false,
   pilihan: {} as DiagnoseOptions,
 };
@@ -44,7 +47,7 @@ export const useCek = create<CekState>()(
   persist(
     (set) => ({
       ...awal,
-      setName: (id, v) => set((s) => ({ names: { ...s.names, [id]: v }, pilihan: {} })),
+      setName: (id, v) => set((s) => ({ names: { ...s.names, [id]: v }, pilihan: {}, contoh: false })),
       set: (patch) => set(patch),
       muatContoh: (id) => {
         const sk = SKENARIO[id];
@@ -53,7 +56,8 @@ export const useCek = create<CekState>()(
           kota: "jakarta-timur",
           keperluan: sk.keperluan,
           tenggat: sk.tenggatHari ? isoTambahHari(sk.tenggatHari) : null,
-          setuju: true,
+          // Persetujuan tidak dicentang otomatis: nama contoh bukan nama warga, jadi alur demo dibuka lewat penanda contoh.
+          contoh: true,
           pakaiBpjs: !!sk.names.bpjs,
           pilihan: {},
         });
@@ -64,12 +68,13 @@ export const useCek = create<CekState>()(
       name: "satunama:v1:cek",
       storage: createJSONStorage(() => sessionStorage),
       skipHydration: true,
-      partialize: ({ names, kota, keperluan, tenggat, setuju, pakaiBpjs, pilihan }) => ({
+      partialize: ({ names, kota, keperluan, tenggat, setuju, contoh, pakaiBpjs, pilihan }) => ({
         names,
         kota,
         keperluan,
         tenggat,
         setuju,
+        contoh,
         pakaiBpjs,
         pilihan,
       }),

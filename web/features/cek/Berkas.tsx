@@ -119,7 +119,9 @@ export function Berkas() {
           ))}
         </div>
 
-        <AnimatePresence mode="popLayout" initial={false}>
+        {/* mode "wait": panel lama pudar cepat dulu, baru panel baru masuk. Dengan popLayout keduanya sempat
+            bertumpuk (panel lama yang lebih tinggi menutupi kartu Unduh paket) dan ada dua tabpanel ber-id sama. */}
+        <AnimatePresence mode="wait" initial={false}>
           <PanelBerkas
             key={step.office}
             id={panelId}
@@ -177,9 +179,9 @@ function PanelBerkas({
       role="tabpanel"
       aria-labelledby={labelledBy}
       tabIndex={0}
-      initial={{ opacity: 0, x: 24 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -24 }}
+      initial={{ opacity: 0, x: 16 }}
+      animate={{ opacity: 1, x: 0, transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] } }}
+      exit={{ opacity: 0, transition: { duration: 0.12, ease: "easeIn" } }}
       className="mt-6 rounded-card border border-line bg-panel p-5 md:p-6"
     >
       <div className="flex items-center justify-between gap-3">

@@ -226,6 +226,16 @@ html.lenis body {
   animation-duration: 260ms;
   z-index: 100;
 }
+/* Tanpa pudar silang: header lama langsung diganti header baru yang hidup, sehingga kurung menu "[ ]"
+   terlihat meluncur ke menu tujuan. Dengan pudar silang, kurung lama memudar di tempat dan kurung baru
+   seolah muncul tiba-tiba. Isi header hampir sama di semua halaman, jadi pergantian ini tidak terasa. */
+::view-transition-old(site-header) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
 
 /* Elemen bersama (logo, judul, komparator, langkah aktif) memakai pegas yang sama. */
 ::view-transition-group(*) {
@@ -309,6 +319,18 @@ html.lenis body {
   animation: 160ms ease-in both vt-fade-out;
 }
 
+/* Ganti tema (ThemeToggle): satu snapshot halaman penuh, tanpa pudar silang. Tema baru dibuka lingkaran
+   dari sakelar lewat Web Animations. Nama transisi lain dimatikan sementara agar header dan logo ikut
+   terbuka bersama halaman, bukan memudar sendiri. */
+html[data-vt-tema] * {
+  view-transition-name: none !important;
+}
+html[data-vt-tema]::view-transition-old(root),
+html[data-vt-tema]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
   ::view-transition-new(*),
@@ -319,6 +341,7 @@ html.lenis body {
 }
 
 /* ---------- Utilitas kecil ---------- */
+
 
 .sr-only-focusable:not(:focus):not(:focus-within) {
   position: absolute;

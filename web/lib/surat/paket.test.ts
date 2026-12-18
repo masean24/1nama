@@ -69,6 +69,13 @@ describe("paket berkas PDF", () => {
     expect(baris.join(" ")).toBe("satu dua tiga empat lima enam tujuh");
   });
 
+  it("bungkus mempertahankan deret spasi di tengah baris dan membuangnya di titik potong", async () => {
+    const font = await (await PDFDocument.create()).embedFont(StandardFonts.Helvetica);
+    expect(bungkus("Saksi 1: ( .. )      Saksi 2: ( .. )", font, 10, 1000)).toEqual(["Saksi 1: ( .. )      Saksi 2: ( .. )"]);
+    const sempit = bungkus("satu      dua", font, 10, 30);
+    expect(sempit).toEqual(["satu", "dua"]);
+  });
+
   it("buatPdfPaket menghasilkan PDF A4 tanpa nama di metadata", async () => {
     const bytes = await buatPdfPaket(susunPaket([langkah], "15 Desember 2026"), new Date("2026-12-15T10:00:00Z"));
     const doc = await PDFDocument.load(bytes);

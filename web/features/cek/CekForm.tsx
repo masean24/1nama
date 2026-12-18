@@ -280,14 +280,15 @@ function BarisKonteks() {
 export function CekForm() {
   const router = useRouter();
   const ready = useCekHydrated();
-  const { names, setuju, pakaiBpjs, set } = useCekView((s) => s);
+  const { names, setuju, contoh, pakaiBpjs, set } = useCekView((s) => s);
   const kurangi = useReducedMotion();
   const [coba, setCoba] = useState(false);
 
   const urutan: DocId[] = ["akta", "kk", "ktp", "ijazah", ...(pakaiBpjs ? (["bpjs"] as DocId[]) : [])];
   const terisi = urutan.filter((id) => tidy(names[id])).length;
   const cukup = terisi >= 2;
-  const bisa = cukup && setuju;
+  // Nama contoh bukan nama warga, jadi tidak butuh persetujuan; begitu warga mengetik sendiri, contoh = false.
+  const bisa = cukup && (setuju || contoh);
 
   function kirim(e: React.FormEvent) {
     e.preventDefault();
@@ -296,7 +297,7 @@ export function CekForm() {
     router.push("/cek/diagnosis", { transitionTypes: ["nav-forward"] });
   }
 
-  const pesan = coba && !cukup ? "Isi nama di paling sedikit 2 dokumen." : coba && !setuju ? "Centang persetujuan dulu." : "";
+  const pesan = coba && !cukup ? "Isi nama di paling sedikit 2 dokumen." : coba && !bisa ? "Centang persetujuan dulu." : "";
 
   return (
     <form onSubmit={kirim} noValidate aria-busy={!ready}>

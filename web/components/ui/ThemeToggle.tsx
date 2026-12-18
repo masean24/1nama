@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type MouseEvent } from "react";
 import { readTema, writeTema, type Tema } from "@/lib/tema";
 
 // Tema sumbernya atribut data-tema di <html>; semua sakelar di halaman membaca dan mengamati atribut itu.
@@ -21,11 +21,29 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const gelap = tema === "gelap";
   const next: Tema = gelap ? "terang" : "gelap";
 
-  function toggle() {
+  function toggle(e: MouseEvent<HTMLButtonElement>) {
     const apply = () => writeTema(next);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce && "startViewTransition" in document) document.startViewTransition(apply);
-    else apply();
+    if (reduce || !("startViewTransition" in document)) return apply();
+
+    // Tema baru melebar dari sakelar sebagai lingkaran. Pudar silang dihindari: warna teks dan latar
+    // saling bertukar, jadi di tengah pudar keduanya sama abu-abu dan teks sempat hilang.
+    const root = document.documentElement;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const jari = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.setAttribute("data-vt-tema", "");
+    const vt = document.startViewTransition(apply);
+    vt.ready
+      .then(() =>
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${jari}px at ${x}px ${y}px)`] },
+          { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+        ),
+      )
+      .catch(() => {});
+    vt.finished.finally(() => root.removeAttribute("data-vt-tema"));
   }
 
   return (

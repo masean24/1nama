@@ -19,7 +19,11 @@ export function TandaLogo({ className = "" }: { className?: string }) {
 }
 
 /** Logo di header bernama view-transition (anchor) agar tetap diam saat halaman berganti; nama itu hanya boleh ada sekali per halaman. */
-export function Logo({ anchor = true }: { anchor?: boolean }) {
+/**
+ * ringkasTablet: di 768–1023 px hanya tanda logo yang tampil (nama tetap terbaca lewat aria-label), supaya kolom kiri
+ * header halaman alat (logo + tombol Kembali) muat di sisi menu yang ada di tengah.
+ */
+export function Logo({ anchor = true, ringkasTablet = false }: { anchor?: boolean; ringkasTablet?: boolean }) {
   return (
     <Link
       href="/"
@@ -33,7 +37,7 @@ export function Logo({ anchor = true }: { anchor?: boolean }) {
       >
         <TandaLogo className="size-full" />
       </span>
-      <span className="text-[17px] font-semibold tracking-[-0.01em] whitespace-nowrap md:text-[19px]">Satu Nama</span>
+      <span className={`text-[17px] font-semibold tracking-[-0.01em] whitespace-nowrap md:text-[19px] ${ringkasTablet ? "md:max-lg:hidden" : ""}`}>Satu Nama</span>
     </Link>
   );
 }

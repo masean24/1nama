@@ -78,13 +78,20 @@ function kaki(page: ReturnType<PDFDocument["addPage"]>, font: PDFFont, nomor: nu
   });
 }
 
-/** Bungkus teks per kata ke lebar tertentu; kata yang lebih panjang dari satu baris dipotong per huruf. */
+/**
+ * Bungkus teks per kata ke lebar tertentu; kata yang lebih panjang dari satu baris dipotong per huruf.
+ * Deret spasi di tengah baris dipertahankan (mis. jarak antara Saksi 1 dan Saksi 2); di titik potong baris spasinya dibuang.
+ */
 export function bungkus(teks: string, font: PDFFont, ukuran: number, lebar: number): string[] {
   const ukur = (s: string) => font.widthOfTextAtSize(s, ukuran);
   const hasil: string[] = [];
   let baris = "";
-  for (const kata of teks.split(/ +/)) {
-    const coba = baris ? `${baris} ${kata}` : kata;
+  // split dengan grup tangkap: indeks genap = kata, ganjil = deret spasi sebelum kata berikutnya.
+  const bagian = teks.split(/( +)/);
+  for (let i = 0; i < bagian.length; i += 2) {
+    const kata = bagian[i]!;
+    const jeda = i > 0 ? bagian[i - 1]! : "";
+    const coba = baris ? `${baris}${jeda}${kata}` : kata;
     if (ukur(coba) <= lebar) {
       baris = coba;
       continue;

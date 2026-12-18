@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { kandidatNama } from "@/lib/ocr/nama";
 import type { DocId } from "@/lib/rules";
 
@@ -17,6 +17,7 @@ type Keadaan =
  */
 export function Pindai({ dok, labelDok, onNama, nilaiSekarang }: { dok: DocId; labelDok: string; onNama: (nama: string) => void; nilaiSekarang: string }) {
   const input = useRef<HTMLInputElement>(null);
+  const petunjukId = useId();
   const [k, setK] = useState<Keadaan>({ tahap: "diam" });
 
   async function baca(file: File | undefined) {
@@ -46,32 +47,38 @@ export function Pindai({ dok, labelDok, onNama, nilaiSekarang }: { dok: DocId; l
 
   return (
     <div>
-      <input
-        ref={input}
-        type="file"
-        // Tanpa atribut capture: ponsel menawarkan kamera atau galeri (PRD F2.10 "kamera atau berkas gambar").
-        accept="image/*"
-        className="sr-only"
-        tabIndex={-1}
-        aria-hidden="true"
-        onChange={(e) => baca(e.target.files?.[0])}
-      />
-      <button
-        type="button"
-        onClick={() => input.current?.click()}
-        disabled={k.tahap === "membaca"}
-        aria-busy={k.tahap === "membaca"}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-panel px-4 text-[14px] font-medium hover:border-steel disabled:opacity-60"
-      >
-        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10" />
-        </svg>
-        {k.tahap === "membaca" ? `Membaca${k.persen ? ` ${k.persen}%` : "…"}` : "Pindai dokumen"}
-        <span className="sr-only"> {labelDok}</span>
-      </button>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <input
+          ref={input}
+          type="file"
+          // Tanpa atribut capture: ponsel menawarkan kamera atau galeri (PRD F2.10 "kamera atau berkas gambar").
+          accept="image/*"
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden="true"
+          onChange={(e) => baca(e.target.files?.[0])}
+        />
+        <button
+          type="button"
+          onClick={() => input.current?.click()}
+          aria-describedby={petunjukId}
+          disabled={k.tahap === "membaca"}
+          aria-busy={k.tahap === "membaca"}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-panel px-4 text-[14px] font-medium hover:border-steel disabled:opacity-60"
+        >
+          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10" />
+          </svg>
+          {k.tahap === "membaca" ? `Membaca${k.persen ? ` ${k.persen}%` : "…"}` : "Pindai dokumen"}
+          <span className="sr-only"> {labelDok}</span>
+        </button>
+        {/* Petunjuk sebelum memilih foto: apa yang difoto dan bahwa foto tidak keluar dari perangkat. */}
+        <p id={petunjukId} className="text-[13px] leading-[1.4] text-muted">
+          Foto bagian nama, terang dan tegak. Dibaca di perangkatmu, tidak diunggah.
+        </p>
+      </div>
 
       <div aria-live="polite">
-        {k.tahap === "membaca" && <p className="mt-2 text-[13px] text-muted">Dibaca di perangkatmu. Foto tidak diunggah.</p>}
         {masihHasilPindai && (
           <div className="mt-2 rounded-[10px] bg-warn-soft p-3 text-[13px] leading-[1.5] text-warn">
             <p className="font-medium">Hasil pindai bisa keliru. Cocokkan huruf per huruf.</p>

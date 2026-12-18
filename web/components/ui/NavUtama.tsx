@@ -5,9 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV } from "./nav";
 
+const GESER = { type: "spring", stiffness: 520, damping: 42, mass: 0.9 } as const;
+
 /**
  * Menu utama desktop, sama persis di Beranda dan di semua halaman alat.
- * Penanda kurung siku "[ ]" meluncur ke menu aktif. Di 768–1023 px label dipendekkan agar muat.
+ * Penanda kurung siku "[ ]" meluncur ke menu aktif. Di 768–1279 px label dipendekkan agar menu tetap muat di tengah header.
  */
 export function NavUtama() {
   const pathname = usePathname();
@@ -24,13 +26,19 @@ export function NavUtama() {
                 className={`relative inline-flex px-2.5 py-1.5 whitespace-nowrap lg:px-3 ${on ? "font-medium text-text" : "text-muted hover:text-text"}`}
               >
                 {on && (
-                  <motion.span layoutId="nav-utama-aktif" aria-hidden="true" className="absolute inset-0 flex items-center justify-between">
-                    <span>[</span>
-                    <span>]</span>
-                  </motion.span>
+                  <>
+                    {/* Dua kurung bergerak sendiri-sendiri dan hanya bergeser (layout="position"): satu wadah selebar menu
+                        akan dianimasikan dengan scaleX sehingga glif kurung ikut melar saat lebar menu berbeda. */}
+                    <motion.span layoutId="nav-kurung-kiri" layout="position" transition={GESER} aria-hidden="true" className="absolute inset-y-0 left-0 flex items-center">
+                      [
+                    </motion.span>
+                    <motion.span layoutId="nav-kurung-kanan" layout="position" transition={GESER} aria-hidden="true" className="absolute inset-y-0 right-0 flex items-center">
+                      ]
+                    </motion.span>
+                  </>
                 )}
-                <span className="relative lg:hidden">{n.pendek}</span>
-                <span className="relative hidden lg:inline">{n.label}</span>
+                <span className="relative xl:hidden">{n.pendek}</span>
+                <span className="relative hidden xl:inline">{n.label}</span>
               </Link>
             </li>
           );

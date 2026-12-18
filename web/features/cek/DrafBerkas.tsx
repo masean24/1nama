@@ -118,10 +118,12 @@ export function DrafBerkas({ step }: { step: Step }) {
             <p className="mt-3">( {sptjm.identitas[0]?.nilai} )</p>
             <div className="mt-6 grid grid-cols-2 gap-4">
               <p>
-                Saksi 1<span className="mt-8 block">( ........................ )</span>
+                Saksi 1
+                <GarisTtd />
               </p>
               <p>
-                Saksi 2<span className="mt-8 block">( ........................ )</span>
+                Saksi 2
+                <GarisTtd />
               </p>
             </div>
           </>
@@ -167,5 +169,16 @@ function Identitas({ baris }: { baris: BarisIdentitas[] }) {
         </p>
       ))}
     </div>
+  );
+}
+
+/** Garis tanda tangan "( ....... )" yang lebarnya mengikuti kolom, jadi kurung tutup tidak pernah turun sendirian ke baris baru. */
+function GarisTtd() {
+  return (
+    <span className="mt-8 flex items-end gap-1" aria-hidden="true">
+      <span>(</span>
+      <span className="mb-[0.3em] min-w-6 flex-1 border-b border-dotted border-paper-ink/60" />
+      <span>)</span>
+    </span>
   );
 }

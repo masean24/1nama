@@ -12,6 +12,9 @@ import { TombolKembali } from "./TombolKembali";
  * sebagai tombol di awal isi halaman lewat LangkahAlur, bukan di dalam header.
  * Logo selalu paling kiri dan menu di kolom tengah grid, persis seperti SiteHeader, jadi keduanya
  * tidak bergeser saat warga berpindah antara Beranda dan halaman lain.
+ * Kolom samping selalu sama lebar (1fr), jadi menu tepat di tengah dan tidak bergeser antara Beranda dan halaman lain.
+ * Agar isi kiri muat di kolomnya: tombol Kembali hanya ikon di bawah 1536 px, menu memakai label pendek di bawah
+ * 1280 px, dan di 768–1023 px logo tampil tanpa tulisan "Satu Nama".
  * Tinggi tetap 64 px (ponsel) dan 72 px (desktop); Peta Transparansi menghitung tinggi layarnya dari angka ini.
  */
 export function TopBar() {
@@ -23,7 +26,7 @@ export function TopBar() {
     >
       <div className="page-gutter grid h-16 grid-cols-[1fr_auto] items-center gap-3 md:h-[72px] md:grid-cols-[1fr_auto_1fr] md:gap-4">
         <div className="flex min-w-0 items-center gap-3">
-          <Logo />
+          <Logo ringkasTablet />
           <span aria-hidden="true" className="h-6 w-px shrink-0 bg-line" />
           <TombolKembali />
         </div>

@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 export interface ItemNav {
   href: string;
   label: string;
-  /** Label di layar sedang (768–1023 px) dan di Tab Bar. */
+  /** Label di header 768–1279 px dan di Tab Bar. */
   pendek: string;
   aktif: (pathname: string) => boolean;
   ikon: ReactNode;
