@@ -9,7 +9,6 @@ import { Chip } from "@/components/ui/Chip";
 import { PinKantorSvg } from "@/features/peta/ikon-kantor";
 import { align, classify, diagnose, KIND_LABEL, sesuaiAcuan } from "@/lib/rules";
 import { susunSurat } from "@/lib/surat/model";
-import { DAFTAR_ADEGAN, type AdeganDemo } from "./KartuDemoAlur";
 
 /*
  * Demo alur Cek Nama bergaya kamera + kursor (terinspirasi teknik scripted DOM demo tanpa file video):
@@ -17,6 +16,9 @@ import { DAFTAR_ADEGAN, type AdeganDemo } from "./KartuDemoAlur";
  * kamera zoom/pan halus dan kursor SVG. 100% lokal menggunakan contoh fiktif (Nur Hidayah) dan KTP-el dummy;
  * tidak ada permintaan jaringan, tidak ada native <input>, dan otomatis menghormati prefers-reduced-motion.
  */
+
+type AdeganDemo = "cek" | "diagnosis" | "rute" | "berkas";
+const URUTAN_ADEGAN: readonly AdeganDemo[] = ["cek", "diagnosis", "rute", "berkas"];
 
 const DESK_W = 1440;
 const DESK_H = 810;
@@ -115,15 +117,7 @@ function kurangiGerak() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export default function DemoAlurCek({
-  jeda,
-  loncat,
-  onAdegan,
-}: {
-  jeda: boolean;
-  loncat: { adegan: AdeganDemo; versi: number } | null;
-  onAdegan?: (a: AdeganDemo) => void;
-}) {
+export default function DemoAlurCek() {
   const frameRef = useRef<HTMLDivElement>(null);
   const cameraRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ k: 0, w: DESK_W, h: DESK_H });
@@ -131,15 +125,6 @@ export default function DemoAlurCek({
   const [cam, setCam] = useState<Cam>({ x: 0, y: 0, s: 1 });
   const [cursor, setCursor] = useState<CursorState | null>(null);
   const [clicks, setClicks] = useState(0);
-
-  const onAdeganRef = useRef(onAdegan);
-  useEffect(() => {
-    onAdeganRef.current = onAdegan;
-  }, [onAdegan]);
-
-  useEffect(() => {
-    onAdeganRef.current?.(state.adegan);
-  }, [state.adegan]);
 
   useLayoutEffect(() => {
     const el = frameRef.current;
@@ -151,22 +136,8 @@ export default function DemoAlurCek({
     return () => watch.disconnect();
   }, []);
 
-  // Mode statis bila gerak dikurangi atau pengguna menekan tombol Jeda / lompat bab.
-  const mulaiDari = loncat?.adegan ?? "cek";
-  const versiLoncat = loncat?.versi ?? 0;
-
   useEffect(() => {
-    if (!size.k) return;
-    if (kurangiGerak() || jeda) {
-      const id = requestAnimationFrame(() => {
-        setCam({ x: 0, y: 0, s: 1 });
-        setCursor(null);
-        if (versiLoncat > 0 || kurangiGerak()) {
-          setState(keadaanStatis(versiLoncat > 0 ? mulaiDari : "diagnosis"));
-        }
-      });
-      return () => cancelAnimationFrame(id);
-    }
+    if (!size.k || kurangiGerak()) return;
 
     const ctrl = new AbortController();
     const W = size.w;
@@ -245,9 +216,6 @@ export default function DemoAlurCek({
         await sleep(text[i - 1] === " " ? 130 : 58 + ((i * 29) % 42));
       }
     };
-
-    const urutan: AdeganDemo[] = ["cek", "diagnosis", "rute", "berkas"];
-    const indeksAwal = urutan.indexOf(mulaiDari);
 
     async function mainkanCek() {
       setState({ ...AWAL, adegan: "cek" });
@@ -379,28 +347,22 @@ export default function DemoAlurCek({
     }
 
     async function play() {
-      let pertama = true;
       while (!ctrl.signal.aborted) {
-        const start = pertama ? Math.max(0, indeksAwal) : 0;
-        pertama = false;
-        for (let i = start; i < urutan.length; i++) {
-          const adegan = urutan[i]!;
-          if (adegan === "cek") await mainkanCek();
-          else if (adegan === "diagnosis") await mainkanDiagnosis();
-          else if (adegan === "rute") await mainkanRute();
-          else await mainkanBerkas();
-        }
+        await mainkanCek();
+        await mainkanDiagnosis();
+        await mainkanRute();
+        await mainkanBerkas();
       }
     }
 
     play().catch(() => {
-      /* dibatalkan saat unmount atau jeda */
+      /* dibatalkan saat unmount */
     });
     return () => ctrl.abort();
-  }, [size.k, size.w, size.h, jeda, mulaiDari, versiLoncat]);
+  }, [size.k, size.w, size.h]);
 
   const s = state;
-  const indeksStep = DAFTAR_ADEGAN.findIndex((a) => a.id === s.adegan);
+  const indeksStep = URUTAN_ADEGAN.indexOf(s.adegan);
 
   const cellsKk = useMemo(() => (s.akta && s.kk ? align(s.kk, s.akta) : []), [s.akta, s.kk]);
   const kindKk = useMemo(() => (s.akta && s.kk ? classify(s.kk, s.akta) : null), [s.akta, s.kk]);
