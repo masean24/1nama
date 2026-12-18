@@ -232,11 +232,11 @@ export function Hero() {
             <ButtonLink href="/cek" variant="secondary">
               Periksa namaku
             </ButtonLink>
-            {/* Jalan ketiga: belajar dulu. Tautan teks, tidak bersaing dengan dua tombol. */}
+            {/* Jalan ketiga: belajar dulu. Hanya tampil di desktop; di ponsel cukup memakai pil PetunjukGulir di bawah agar tidak dobel. */}
             <a
               href="#cara-kerja"
               onClick={keCerita}
-              className="inline-flex min-h-11 items-center gap-1.5 px-2 text-[16px] font-medium text-text underline decoration-steel underline-offset-4 hover:decoration-text"
+              className="hidden min-h-11 items-center gap-1.5 px-2 text-[16px] font-medium text-text underline decoration-steel underline-offset-4 hover:decoration-text lg:inline-flex"
             >
               Lihat cara kerjanya <span aria-hidden="true">↓</span>
             </a>
@@ -308,15 +308,55 @@ export function Hero() {
           <Bubble tone="ok" chip="Sesuai" text="Ijazah sudah sama dengan Akta" delay={4.4} x={967} y={496} badge={5.6} />
         </div>
 
-        {/* Versi ponsel/tablet: pil acuan dan dua gelembung bertumpuk */}
-        <div className="page-gutter relative mt-10 flex flex-col items-start gap-2.5 lg:hidden" aria-hidden="true">
-          <ComposePill />
-          <p className="flex items-center gap-2 rounded-[12px] border border-line bg-panel py-1 pl-1.5 pr-3 text-[14px] shadow-card">
-            <Chip tone="warn">Beda 1 huruf</Chip> Ijazah: Nur Hidayat
-          </p>
-          <p className="ml-6 flex items-center gap-2 rounded-[12px] border border-line bg-panel py-1 pl-1.5 pr-3 text-[14px] shadow-card">
-            <Chip tone="brand">Beda spasi</Chip> KTP-el: Nurhidayah
-          </p>
+        {/* Versi ponsel/tablet: kartu mini perbandingan & hasil agar alur sebab-akibat langsung terbaca tanpa diagram SVG desktop. */}
+        <div className="page-gutter relative mt-6 lg:hidden" aria-hidden="true">
+          <div className="max-w-[440px] rounded-card border border-line bg-panel/95 p-3.5 shadow-card backdrop-blur-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-muted">
+                <span className="size-2 rounded-full bg-brand-strong" />
+                Acuan · Akta &amp; KK
+              </span>
+              <span className="font-mono text-[13.5px] font-semibold text-text">{TEKS_ACUAN}</span>
+            </div>
+
+            <div className="mt-2.5 ml-1 space-y-2 border-l-2 border-dashed border-steel/60 pl-3">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[13px]">
+                <span className="flex items-center gap-1.5 text-muted">
+                  <span>Ijazah:</span>
+                  <span className="font-mono font-medium text-text">
+                    Nur Hidaya
+                    <span className="rounded-[4px] bg-accent px-1 font-semibold text-on-accent">t</span>
+                  </span>
+                </span>
+                <Chip tone="warn">Beda 1 huruf</Chip>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[13px]">
+                <span className="flex items-center gap-1.5 text-muted">
+                  <span>KTP-el:</span>
+                  <span className="font-mono font-medium text-text">
+                    Nur
+                    <span className="mx-0.5 rounded-[4px] border border-dashed border-warn bg-warn-soft px-1 text-[11px] font-semibold text-warn">
+                      ␣
+                    </span>
+                    hidayah
+                  </span>
+                </span>
+                <Chip tone="brand">Beda spasi</Chip>
+              </div>
+            </div>
+
+            <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-2.5 text-[12.5px]">
+              <span className="inline-flex items-center gap-1.5 font-medium text-ok">
+                <span className="grid size-4 shrink-0 place-items-center rounded-full bg-ok text-bg">
+                  <svg viewBox="0 0 16 16" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                    <path d="m4 8.4 2.6 2.6L12 5.6" />
+                  </svg>
+                </span>
+                Pembetulan tanpa sidang
+              </span>
+              <span className="font-mono font-semibold text-text">Rp 0</span>
+            </div>
+          </div>
         </div>
 
         {/* Kerumunan keluar dari bingkai 1440 px dan selebar layar; section memotongnya di tepi. */}

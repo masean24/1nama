@@ -100,35 +100,21 @@ export function IstilahTanya() {
   return (
     <section id="tanya-jawab" aria-labelledby="h-faq" className="relative scroll-mt-16 py-16 md:scroll-mt-[72px] md:py-24" data-seg>
       <SegLine />
-      <div className="page-gutter page-max grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+      <div className="page-gutter page-max grid gap-y-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8">
+        <div className="lg:col-start-1 lg:row-start-1">
           <h2 id="h-faq" className="text-section" data-reveal>
             Tanya jawab.
           </h2>
-          <p className="mt-4 max-w-[420px] text-[16px] leading-[1.6] text-muted md:text-[17px]" data-reveal>
+          <p className="mt-3 max-w-[420px] text-[15.5px] leading-[1.6] text-muted md:mt-4 md:text-[17px]" data-reveal>
             Yang sering ditanyakan sebelum ke kantor hingga cara kerja Satu Nama. Dasar hukum setiap jawaban ada di halaman Tentang &amp; Sumber.
           </p>
-          <div className="mt-8 max-w-[420px] rounded-card border border-line bg-panel p-5" data-reveal>
-            <p className="text-[13px] font-medium text-muted">Dasar hukum yang dipakai</p>
-            <ul className="mt-3 space-y-2 text-[15px]">
-              {RUJUKAN.map((r) => (
-                <li key={r} className="flex gap-2.5">
-                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
-                  {r}
-                </li>
-              ))}
-            </ul>
-            <Link href="/tentang" className="mt-4 inline-flex min-h-11 items-center font-medium text-accent-text underline-offset-4 hover:underline">
-              Tentang &amp; Sumber <span aria-hidden="true">&nbsp;→</span>
-            </Link>
-          </div>
         </div>
 
-        <div>
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div
             role="tablist"
             aria-label="Kategori pertanyaan"
-            className="mb-5 inline-flex max-w-full flex-wrap gap-1 rounded-full border border-line bg-panel-2 p-1"
+            className="mb-4 grid w-full grid-cols-2 gap-1 rounded-full border border-line bg-panel-2 p-1 sm:mb-5 sm:inline-flex sm:w-auto"
           >
             {TAB_FAQ.map((t) => {
               const aktif = tab === t.id;
@@ -141,7 +127,7 @@ export function IstilahTanya() {
                   aria-selected={aktif}
                   aria-controls="panel-faq"
                   onClick={() => setTab(t.id)}
-                  className={`inline-flex min-h-11 items-center rounded-full px-4 text-[14px] font-medium transition-colors duration-150 ${
+                  className={`inline-flex min-h-11 items-center justify-center rounded-full px-3 text-center text-[13.5px] font-medium transition-colors duration-150 sm:px-4 sm:text-[14px] ${
                     aktif ? "bg-brand-strong text-bg" : "text-muted hover:text-text"
                   }`}
                 >
@@ -159,7 +145,7 @@ export function IstilahTanya() {
           >
             {daftar.map((t) => (
               <details key={`${tab}-${t.tanya}`} className="tanya group">
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-[18px] font-medium [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-3.5 text-[16px] leading-[1.4] font-medium md:min-h-16 md:gap-4 md:py-4 md:text-[18px] [&::-webkit-details-marker]:hidden">
                   {t.tanya}
                   <span
                     aria-hidden="true"
@@ -168,12 +154,12 @@ export function IstilahTanya() {
                     +
                   </span>
                 </summary>
-                <div className="pb-6 pr-12 text-[16px] leading-[1.65] text-muted">
+                <div className="pb-5 pr-2 text-[15px] leading-[1.65] text-muted md:pb-6 md:pr-12 md:text-[16px]">
                   <p>{t.jawab}</p>
                   {t.tautan && (
                     <Link
                       href={t.tautan.href}
-                      className="mt-2 inline-flex min-h-11 items-center text-[15px] font-medium text-accent-text underline-offset-4 hover:underline"
+                      className="mt-2 inline-flex min-h-11 items-center text-[14.5px] font-medium text-accent-text underline-offset-4 hover:underline md:text-[15px]"
                     >
                       {t.tautan.label} <span aria-hidden="true">&nbsp;→</span>
                     </Link>
@@ -182,6 +168,21 @@ export function IstilahTanya() {
               </details>
             ))}
           </div>
+        </div>
+
+        <div className="mt-2 max-w-[420px] rounded-card border border-line bg-panel p-5 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-start" data-reveal>
+          <p className="text-[13px] font-medium text-muted">Dasar hukum yang dipakai</p>
+          <ul className="mt-3 space-y-2 text-[15px]">
+            {RUJUKAN.map((r) => (
+              <li key={r} className="flex gap-2.5">
+                <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+                {r}
+              </li>
+            ))}
+          </ul>
+          <Link href="/tentang" className="mt-4 inline-flex min-h-11 items-center font-medium text-accent-text underline-offset-4 hover:underline">
+            Tentang &amp; Sumber <span aria-hidden="true">&nbsp;→</span>
+          </Link>
         </div>
       </div>
     </section>
