@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Chip } from "@/components/ui/Chip";
 import { PinKantorSvg } from "@/features/peta/ikon-kantor";
 import { align } from "@/lib/rules";
+import { KartuDemoAlur } from "./KartuDemoAlur";
 import { SegLine } from "./SegLine";
 
 /* Visual kecil tiap istilah: potongan dari layar yang sebenarnya, bukan ikon hiasan. */
@@ -197,6 +198,7 @@ export function IstilahTanya() {
             ))}
           </div>
         </div>
+        <KartuDemoAlur />
       </section>
     </>
   );
