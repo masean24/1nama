@@ -62,7 +62,7 @@ Backend Publik Anonim (Node.js + TypeScript + Hono + Zod + Drizzle ORM)
 
 | Lapisan | Teknologi |
 | --- | --- |
-| **Frontend (`web/`)** | Next.js 16 (App Router, `output: standalone`), React 19, TypeScript, Tailwind CSS 4, Zustand, Leaflet + `react-leaflet`, `tesseract.js` + `@tesseract.js-data/ind`, `pdf-lib`, Motion, GSAP, Lenis, PWA (`sw.js`) |
+| **Frontend (`web/`)** | Next.js 16 (App Router, `output: standalone`), React 19, TypeScript, Tailwind CSS 4, Zustand, Leaflet + `react-leaflet`, `tesseract.js` + `@tesseract.js-data/ind`, `pdf-lib`, Motion, Lenis, PWA (`sw.js`) |
 | **Backend (`api/`)** | Node.js 22+, TypeScript, Hono, Zod, Drizzle ORM, PostgreSQL (`pg`) / PGlite, Scalar API Reference |
 | **Data Terbuka & Peta** | OpenStreetMap (ODbL), OSRM, GTFS TransJakarta (CC BY 4.0), BMKG Open Data (`api.bmkg.go.id`), SKB 3 Menteri |
 | **Pengujian** | Vitest (unit & integrasi), Ajv (validasi kontrak OpenAPI 3.1), Playwright (E2E, privasi jaringan, CSP, offline/PWA), `@axe-core/playwright` (WCAG 2.2 AA) |

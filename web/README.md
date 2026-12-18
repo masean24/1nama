@@ -11,7 +11,7 @@ Seluruh analisis nama, pindai OCR dokumen, pembuatan draf surat & paket PDF, jad
 - **State & Validasi:** Zustand (`localStorage`), Zod 4 (`jitless` agar patuh CSP ketat tanpa `eval`)
 - **Peta & Navigasi:** Leaflet + `react-leaflet`, garis jalan pra-hitung OSRM, data transit GTFS TransJakarta + KRL/MRT/LRT
 - **Pemrosesan Lokal di Browser:** `tesseract.js` + `@tesseract.js-data/ind` (OCR Web Worker dari aset lokal `/ocr/`), `pdf-lib` (paket berkas PDF A4), generator kalender RFC 5545 (`.ics`), Service Worker PWA (`public/sw.js`)
-- **Animasi & Aksesibilitas:** Motion, GSAP + Lenis (menghormati `prefers-reduced-motion`), standar **WCAG 2.2 AA**
+- **Animasi & Aksesibilitas:** Motion + Lenis + mesin gulir ringan berbasis `requestAnimationFrame` (menghormati `prefers-reduced-motion`), standar **WCAG 2.2 AA**
 
 ---
 
@@ -19,7 +19,7 @@ Seluruh analisis nama, pindai OCR dokumen, pembuatan draf surat & paket PDF, jad
 
 | Rute | Fungsi |
 | --- | --- |
-| `/` | Beranda interaktif (narasi gulir peta 21 kantor DKI, coba perbandingan nama langsung, alur 4 langkah, tanya jawab & dasar hukum) |
+| `/` | Beranda interaktif (narasi gulir peta 21 kantor DKI, demo alur interaktif dengan pindai OCR, coba perbandingan nama langsung, alur 4 langkah, tanya jawab terpadu & dasar hukum) |
 | `/cek` | Kartu dokumen visual (Akta, KK, KTP-el, Ijazah, BPJS), perbandingan huruf/kata langsung, pencarian 42 kecamatan DKI, dan Pindai OCR lokal |
 | `/cek/diagnosis` | Diagnosis selisih huruf/kata, validasi Permendagri 73/2022, guardrail Akta ≠ KK, penentuan jalur (Dukcapil vs Pengadilan Negeri), skor keselarasan |
 | `/cek/rute` | Urutan kantor di peta, estimasi jarak & waktu tempuh, perbandingan Rute Hemat MPP, transit terdekat, lokasi GPS lokal, status buka WIB, cuaca BMKG, Kartu Hak Warga, kalkulator tenggat sadar hari libur nasional, dan ekspor `.ics` |

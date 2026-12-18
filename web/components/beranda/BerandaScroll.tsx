@@ -1,189 +1,166 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const EASE = "power3.out";
+const clamp01 = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x);
+const EASE_REVEAL = "cubic-bezier(0.22, 1, 0.36, 1)";
+const EASE_DOT = "cubic-bezier(0.34, 1.56, 0.64, 1)";
 
 /*
- * Semua gerak gulir Beranda di satu tempat, dibaca dari atribut data-* di seksi:
- *   data-seg / data-seg-line / data-seg-fill  benang penghubung antarseksi + simpul
- *   data-reveal / data-stagger                judul dan isi masuk bergiliran
- *   (hero dan bab cerita digerakkan Cerita.tsx, bukan di sini)
- *   data-meja / data-meja-row / data-cell     Meja Huruf: baris masuk, huruf beda menyala
- *   data-band-bg / data-hitung / data-paper / data-stamp     pita tarif
- *   data-parallax / data-float / data-footer-word            kedalaman
- * Keadaan awal tersembunyi hanya dipasang di sini (JS aktif, gerak tidak dikurangi),
- * jadi tanpa JavaScript halaman tetap lengkap.
+ * Gerak gulir ringan Beranda tanpa GSAP/ScrollTrigger:
+ *   data-seg / data-seg-line / data-seg-fill  benang penghubung antarseksi + simpul menyala
+ *   data-reveal / data-stagger                judul dan isi masuk bergiliran saat terlihat
+ * Keadaan awal tersembunyi hanya dipasang di klien bila gerak tidak dikurangi,
+ * jadi tanpa JavaScript halaman tetap lengkap dan ramah aksesibilitas.
  */
 export function BerandaScroll({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
 
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set("[data-seg-fill]", { scale: 1 });
-      });
+    const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lepas: (() => void) | null = null;
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const q = gsap.utils.selector(root);
+    const pasang = () => {
+      lepas?.();
+      lepas = null;
 
-        // Hero tidak lagi punya paralaks sendiri: ia bab pertama timeline Cerita.tsx yang menempel.
+      const fills = [...el.querySelectorAll<HTMLElement>("[data-seg-fill]")];
+      const lines = [...el.querySelectorAll<HTMLElement>("[data-seg-line]")];
 
-        // Benang: tiap ruas tergambar mengikuti gulir; simpul menyala saat judul seksi tiba.
-        q("[data-seg]").forEach((sec) => {
-          const line = sec.querySelector("[data-seg-line]");
-          const fill = sec.querySelector("[data-seg-fill]");
+      if (mqReduce.matches) {
+        for (const f of fills) f.style.transform = "scale(1)";
+        for (const l of lines) l.style.transform = "scaleY(1)";
+        return;
+      }
+
+      const secs = [...el.querySelectorAll<HTMLElement>("[data-seg]")].map((sec) => ({
+        sec,
+        line: sec.querySelector<HTMLElement>("[data-seg-line]"),
+        fill: sec.querySelector<HTMLElement>("[data-seg-fill]"),
+        dotOn: false,
+      }));
+
+      for (const { line, fill } of secs) {
+        if (line) {
+          line.style.transformOrigin = "top center";
+          line.style.transform = "scaleY(0)";
+        }
+        if (fill) {
+          fill.style.transition = `transform 0.5s ${EASE_DOT}`;
+          fill.style.transform = "scale(0)";
+        }
+      }
+
+      const revealed = new WeakSet<Element>();
+      const prepared: HTMLElement[] = [];
+
+      const siapkan = (nodes: HTMLElement[], y: number) => {
+        for (const n of nodes) {
+          n.style.opacity = "0";
+          n.style.transform = `translate3d(0, ${y}px, 0)`;
+          prepared.push(n);
+        }
+      };
+
+      const buka = (nodes: HTMLElement[], staggerMs: number) => {
+        nodes.forEach((n, i) => {
+          n.style.transition = `opacity 0.9s ${EASE_REVEAL} ${i * staggerMs}ms, transform 0.9s ${EASE_REVEAL} ${i * staggerMs}ms`;
+          n.style.opacity = "1";
+          n.style.transform = "translate3d(0, 0, 0)";
+        });
+      };
+
+      const revealMap = new Map<Element, { nodes: HTMLElement[]; stagger: number }>();
+      for (const { sec } of secs) {
+        const rev = [...sec.querySelectorAll<HTMLElement>("[data-reveal]")];
+        if (rev.length) {
+          siapkan(rev, 44);
+          revealMap.set(sec, { nodes: rev, stagger: 100 });
+        }
+        for (const list of sec.querySelectorAll<HTMLElement>("[data-stagger]")) {
+          const kids = [...list.children].filter((c): c is HTMLElement => c instanceof HTMLElement);
+          if (kids.length) {
+            siapkan(kids, 64);
+            revealMap.set(list, { nodes: kids, stagger: 120 });
+          }
+        }
+      }
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting || revealed.has(entry.target)) continue;
+            revealed.add(entry.target);
+            const item = revealMap.get(entry.target);
+            if (item) buka(item.nodes, item.stagger);
+            io.unobserve(entry.target);
+          }
+        },
+        { rootMargin: "0px 0px -18% 0px" },
+      );
+      for (const target of revealMap.keys()) io.observe(target);
+
+      let rafId = 0;
+      const ukurBenang = () => {
+        rafId = 0;
+        const batas = window.innerHeight * 0.75;
+        for (const item of secs) {
+          const r = item.sec.getBoundingClientRect();
+          if (item.line) {
+            const t = clamp01((batas - r.top) / Math.max(1, r.height));
+            item.line.style.transform = `scaleY(${t.toFixed(4)})`;
+          }
+          if (item.fill) {
+            const on = r.top + 60 <= batas;
+            if (on !== item.dotOn) {
+              item.dotOn = on;
+              item.fill.style.transform = on ? "scale(1)" : "scale(0)";
+            }
+          }
+        }
+      };
+
+      const onScroll = () => {
+        if (!rafId) rafId = requestAnimationFrame(ukurBenang);
+      };
+
+      ukurBenang();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+
+      lepas = () => {
+        cancelAnimationFrame(rafId);
+        io.disconnect();
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+        for (const n of prepared) {
+          n.style.opacity = "";
+          n.style.transform = "";
+          n.style.transition = "";
+        }
+        for (const { line, fill } of secs) {
           if (line) {
-            gsap.fromTo(
-              line,
-              { scaleY: 0 },
-              { scaleY: 1, ease: "none", scrollTrigger: { trigger: sec, start: "top 75%", end: "bottom 75%", scrub: 0.4 } },
-            );
+            line.style.transform = "";
+            line.style.transformOrigin = "";
           }
           if (fill) {
-            gsap.to(fill, {
-              scale: 1,
-              duration: 0.5,
-              ease: "back.out(3)",
-              scrollTrigger: { trigger: sec, start: "top+=60 75%", toggleActions: "play none none reverse" },
-            });
-          }
-
-          const reveals = sec.querySelectorAll("[data-reveal]");
-          if (reveals.length) {
-            gsap.from(reveals, {
-              y: 48,
-              opacity: 0,
-              duration: 1,
-              ease: EASE,
-              stagger: 0.1,
-              scrollTrigger: { trigger: sec, start: "top 78%", once: true },
-            });
-          }
-          sec.querySelectorAll("[data-stagger]").forEach((list) => {
-            gsap.from(list.children, {
-              y: 70,
-              opacity: 0,
-              duration: 1,
-              ease: EASE,
-              stagger: 0.12,
-              scrollTrigger: { trigger: list, start: "top 85%", once: true },
-            });
-          });
-        });
-
-        // Garis jalan Empat Langkah: tergambar mengikuti gulir dari awal sampai akhir daftar langkah.
-        // Garis memakai pathLength="1" karena vector-effect non-scaling-stroke membuat panjang terukur tidak cocok dengan dash.
-        q("[data-garis-gulir]").forEach((path) => {
-          gsap.fromTo(
-            path,
-            { strokeDasharray: 1, strokeDashoffset: 1 },
-            {
-              strokeDashoffset: 0,
-              ease: "none",
-              scrollTrigger: { trigger: path.closest("ol")?.parentElement ?? path, start: "top 70%", end: "bottom 60%", scrub: 0.4 },
-            },
-          );
-        });
-
-        // Tumpukan dokumen melayang berlawanan arah gulir.
-        q("[data-float]").forEach((el) => {
-          gsap.fromTo(
-            el,
-            { y: 50, rotate: -2 },
-            { y: -50, rotate: 2, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
-          );
-        });
-
-        // Meja Huruf: baris bergeser masuk, lalu huruf yang beda menyala satu per satu.
-        const meja = q("[data-meja]")[0];
-        if (meja) {
-          const tl = gsap.timeline({ scrollTrigger: { trigger: meja, start: "top 75%", once: true } });
-          tl.from(meja, { y: 40, opacity: 0, duration: 0.8, ease: EASE })
-            .from(meja.querySelectorAll("[data-meja-row] [data-cells] > *"), {
-              x: 18,
-              opacity: 0,
-              duration: 0.4,
-              ease: EASE,
-              stagger: { each: 0.018 },
-            }, "-=0.4")
-            .from(meja.querySelectorAll('[data-cell="sub"], [data-cell="gap"], [data-cell="ins"]'), {
-              scale: 0.3,
-              rotate: -12,
-              duration: 0.6,
-              ease: "back.out(2.6)",
-              stagger: 0.35,
-            });
-        }
-
-        // Pita tarif: latar melebar dari kartu menjadi penuh.
-        const band = q("[data-band]")[0];
-        if (band) {
-          gsap.fromTo(
-            q("[data-band-bg]"),
-            { clipPath: "inset(0% 5% 0% 5% round 40px)" },
-            {
-              clipPath: "inset(0% 0% 0% 0% round 0px)",
-              ease: "none",
-              scrollTrigger: { trigger: band, start: "top bottom", end: "top 30%", scrub: true },
-            },
-          );
-          // Penghitung tarif: Rp 150.000 turun ke Rp 0 (kelipatan 1.000). Tanpa JS teksnya sudah "0".
-          const hitung = q("[data-hitung]")[0];
-          if (hitung) {
-            const rupiah = new Intl.NumberFormat("id-ID");
-            const nilai = { v: 150000 };
-            const tulis = () => {
-              hitung.textContent = rupiah.format(Math.round(nilai.v / 1000) * 1000);
-            };
-            tulis();
-            gsap.to(nilai, {
-              v: 0,
-              duration: 2,
-              ease: "power3.inOut",
-              onUpdate: tulis,
-              scrollTrigger: { trigger: band, start: "top 60%", once: true },
-            });
-          }
-          const receipt = q("[data-receipt]")[0];
-          if (receipt) {
-            const tl = gsap.timeline({ scrollTrigger: { trigger: receipt, start: "top 70%", once: true } });
-            tl.from(receipt.querySelector("[data-paper]"), { yPercent: -100, duration: 1.4, ease: "power2.inOut" })
-              .from(receipt.querySelectorAll("[data-paper-row]"), { opacity: 0, x: -10, stagger: 0.12, duration: 0.3 }, "-=0.7")
-              .from(receipt.querySelector("[data-stamp]"), { scale: 2.4, rotate: -30, opacity: 0, duration: 0.5, ease: "back.out(1.8)" }, "+=0.1");
+            fill.style.transition = "";
+            fill.style.transform = "";
           }
         }
+      };
+    };
 
-        // Foto kartu bergeser pelan di dalam bingkainya.
-        q("[data-parallax]").forEach((img) => {
-          gsap.fromTo(
-            img,
-            { yPercent: -6 },
-            { yPercent: 6, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } },
-          );
-        });
-
-        const word = q("[data-footer-word]")[0];
-        if (word) {
-          gsap.from(word, { yPercent: 50, opacity: 0, ease: "none", scrollTrigger: { trigger: word, start: "top bottom", end: "bottom bottom", scrub: true } });
-        }
-      });
-
-      // Ukur ulang setelah gambar dan font selesai dimuat.
-      const refresh = () => ScrollTrigger.refresh();
-      window.addEventListener("load", refresh);
-      void document.fonts?.ready.then(refresh);
-      return () => window.removeEventListener("load", refresh);
-    },
-    { scope: root },
-  );
+    pasang();
+    mqReduce.addEventListener("change", pasang);
+    return () => {
+      mqReduce.removeEventListener("change", pasang);
+      lepas?.();
+    };
+  }, []);
 
   return <div ref={root}>{children}</div>;
 }

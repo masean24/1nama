@@ -1,11 +1,8 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import Link from "next/link";
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { BarisHuruf, labelSelisih } from "@/components/nama/BarisHuruf";
 import { Chip } from "@/components/ui/Chip";
 import { PinKantorSvg } from "@/features/peta/ikon-kantor";
@@ -14,8 +11,6 @@ import { align, tidy } from "@/lib/rules";
 import { Hero } from "./Hero";
 import { HENTI_CONTOH, JARAK_CONTOH_M, LABEL_KOTA, LEBAR, PIN_SEMUA, RUTE_CONTOH, SRC_JALAN, TINGGI, kamera } from "./peta-selam";
 import { useAsetTunda } from "./useAsetTunda";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const ACUAN = tidy("Nur Hidayah");
 const BARIS = [
@@ -42,29 +37,42 @@ const BAB = [
 
 const BIAYA = ["Pembetulan Akta Kelahiran", "Pembetulan Kartu Keluarga", "Cetak ulang KTP-el"];
 
+const clamp01 = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x);
+const seg = (p: number, start: number, dur: number) => clamp01((p - start) / dur);
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const power1InOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const power2InOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const backOut2 = (t: number) => {
+  const s = 2;
+  const u = t - 1;
+  return 1 + (s + 1) * u * u * u + s * u * u;
+};
+
+type Rgb = [number, number, number];
+function parseRgb(str: string): Rgb | null {
+  const m = str.match(/rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i);
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+}
+function mixRgb(a: Rgb, b: Rgb, t: number) {
+  return `rgb(${Math.round(lerp(a[0], b[0], t))}, ${Math.round(lerp(a[1], b[1], t))}, ${Math.round(lerp(a[2], b[2], t))})`;
+}
+
 /*
- * Cerita Beranda (plan/10 §4.1), mengikuti tata gerak hero Lokavest yang diukur 15 Des 2026: satu panggung menempel
- * (sticky) di trek yang tinggi, berisi beberapa bab yang digerakkan satu timeline gulir:
- *   hero Figma → peta jalan Jakarta penuh layar, 21 kantor muncul per kota → dokumen Nur Hidayah → huruf beda menyala
+ * Cerita Beranda: satu panggung menempel (sticky) di trek yang tinggi, berisi 5 bab yang digerakkan
+ * satu timeline gulir ringan (tanpa GSAP):
+ *   hero → peta jalan Jakarta penuh layar, 21 kantor muncul per kota → dokumen Nur Hidayah → huruf beda menyala
  *   → kamera mendekat ke rute dua kantor di Jakarta Timur → bab biaya: foto, "Rp 0", hitung turun, rincian biaya resmi.
- * Judul berganti di tempat (memudar, tanpa geser). Hanya transform, opacity, dan viewBox SVG yang dianimasikan.
- *
- * Gerak hanya dipasang oleh JavaScript bila gerak tidak dikurangi (kelas cerita-aktif). Tanpa itu, isi tampil berurutan
- * sebagai keadaan akhir tiap bab. Isi di layar pertama (hero) tidak pernah disembunyikan sebelum digulir.
+ * Hanya transform, opacity, warna sel, dan viewBox SVG yang dianimasikan. Gerak hanya dipasang bila
+ * prefers-reduced-motion tidak aktif (kelas cerita-aktif).
  */
 export function Cerita() {
   const root = useRef<HTMLElement>(null);
   const idPeta = useId().replace(/:/g, "");
-  // Kamera bergantung pada rasio panggung; diukur di klien. Nilai awal dipakai untuk HTML server dan mode statis.
   const [kam, setKam] = useState(() => kamera(16 / 10, false));
   const [ponsel, setPonsel] = useState(false);
-  // Peta jalan dan foto bab biaya baru tampil setelah digulir, tetapi semua lapis panggung bertumpuk di layar sehingga
-  // keduanya termuat (dan peta di-raster, ±1 s di CPU ponsel) sejak awal. Ditunda sampai ada niat menggulir.
   const asetSiap = useAsetTunda();
 
   useLayoutEffect(() => {
-    // Panggung aktif selalu selebar dan setinggi layar (100svh), jadi rasionya diambil dari jendela. Ukuran elemen
-    // tidak bisa dipakai: saat efek ini jalan kelas cerita-aktif belum terpasang dan panggung masih kolom statis yang tinggi.
     const ukur = () => {
       const p = window.matchMedia("(max-width: 767px)").matches;
       setPonsel(p);
@@ -75,164 +83,331 @@ export function Cerita() {
     return () => window.removeEventListener("resize", ukur);
   }, []);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const el = root.current!;
-        const q = gsap.utils.selector(el);
-        const beda = q('[data-cerita-kartu] [data-cell="sub"], [data-cerita-kartu] [data-cell="gap"], [data-cerita-kartu] [data-cell="ins"]');
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
 
-        // Baca gaya terhitung sebelum menulis kelas/gaya ke DOM agar tidak memicu forced reflow.
-        const gaya = (e: Element | undefined) => (e ? { bg: getComputedStyle(e).backgroundColor, fg: getComputedStyle(e).color } : null);
-        const biasa = gaya(q('[data-cerita-kartu] [data-cell="same"]')[0]);
-        const menyala = gaya(beda[0]);
+    const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lepas: (() => void) | null = null;
 
-        el.classList.add("cerita-aktif");
+    const pasang = () => {
+      lepas?.();
+      lepas = null;
+      if (mqReduce.matches) return;
 
-        const hero = q("[data-bab-hero]")[0]!;
-        const peta = q("[data-cerita-peta]")[0]!;
-        const svg = q("[data-cerita-svg]")[0]!;
-        const panel = q("[data-cerita-panel]")[0]!;
-        const judul = q("[data-bab]");
-        const kartu = q("[data-cerita-kartu]")[0]!;
-        const pinKota = (k: string) => q(`[data-pin-kota="${k}"]`);
-        const pinSemua = q("[data-pin-kota]");
-        const label = q("[data-label-kota]");
-        const garis = q("[data-cerita-rute]")[0];
-        const pinContoh = q("[data-pin-contoh]");
-        const catatan = q("[data-cerita-catatan]");
-        const jalur = q("[data-cerita-jalur]");
-        const biaya = q("[data-cerita-biaya]")[0]!;
-        const foto = q("[data-cerita-foto]")[0]!;
-        const hitung = q("[data-cerita-hitung]")[0]!;
-        const baris = q("[data-cerita-baris]");
-        const cap = q("[data-cerita-cap]")[0];
+      const trek = el.querySelector<HTMLElement>("[data-cerita-trek]");
+      const hero = el.querySelector<HTMLElement>("[data-bab-hero]");
+      const peta = el.querySelector<HTMLElement>("[data-cerita-peta]");
+      const svg = el.querySelector<SVGSVGElement>("[data-cerita-svg]");
+      const panel = el.querySelector<HTMLElement>("[data-cerita-panel]");
+      const kartu = el.querySelector<HTMLElement>("[data-cerita-kartu]");
+      const biaya = el.querySelector<HTMLElement>("[data-cerita-biaya]");
+      const foto = el.querySelector<HTMLElement>("[data-cerita-foto]");
+      const hitung = el.querySelector<HTMLElement>("[data-cerita-hitung]");
+      if (!trek || !hero || !peta || !svg || !panel || !kartu || !biaya || !foto || !hitung) return;
 
-        const rupiah = new Intl.NumberFormat("id-ID");
-        const nilai = { v: 150000 };
-        const tulis = () => {
-          hitung.textContent = rupiah.format(Math.round(nilai.v / 1000) * 1000);
-        };
+      const judul = [...el.querySelectorAll<HTMLElement>("[data-bab]")];
+      const beda = [...el.querySelectorAll<HTMLElement>('[data-cerita-kartu] [data-cell="sub"], [data-cerita-kartu] [data-cell="gap"], [data-cerita-kartu] [data-cell="ins"]')];
+      const sameEl = el.querySelector<HTMLElement>('[data-cerita-kartu] [data-cell="same"]');
+      const pinPerKota = LABEL_KOTA.map((k, i) => ({
+        start: 0.14 + i * 0.026,
+        pins: [...el.querySelectorAll<SVGGElement>(`[data-pin-kota="${k.kota}"]`)],
+      }));
+      const pinSemua = pinPerKota.flatMap((g) => g.pins);
+      const label = [...el.querySelectorAll<SVGTextElement>("[data-label-kota]")];
+      const garis = el.querySelector<SVGPathElement>("[data-cerita-rute]");
+      const pinContoh = [...el.querySelectorAll<SVGGElement>("[data-pin-contoh]")];
+      const catatan = [...el.querySelectorAll<HTMLElement>("[data-cerita-catatan]")];
+      const jalur = [...el.querySelectorAll<HTMLElement>("[data-cerita-jalur]")];
+      const baris = [...el.querySelectorAll<HTMLElement>("[data-cerita-baris]")];
+      const cap = el.querySelector<HTMLElement>("[data-cerita-cap]");
+      const lewati = el.querySelector<HTMLElement>(".cerita-lewati");
 
-        gsap.set([peta, panel, kartu, biaya, ...catatan, ...jalur, ...label], { opacity: 0 });
-        gsap.set(judul.slice(1), { opacity: 0 });
-        gsap.set(svg, { attr: { viewBox: kam.jakarta } });
-        gsap.set(pinSemua, { opacity: 0, scale: 0.6, transformOrigin: "50% 100%" });
-        gsap.set(pinContoh, { opacity: 0, scale: 0.6, transformOrigin: "50% 100%" });
-        gsap.set(kartu, { yPercent: 12, scale: 0.94 });
-        gsap.set(foto, { scale: 1.08 });
-        gsap.set(baris, { opacity: 0, x: -12 });
-        if (cap) gsap.set(cap, { opacity: 0, scale: 1.6, rotate: -18 });
-        if (garis) gsap.set(garis, { strokeDasharray: 1, strokeDashoffset: 1 });
-        if (biasa) gsap.set(beda, { backgroundColor: biasa.bg, color: biasa.fg });
-        tulis();
+      let biasaBg: Rgb | null = null;
+      let biasaFg: Rgb | null = null;
+      let nyalaBg: Rgb | null = null;
+      let nyalaFg: Rgb | null = null;
+      const bacaWarnaSel = () => {
+        for (const b of beda) {
+          b.style.backgroundColor = "";
+          b.style.color = "";
+        }
+        if (sameEl) {
+          const cs = getComputedStyle(sameEl);
+          biasaBg = parseRgb(cs.backgroundColor);
+          biasaFg = parseRgb(cs.color);
+        }
+        if (beda[0]) {
+          const cs = getComputedStyle(beda[0]);
+          nyalaBg = parseRgb(cs.backgroundColor);
+          nyalaFg = parseRgb(cs.color);
+        }
+      };
+      // Baca gaya terhitung sebelum menulis kelas/gaya ke DOM agar tidak memicu forced reflow.
+      bacaWarnaSel();
 
-        // Animasi CSS kerumunan hero (peep-bob, caret) membuat gaya halaman kotor di setiap frame, sehingga handler
-        // gulir ScrollTrigger memaksa layout ulang (terukur ±4,3 s per sapuan pada CPU 4×). Setelah hero pudar,
-        // animasi itu dijeda lewat kelas; saat pembaca kembali ke atas, animasi jalan lagi.
-        let heroDijeda = false;
-        const jedaHero = (progress: number) => {
-          const jeda = progress > 0.12;
-          if (jeda === heroDijeda) return;
+      el.classList.add("cerita-aktif");
+
+      const vbA = kam.jakarta.split(" ").map(Number) as [number, number, number, number];
+      const vbB = kam.timur.split(" ").map(Number) as [number, number, number, number];
+      const rupiah = new Intl.NumberFormat("id-ID");
+
+      for (const pin of [...pinSemua, ...pinContoh]) {
+        pin.style.transformBox = "fill-box";
+        pin.style.transformOrigin = "50% 100%";
+      }
+      if (garis) garis.style.strokeDasharray = "1";
+
+      let heroDijeda = false;
+      let lewatiFokus = false;
+      let teksRupiahTerakhir = "";
+      let vbTerakhir = "";
+
+      const render = (p: number) => {
+        const jeda = p > 0.12;
+        if (jeda !== heroDijeda) {
           heroDijeda = jeda;
           el.classList.toggle("cerita-jeda-hero", jeda);
-        };
-
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: q("[data-cerita-trek]")[0],
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 0.5,
-            onUpdate: (self) => jedaHero(self.progress),
-            onRefresh: (self) => jedaHero(self.progress),
-          },
-        });
-        // Judul lama habis dulu, baru judul baru muncul: dua judul tidak pernah tampak setengah bertumpuk.
-        const ganti = (dari: number, ke: number, pada: number) =>
-          tl.to(judul[dari]!, { opacity: 0, duration: 0.012 }, pada).to(judul[ke]!, { opacity: 1, duration: 0.012 }, pada + 0.016);
-
-        // "Lewati cerita" tidak menutupi hero; muncul setelah hero lewat. Hanya opacity, jadi tetap bisa difokus keyboard.
-        const lewati = q(".cerita-lewati")[0];
-        if (lewati) {
-          gsap.set(lewati, { opacity: 0 });
-          tl.to(lewati, { opacity: 1, duration: 0.02 }, 0.1).to(lewati, { opacity: 0, duration: 0.02 }, 0.73);
-          lewati.addEventListener("focus", () => gsap.set(lewati, { opacity: 1 }));
         }
 
-        // Bab 0 → 1: hero mundur, peta Jakarta muncul di belakangnya. Tanpa scale: hero memuat glow blur 620 px,
-        // dan skala yang berubah tiap frame memaksa area blur itu digambar ulang tiap frame. Geser + opacity cukup.
-        tl.to(hero, { opacity: 0, yPercent: -6, duration: 0.08 }, 0.05)
-          .to(peta, { opacity: 1, duration: 0.06 }, 0.07)
-          .to(panel, { opacity: 1, duration: 0.03 }, 0.11);
-        // 21 kantor muncul per kota, bersama label kotanya.
-        LABEL_KOTA.forEach((k, i) => {
-          const t = 0.14 + i * 0.026;
-          tl.to(pinKota(k.kota), { opacity: 1, scale: 1, duration: 0.02, stagger: 0.004 }, t).to(label[i]!, { opacity: 1, duration: 0.015 }, t + 0.008);
-        });
-        // Bab 2: dokumen Nur Hidayah naik di atas peta yang meredup.
-        tl.to(peta, { opacity: 0.22, duration: 0.04 }, 0.28).to(kartu, { opacity: 1, yPercent: 0, scale: 1, duration: 0.05 }, 0.29);
-        ganti(0, 1, 0.29);
-        if (!ponsel) tl.to(kartu, { scale: 1.06, duration: 0.07 }, 0.34);
-        // Bab 3: huruf yang beda menyala satu per satu, lalu catatan dan jalurnya.
-        tl.to(beda, { backgroundColor: menyala?.bg, color: menyala?.fg, duration: 0.02, stagger: 0.018 }, 0.41).to(catatan, { opacity: 1, duration: 0.02, stagger: 0.01 }, 0.43);
-        ganti(1, 2, 0.42);
-        tl.to(jalur, { opacity: 1, duration: 0.02 }, 0.44)
-          // Bab 4: kartu pergi, peta kembali, kamera mendekat ke Jakarta Timur, rute tergambar.
-          .to(kartu, { opacity: 0, yPercent: -8, scale: 0.96, duration: 0.04 }, 0.51)
-          .to(peta, { opacity: 1, duration: 0.04 }, 0.52)
-          .to(label, { opacity: 0, duration: 0.03 }, 0.53)
-          // Pin 21 kantor diukur untuk tampilan seluruh kota; saat kamera mendekat mereka ikut membesar, jadi dihilangkan.
-          .to(pinSemua, { opacity: 0, duration: 0.03 }, 0.53)
-          .to(svg, { attr: { viewBox: kam.timur }, duration: 0.1, ease: "power1.inOut" }, 0.54);
-        ganti(2, 3, 0.56);
-        if (garis) tl.to(garis, { strokeDashoffset: 0, duration: 0.07 }, 0.63);
-        tl.to(pinContoh, { opacity: 1, scale: 1, duration: 0.025, stagger: 0.03 }, 0.64)
-          // Bab 5: biaya resmi. Foto halte Walikota Jakarta Timur, hitung turun ke Rp 0, rincian biaya.
-          // Panel judul habis dulu, baru bab biaya masuk: dua judul tidak bertumpuk.
-          .to(panel, { opacity: 0, duration: 0.02 }, 0.74)
-          .to(biaya, { opacity: 1, duration: 0.04 }, 0.765)
-          .to(foto, { scale: 1, duration: 0.12 }, 0.75)
-          .to(nilai, { v: 0, duration: 0.1, ease: "power2.inOut", onUpdate: tulis }, 0.81)
-          .to(baris, { opacity: 1, x: 0, duration: 0.025, stagger: 0.02 }, 0.82);
-        if (cap) tl.to(cap, { opacity: 1, scale: 1, rotate: -8, duration: 0.03, ease: "back.out(2)" }, 0.9);
-        tl.to({}, { duration: 0.07 }, 0.93);
+        // Hero (0.05 → 0.13)
+        const tHero = seg(p, 0.05, 0.08);
+        const opHero = 1 - tHero;
+        hero.style.opacity = String(opHero);
+        hero.style.transform = tHero > 0 ? `translate3d(0, ${(-6 * tHero).toFixed(3)}%, 0)` : "";
+        hero.style.pointerEvents = opHero > 0.1 ? "" : "none";
 
-        // Pengguna keyboard: tautan di bab biaya bisa difokus sebelum babnya terlihat. Saat menerima fokus,
-        // gulir ke akhir trek agar yang difokus selalu tampak (WCAG 2.4.7, 2.4.11).
-        const keBiaya = () => {
-          const st = tl.scrollTrigger;
-          if (st) window.scrollTo({ top: st.start + (st.end - st.start) * 0.96, behavior: "instant" });
-        };
-        biaya.addEventListener("focusin", keBiaya);
-        const lepas = () => biaya.removeEventListener("focusin", keBiaya);
+        // Lewati cerita (0.10 → 0.12 masuk, 0.73 → 0.75 keluar)
+        if (lewati) {
+          const opLewati = lewatiFokus ? 1 : seg(p, 0.1, 0.02) * (1 - seg(p, 0.73, 0.02));
+          lewati.style.opacity = String(opLewati);
+          lewati.style.pointerEvents = opLewati > 0.1 ? "" : "none";
+        }
 
-        // Semua lapis panggung ditumpuk selayar penuh dan yang belum tampil hanya ber-opacity 0, sehingga tetap
-        // menangkap klik: bab biaya (z-index 40) menutupi tombol "Coba contoh" dan "Periksa namaku" di hero, dan hero
-        // yang sudah pudar menangkap klik di bab peta. Lapis yang berisi tautan hanya menerima klik saat tampak.
-        // pointer-events tidak memengaruhi fokus keyboard, jadi alur fokus ke bab biaya (keBiaya) tetap jalan.
-        const lapisKlik = [hero, biaya, lewati].filter((e): e is HTMLElement => e instanceof HTMLElement);
-        const sinkronKlik = () => {
-          for (const l of lapisKlik) {
-            const tampak = Number(gsap.getProperty(l, "opacity")) > 0.1;
-            l.style.pointerEvents = tampak ? "" : "none";
+        // Peta (0.07→0.13: 0→1, 0.28→0.32: 1→0.22, 0.52→0.56: 0.22→1)
+        let opPeta = seg(p, 0.07, 0.06);
+        if (p > 0.28) opPeta = lerp(1, 0.22, seg(p, 0.28, 0.04));
+        if (p > 0.52) opPeta = lerp(0.22, 1, seg(p, 0.52, 0.04));
+        peta.style.opacity = String(opPeta);
+
+        // Panel judul (0.11→0.14 masuk, 0.74→0.76 keluar)
+        const opPanel = seg(p, 0.11, 0.03) * (1 - seg(p, 0.74, 0.02));
+        panel.style.opacity = String(opPanel);
+
+        // Judul 4 bab berganti tanpa saling bertumpuk
+        const opJudul = [
+          1 - seg(p, 0.29, 0.012),
+          seg(p, 0.306, 0.012) * (1 - seg(p, 0.42, 0.012)),
+          seg(p, 0.436, 0.012) * (1 - seg(p, 0.56, 0.012)),
+          seg(p, 0.576, 0.012),
+        ];
+        for (let i = 0; i < judul.length; i++) {
+          judul[i]!.style.opacity = String(opJudul[i] ?? 0);
+        }
+
+        // 21 pin per kota & label kota (hilang bersama di 0.53→0.56)
+        const pudarPin = 1 - seg(p, 0.53, 0.03);
+        for (let i = 0; i < pinPerKota.length; i++) {
+          const { start, pins } = pinPerKota[i]!;
+          for (let j = 0; j < pins.length; j++) {
+            const tIn = seg(p, start + j * 0.004, 0.02);
+            const pin = pins[j]!;
+            pin.style.opacity = String(tIn * pudarPin);
+            pin.style.transform = `scale(${lerp(0.6, 1, tIn).toFixed(4)})`;
           }
-        };
-        tl.eventCallback("onUpdate", sinkronKlik);
-        sinkronKlik();
+          const lbl = label[i];
+          if (lbl) lbl.style.opacity = String(seg(p, start + 0.008, 0.015) * pudarPin);
+        }
 
-        return () => {
-          lepas();
-          tl.eventCallback("onUpdate", null);
-          for (const l of lapisKlik) l.style.pointerEvents = "";
-          el.classList.remove("cerita-aktif", "cerita-jeda-hero");
-        };
+        // Kartu Nur Hidayah (0.29→0.34 masuk, 0.34→0.41 zoom desktop, 0.51→0.55 keluar)
+        const tKartuIn = seg(p, 0.29, 0.05);
+        const tKartuZoom = ponsel ? 0 : seg(p, 0.34, 0.07);
+        const tKartuOut = seg(p, 0.51, 0.04);
+        const opKartu = tKartuIn * (1 - tKartuOut);
+        const yKartu = p <= 0.51 ? lerp(12, 0, tKartuIn) : lerp(0, -8, tKartuOut);
+        const sMasuk = lerp(0.94, 1, tKartuIn) + (ponsel ? 0 : 0.06 * tKartuZoom);
+        const sKartu = p <= 0.51 ? sMasuk : lerp(ponsel ? 1 : 1.06, 0.96, tKartuOut);
+        kartu.style.opacity = String(opKartu);
+        kartu.style.transform = `translate3d(0, ${yKartu.toFixed(3)}%, 0) scale(${sKartu.toFixed(4)})`;
+
+        // Huruf beda menyala satu per satu (0.41, stagger 0.018, dur 0.02)
+        if (biasaBg && biasaFg && nyalaBg && nyalaFg) {
+          for (let i = 0; i < beda.length; i++) {
+            const tBeda = seg(p, 0.41 + i * 0.018, 0.02);
+            const cell = beda[i]!;
+            cell.style.backgroundColor = mixRgb(biasaBg, nyalaBg, tBeda);
+            cell.style.color = mixRgb(biasaFg, nyalaFg, tBeda);
+          }
+        }
+        for (let i = 0; i < catatan.length; i++) {
+          catatan[i]!.style.opacity = String(seg(p, 0.43 + i * 0.01, 0.02));
+        }
+        const opJalur = seg(p, 0.44, 0.02);
+        for (const jEl of jalur) jEl.style.opacity = String(opJalur);
+
+        // Kamera peta zoom ke Jakarta Timur (0.54 → 0.64, power1.inOut)
+        const tVb = power1InOut(seg(p, 0.54, 0.1));
+        const vbNow =
+          tVb <= 0
+            ? kam.jakarta
+            : tVb >= 1
+              ? kam.timur
+              : `${lerp(vbA[0], vbB[0], tVb).toFixed(2)} ${lerp(vbA[1], vbB[1], tVb).toFixed(2)} ${lerp(vbA[2], vbB[2], tVb).toFixed(2)} ${lerp(vbA[3], vbB[3], tVb).toFixed(2)}`;
+        if (vbNow !== vbTerakhir) {
+          vbTerakhir = vbNow;
+          svg.setAttribute("viewBox", vbNow);
+        }
+
+        // Garis rute tergambar (0.63 → 0.70) & 2 pin contoh (0.64, stagger 0.03)
+        if (garis) garis.style.strokeDashoffset = String(1 - seg(p, 0.63, 0.07));
+        for (let i = 0; i < pinContoh.length; i++) {
+          const tPin = seg(p, 0.64 + i * 0.03, 0.025);
+          const pin = pinContoh[i]!;
+          pin.style.opacity = String(tPin);
+          pin.style.transform = `scale(${lerp(0.6, 1, tPin).toFixed(4)})`;
+        }
+
+        // Bab biaya (0.765 → 0.805), foto (0.75 → 0.87), hitung turun (0.81 → 0.91), rincian, cap GRATIS
+        const opBiaya = seg(p, 0.765, 0.04);
+        biaya.style.opacity = String(opBiaya);
+        biaya.style.pointerEvents = opBiaya > 0.1 ? "" : "none";
+
+        const sFoto = lerp(1.08, 1, seg(p, 0.75, 0.12));
+        foto.style.transform = `scale(${sFoto.toFixed(4)})`;
+
+        const tHitung = power2InOut(seg(p, 0.81, 0.1));
+        const nominal = rupiah.format(Math.round((150000 * (1 - tHitung)) / 1000) * 1000);
+        if (nominal !== teksRupiahTerakhir) {
+          teksRupiahTerakhir = nominal;
+          hitung.textContent = nominal;
+        }
+
+        for (let i = 0; i < baris.length; i++) {
+          const tB = seg(p, 0.82 + i * 0.02, 0.025);
+          const bEl = baris[i]!;
+          bEl.style.opacity = String(tB);
+          bEl.style.transform = `translate3d(${lerp(-12, 0, tB).toFixed(2)}px, 0, 0)`;
+        }
+
+        if (cap) {
+          const tCapRaw = seg(p, 0.9, 0.03);
+          const tCap = tCapRaw <= 0 ? 0 : tCapRaw >= 1 ? 1 : backOut2(tCapRaw);
+          cap.style.opacity = String(tCapRaw);
+          cap.style.transform = `scale(${lerp(1.6, 1, tCap).toFixed(4)})`;
+          cap.style.rotate = `${lerp(-18, -8, tCap).toFixed(2)}deg`;
+        }
+      };
+
+      const bacaTarget = () => {
+        const span = Math.max(1, trek.offsetHeight - window.innerHeight);
+        return clamp01(-trek.getBoundingClientRect().top / span);
+      };
+
+      let targetP = bacaTarget();
+      let smoothP = targetP;
+      let rafId = 0;
+      let lastTs = 0;
+
+      render(smoothP);
+
+      const step = (ts: number) => {
+        const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 1 / 60;
+        lastTs = ts;
+        targetP = bacaTarget();
+        // Mendekati scrub: 0.5 GSAP (halus mengikuti gulir, lalu berhenti saat diam agar CPU 0%).
+        const alpha = 1 - Math.exp(-dt * 8.5);
+        smoothP += (targetP - smoothP) * alpha;
+        if (Math.abs(targetP - smoothP) < 0.0002) {
+          smoothP = targetP;
+          render(smoothP);
+          rafId = 0;
+          lastTs = 0;
+          return;
+        }
+        render(smoothP);
+        rafId = requestAnimationFrame(step);
+      };
+
+      const onScroll = () => {
+        targetP = bacaTarget();
+        if (!rafId) {
+          lastTs = 0;
+          rafId = requestAnimationFrame(step);
+        }
+      };
+
+      const onLewatiFocus = () => {
+        lewatiFokus = true;
+        render(smoothP);
+      };
+      const onLewatiBlur = () => {
+        lewatiFokus = false;
+        render(smoothP);
+      };
+      lewati?.addEventListener("focus", onLewatiFocus);
+      lewati?.addEventListener("blur", onLewatiBlur);
+
+      const keBiaya = () => {
+        const atas = window.scrollY + trek.getBoundingClientRect().top;
+        const span = Math.max(1, trek.offsetHeight - window.innerHeight);
+        window.scrollTo({ top: atas + span * 0.96, behavior: "instant" });
+      };
+      biaya.addEventListener("focusin", keBiaya);
+
+      // Bila warga mengganti tema terang/gelap di tengah gulir, perbarui warna sel huruf beda.
+      const moTema = new MutationObserver(() => {
+        bacaWarnaSel();
+        render(smoothP);
       });
-    },
-    { scope: root, dependencies: [kam, ponsel], revertOnUpdate: true },
-  );
+      moTema.observe(document.documentElement, { attributes: true, attributeFilter: ["data-tema"] });
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+
+      lepas = () => {
+        cancelAnimationFrame(rafId);
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+        biaya.removeEventListener("focusin", keBiaya);
+        lewati?.removeEventListener("focus", onLewatiFocus);
+        lewati?.removeEventListener("blur", onLewatiBlur);
+        moTema.disconnect();
+        el.classList.remove("cerita-aktif", "cerita-jeda-hero");
+
+        for (const node of [hero, peta, panel, kartu, biaya, foto, lewati, cap, ...judul, ...catatan, ...jalur, ...baris]) {
+          if (!node) continue;
+          node.style.opacity = "";
+          node.style.transform = "";
+          node.style.rotate = "";
+          node.style.pointerEvents = "";
+        }
+        for (const b of beda) {
+          b.style.backgroundColor = "";
+          b.style.color = "";
+        }
+        for (const pin of [...pinSemua, ...pinContoh]) {
+          pin.style.opacity = "";
+          pin.style.transform = "";
+          pin.style.transformBox = "";
+          pin.style.transformOrigin = "";
+        }
+        for (const l of label) l.style.opacity = "";
+        if (garis) {
+          garis.style.strokeDasharray = "";
+          garis.style.strokeDashoffset = "";
+        }
+        svg.setAttribute("viewBox", kam.timur);
+        hitung.textContent = "0";
+      };
+    };
+
+    pasang();
+    mqReduce.addEventListener("change", pasang);
+    return () => {
+      mqReduce.removeEventListener("change", pasang);
+      lepas?.();
+    };
+  }, [kam, ponsel]);
 
   const lebarPinSemua = kam.lebarJakarta * (ponsel ? 0.062 : 0.02);
   const lebarPinContoh = kam.lebarTimur * (ponsel ? 0.09 : 0.045);
@@ -345,7 +520,6 @@ export function Cerita() {
           {/* Bab biaya resmi */}
           <div className="cerita-lapis cerita-biaya" data-cerita-biaya>
             <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-              {/* Pembungkus selalu ada (GSAP menskalakannya); fotonya baru dimuat saat asetSiap. */}
               <div className="absolute inset-0" data-cerita-foto>
                 {asetSiap && <Image src="/img/papan-nama-halte-walikota-jakarta-timur.jpg" alt="" fill sizes="100vw" className="object-cover" />}
               </div>

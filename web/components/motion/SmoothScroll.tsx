@@ -1,21 +1,16 @@
 "use client";
 
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { pasangPenggulir } from "./scroll-target";
 
-gsap.registerPlugin(ScrollTrigger);
-
 let lenis: Lenis | null = null;
 
 /*
- * Lenis menggerakkan gulir pada perangkat pointer halus (desktop), dijalankan oleh ticker GSAP agar
- * ScrollTrigger membaca posisi yang sama pada frame yang sama. Pada perangkat sentuh (pointer: coarse)
- * dan saat prefers-reduced-motion aktif, Lenis tidak dimuat supaya momentum gulir bawaan ponsel tetap
- * terasa native dan hemat main-thread.
+ * Lenis menggerakkan gulir halus pada perangkat pointer halus (desktop) dengan loop requestAnimationFrame
+ * bawaan browser (tanpa GSAP). Pada perangkat sentuh (pointer: coarse) dan saat prefers-reduced-motion aktif,
+ * Lenis tidak dimuat supaya momentum gulir bawaan ponsel tetap terasa native dan hemat main-thread.
  */
 export function SmoothScroll() {
   const pathname = usePathname();
@@ -54,21 +49,26 @@ export function SmoothScroll() {
         const hasScrollMargin = el ? parseFloat(getComputedStyle(el).scrollMarginTop) > 0 : false;
         instance.scrollTo(target, { offset: hasScrollMargin ? 0 : -72, duration: 1.1 });
       });
-      instance.on("scroll", ScrollTrigger.update);
-      const tick = (time: number) => instance.raf(time * 1000);
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
+
+      let rafId = 0;
+      const tick = (time: number) => {
+        instance.raf(time);
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
 
       const stopIfReduced = () => {
         if (!mqReduce.matches) return;
+        cancelAnimationFrame(rafId);
         pasangPenggulir(null);
         instance.destroy();
+        lenis = null;
       };
       mqReduce.addEventListener("change", stopIfReduced);
 
       lepas = () => {
         mqReduce.removeEventListener("change", stopIfReduced);
-        gsap.ticker.remove(tick);
+        cancelAnimationFrame(rafId);
         pasangPenggulir(null);
         instance.destroy();
         lenis = null;
@@ -81,13 +81,11 @@ export function SmoothScroll() {
     };
   }, []);
 
-  // Setelah pindah halaman: samakan posisi Lenis dengan posisi yang dipasang router, lalu ukur ulang pemicu.
+  // Setelah pindah halaman: samakan posisi Lenis dengan posisi yang dipasang router.
   useEffect(() => {
     if (prevPath.current === pathname) return;
     prevPath.current = pathname;
     lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
   }, [pathname]);
 
   return null;

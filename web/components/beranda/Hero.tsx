@@ -295,11 +295,11 @@ export function Hero() {
           </svg>
 
           <motion.span
-            className="absolute grid size-[5cqw] place-items-center rounded-[1.4cqw] border border-line bg-panel shadow-sn"
+            className="absolute grid size-[5cqw] place-items-center rounded-[1.4cqw] border border-ink-band-edge bg-ink-band shadow-sn [[data-tema=gelap]_&]:border-line [[data-tema=gelap]_&]:bg-panel"
             style={{ left: pct(1028, W), top: pct(224, H) }}
             {...pop(1.6)}
           >
-            <TandaLogo className="size-[3.6cqw]" />
+            <TandaLogo diLencana className="size-[3.6cqw]" />
           </motion.span>
           <ComposePill className="absolute" scaled style={{ left: pct(935, W), top: pct(304, H) }} />
 
