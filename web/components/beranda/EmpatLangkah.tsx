@@ -139,7 +139,7 @@ export function EmpatLangkah() {
   }, []);
 
   return (
-    <section id="langkah" aria-labelledby="h-langkah" className="relative scroll-mt-16 bg-brand-strong py-16 text-bg md:scroll-mt-[72px] md:py-24">
+    <section id="langkah" aria-labelledby="h-langkah" className="relative scroll-mt-16 border-y border-ink-band-edge bg-ink-band py-16 text-on-ink-band md:scroll-mt-[72px] md:py-24">
       <div className="page-gutter page-max">
         <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
           <h2 id="h-langkah" className="text-section" data-reveal>
@@ -147,7 +147,7 @@ export function EmpatLangkah() {
             <br />
             Empat langkah.
           </h2>
-          <p className="max-w-[460px] text-[17px] leading-[1.6] text-bg/80" data-reveal>
+          <p className="max-w-[460px] text-[17px] leading-[1.6] text-on-ink-band/80" data-reveal>
             Semua langkah berjalan di perangkatmu. Hasil tiap langkah sudah terlihat sebelum kamu mengisi apa pun.
           </p>
         </div>
@@ -155,7 +155,7 @@ export function EmpatLangkah() {
         <div className="mt-12 grid gap-16 lg:mt-8 lg:grid-cols-2">
           {/* Panel visual menempel (desktop). Hiasan: isinya dikatakan teks langkah di kanan. */}
           <div className="hidden lg:block" aria-hidden="true">
-            <div className="sticky top-[calc(72px+(100svh-72px-500px)/2)] mt-[calc((64svh-500px)/2)] flex h-[500px] flex-col rounded-[24px] bg-panel p-8 text-text shadow-card">
+            <div className="sticky top-[calc(72px+(100svh-72px-500px)/2)] mt-[calc((64svh-500px)/2)] flex h-[500px] flex-col rounded-[24px] bg-panel p-8 text-text shadow-card ring-1 ring-ink-band-edge">
               <div className="flex items-center justify-between">
                 <p className="font-mono text-[13px] text-muted">Langkah {aktif + 1} / 4</p>
                 <div className="flex gap-1.5">
@@ -181,7 +181,7 @@ export function EmpatLangkah() {
             </div>
           </div>
 
-          <ol ref={daftar} className="relative border-l border-bg/20 lg:border-l-0">
+          <ol ref={daftar} className="relative border-l border-on-ink-band/20 lg:border-l-0">
             {LANGKAH.map((l, i) => (
               <li
                 key={l.judul}
@@ -189,7 +189,7 @@ export function EmpatLangkah() {
                 className="relative pb-12 pl-8 last:pb-0 lg:flex lg:min-h-[64svh] lg:flex-col lg:justify-center lg:pb-0"
                 aria-current={aktif === i ? "step" : undefined}
               >
-                <span aria-hidden="true" className={`absolute -left-[7px] top-1 size-3.5 rounded-full border-2 border-brand-strong lg:hidden ${i <= aktif ? "bg-accent" : "bg-bg/40"}`} />
+                <span aria-hidden="true" className={`absolute -left-[7px] top-1 size-3.5 rounded-full border-2 border-ink-band lg:hidden ${i <= aktif ? "bg-accent" : "bg-on-ink-band/40"}`} />
                 {/* Bilah penanda langkah aktif (desktop). Teks tidak diredupkan agar kontrasnya tetap penuh. */}
                 <span
                   aria-hidden="true"
@@ -197,10 +197,10 @@ export function EmpatLangkah() {
                     aktif === i ? "scale-y-100" : "scale-y-0"
                   }`}
                 />
-                <p className="font-mono text-[13px] text-bg/70">Langkah {i + 1}</p>
+                <p className="font-mono text-[13px] text-on-ink-band/70">Langkah {i + 1}</p>
                 <h3 className="mt-1 text-[clamp(24px,2.6vw,36px)] font-semibold leading-[1.15]">{l.judul}</h3>
-                <p className="mt-3 max-w-[460px] text-[16px] leading-[1.6] text-bg/80 md:text-[17px]">{l.isi}</p>
-                <div className="mt-6 max-w-[440px] rounded-card bg-panel p-4 text-text shadow-card lg:hidden" aria-hidden="true">
+                <p className="mt-3 max-w-[460px] text-[16px] leading-[1.6] text-on-ink-band/80 md:text-[17px]">{l.isi}</p>
+                <div className="mt-6 max-w-[440px] rounded-card bg-panel p-4 text-text shadow-card ring-1 ring-ink-band-edge lg:hidden" aria-hidden="true">
                   {l.visual}
                 </div>
               </li>
