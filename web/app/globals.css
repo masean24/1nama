@@ -399,20 +399,6 @@ html[data-vt-tema]::view-transition-new(root) {
   transform: scaleX(var(--stabilo, 1));
 }
 
-/* Marquee nama dokumen. Berhenti saat diarahkan atau difokus. */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  animation: marquee 32s linear infinite;
-}
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
 /* Kerumunan: tiap figur bergoyang 2.5 px dalam putaran 10 detik. */
 @keyframes bob {
   0%,
@@ -438,7 +424,6 @@ html[data-vt-tema]::view-transition-new(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track,
   .peep-bob,
   .caret {
     animation: none !important;

@@ -5,7 +5,7 @@ import { EmpatLangkah } from "@/components/beranda/EmpatLangkah";
 import { Cerita } from "@/components/beranda/Cerita";
 import { IndeksBagian } from "@/components/beranda/IndeksBagian";
 import { IstilahTanya } from "@/components/beranda/IstilahTanya";
-import { PertanyaanWarga } from "@/components/beranda/PertanyaanWarga";
+import { KartuDemoAlur } from "@/components/beranda/KartuDemoAlur";
 import { SiteHeader } from "@/components/beranda/SiteHeader";
 import { SkalaMasalah } from "@/components/beranda/SkalaMasalah";
 import { PageTransition } from "@/components/motion/PageTransition";
@@ -14,9 +14,8 @@ import { Footer } from "@/components/ui/Footer";
 import { TabBar } from "@/components/ui/TabBar";
 
 /*
- * Susunan Beranda mengikuti plan/10-penyampaian-dan-gulir.md (uji coba lokal, menunggu K-17 sampai K-19):
- * cerita menempel (hero → peta → dokumen → rute → biaya) → coba sendiri → empat langkah → pertanyaan warga → istilah dan tanya jawab → ajakan.
- * Seksi lama LimaDokumen, FeeBand, TigaJalan, dan Marquee tidak dipakai di susunan ini tetapi filenya dipertahankan.
+ * Susunan Beranda:
+ * cerita menempel (hero → peta → dokumen → rute → biaya) → demo interaktif → coba sendiri → empat langkah → tanya jawab terpadu → ajakan.
  */
 export default function Beranda() {
   return (
@@ -28,9 +27,9 @@ export default function Beranda() {
           <main id="isi" tabIndex={-1} className="outline-none">
             <Cerita />
             <SkalaMasalah />
+            <KartuDemoAlur />
             <CobaSendiri />
             <EmpatLangkah />
-            <PertanyaanWarga />
             <IstilahTanya />
             <CtaPeriksa />
           </main>

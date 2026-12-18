@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { SegLine } from "./SegLine";
 
 const DemoAlurCek = dynamic(() => import("./DemoAlurCek"), {
   ssr: false,
@@ -9,11 +10,11 @@ const DemoAlurCek = dynamic(() => import("./DemoAlurCek"), {
 });
 
 /**
- * Kartu pratinjau alur Cek Nama di bawah Tanya Jawab Beranda (lazy-load saat mendekati layar).
+ * Seksi pratinjau alur Cek Nama di Beranda (lazy-load saat mendekati layar).
  * Memutar simulasi alur Cek Nama secara otomatis tanpa tombol tambahan, persis seperti panggung layar hidup.
  */
 export function KartuDemoAlur() {
-  const wadahRef = useRef<HTMLDivElement>(null);
+  const wadahRef = useRef<HTMLElement>(null);
   const [dekat, setDekat] = useState(false);
 
   useEffect(() => {
@@ -37,24 +38,35 @@ export function KartuDemoAlur() {
   }, [dekat]);
 
   return (
-    <div ref={wadahRef} className="page-gutter page-max mt-14 md:mt-20">
-      <div>
-        <h3 className="text-[22px] leading-tight font-semibold tracking-[-0.02em] md:text-[26px]">
-          Lihat cara kerjanya dari awal sampai cetak surat
-        </h3>
-        <p className="mt-1.5 text-[15px] text-muted">
-          Simulasi langsung alur cek nama, pindai OCR dokumen contoh, rute kantor, hingga surat permohonan resmi.
-        </p>
-      </div>
-
-      <figure className="mt-5">
-        <div className="relative aspect-[4/5] max-h-[540px] w-full overflow-hidden rounded-card border border-line bg-bg shadow-card sm:aspect-[16/10] lg:aspect-[16/9] lg:max-h-[640px]">
-          {dekat ? <DemoAlurCek /> : <div className="size-full bg-panel-2" aria-hidden="true" />}
+    <section
+      ref={wadahRef}
+      id="demo"
+      aria-labelledby="h-demo"
+      className="relative scroll-mt-16 py-16 md:scroll-mt-[72px] md:py-24"
+      data-seg
+    >
+      <SegLine />
+      <div className="page-gutter page-max">
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <h2 id="h-demo" className="text-section" data-reveal>
+            Dari pindai sampai
+            <br />
+            cetak surat.
+          </h2>
+          <p className="max-w-[460px] text-[16px] leading-[1.6] text-muted md:text-[17px]" data-reveal>
+            Simulasi langsung alur cek nama, pindai OCR dokumen contoh, rute kantor, hingga surat permohonan resmi.
+          </p>
         </div>
-        <figcaption className="mt-2.5 text-[13px] text-muted">
-          Contoh simulasi menggunakan data fiktif (Nur Hidayah) dan KTP-el contoh. Semua pemrosesan nama &amp; pindai OCR berjalan lokal di perangkatmu.
-        </figcaption>
-      </figure>
-    </div>
+
+        <figure className="mt-8 md:mt-10">
+          <div className="relative aspect-[4/5] max-h-[540px] w-full overflow-hidden rounded-card border border-line bg-bg shadow-card sm:aspect-[16/10] lg:aspect-[16/9] lg:max-h-[640px]">
+            {dekat ? <DemoAlurCek /> : <div className="size-full bg-panel-2" aria-hidden="true" />}
+          </div>
+          <figcaption className="mt-3 text-[13px] text-muted">
+            Contoh simulasi menggunakan data fiktif (Nur Hidayah) dan KTP-el contoh. Semua pemrosesan nama &amp; pindai OCR berjalan lokal di perangkatmu.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   );
 }

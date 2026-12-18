@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useEffect, useState } from "react";
 
 /*
  * Kerumunan hero, disalin dari frame Figma Beranda Desktop Light (76:136): tiga lapis figur Open Peeps.
@@ -34,10 +35,20 @@ const H = 240;
 
 /*
  * Satu "petak" kerumunan selebar bingkai hero (maks. 1440 px). Di layar yang lebih lebar dari itu
- * (monitor 27 inci), petak cermin disambung di kiri dan kanan supaya kerumunan tetap memenuhi layar
- * tanpa memperbesar figur. Wadah luar selebar layar dan memotong sisa di tepi.
+ * (monitor > 1440 px), petak cermin disambung di kiri dan kanan secara dinamis agar HTML awal dan
+ * layar laptop/ponsel hanya merender 34 figur (bukan 102) dengan tampilan yang persis sama.
  */
 export function Crowd() {
+  const [lebarEkstra, setLebarEkstra] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1441px)");
+    const sinkron = () => setLebarEkstra(mq.matches);
+    sinkron();
+    mq.addEventListener("change", sinkron);
+    return () => mq.removeEventListener("change", sinkron);
+  }, []);
+
   return (
     <div className="pointer-events-none relative w-full overflow-hidden text-text" aria-hidden="true" data-crowd>
       <div
@@ -45,12 +56,16 @@ export function Crowd() {
         style={{ aspectRatio: `1280 / ${H}` }}
       >
         <Petak />
-        <div className="absolute inset-y-0 right-full hidden w-full lg:block" style={{ transform: "scaleX(-1)" }}>
-          <Petak />
-        </div>
-        <div className="absolute inset-y-0 left-full hidden w-full lg:block" style={{ transform: "scaleX(-1)" }}>
-          <Petak />
-        </div>
+        {lebarEkstra && (
+          <>
+            <div className="absolute inset-y-0 right-full w-full" style={{ transform: "scaleX(-1)" }}>
+              <Petak />
+            </div>
+            <div className="absolute inset-y-0 left-full w-full" style={{ transform: "scaleX(-1)" }}>
+              <Petak />
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

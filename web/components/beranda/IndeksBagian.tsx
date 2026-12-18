@@ -5,10 +5,9 @@ import { scrollToTarget } from "@/components/motion/scroll-target";
 
 const BAGIAN = [
   { id: "cara-kerja", label: "Cara kerja" },
+  { id: "demo", label: "Demo" },
   { id: "coba", label: "Coba sendiri" },
   { id: "langkah", label: "Langkah" },
-  { id: "pertanyaan", label: "Pertanyaan" },
-  { id: "istilah", label: "Istilah" },
   { id: "tanya-jawab", label: "Tanya jawab" },
 ];
 
