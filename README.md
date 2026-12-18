@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="design/readme/satu-nama-header.png" alt="Satu Nama: Satu huruf beda. Kami tunjukkan jalannya. Bandingkan nama di Akta, KK, KTP-el, ijazah, dan BPJS di satunama.web.id" width="100%" />
+</p>
+
 # Satu Nama
 
 Platform penyelarasan nama dokumen kependudukan & pendidikan serta peta transparansi layanan publik DKI Jakarta.  

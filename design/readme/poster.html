@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>Satu Nama — poster README</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet" />
+<style>
+  /* Token warna situs (web/app/globals.css, tema terang). */
+  :root {
+    --bg: #f7fbfd;
+    --panel: #ffffff;
+    --panel-2: #eef5f9;
+    --line: #d6e6ef;
+    --text: #2a3e4b;
+    --muted: #587282;
+    --accent: #f6d46b;
+    --on-accent: #16222a;
+    --ok: #2a7354;
+    --ok-soft: #e3f1ea;
+    --warn-soft: #f7eedc;
+    --warn: #8a5d12;
+    --ink: #1d2c36;
+    --peep-fill: #f7fbfd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 800px; background: var(--bg); }
+  body { font-family: "Onest", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .poster { position: relative; width: 1600px; height: 800px; overflow: hidden; display: grid; grid-template-columns: 928px 672px; grid-template-rows: 800px; }
+
+  /* Kiri: judul situs dan kerumunan warga */
+  .kiri { position: relative; padding: 56px 64px 0; overflow: hidden; }
+  .bar { display: flex; align-items: center; justify-content: space-between; }
+  .merek { display: flex; align-items: center; gap: 12px; font-size: 27px; font-weight: 600; letter-spacing: -0.01em; }
+  .merek svg { width: 46px; height: 46px; }
+  .acara { font-size: 17px; color: var(--muted); }
+  h1 { margin-top: 74px; font-size: 64px; line-height: 1.02; font-weight: 600; letter-spacing: -0.035em; }
+  .isi { margin-top: 28px; max-width: 640px; font-size: 22px; line-height: 1.5; color: var(--text); }
+  .aksi { margin-top: 36px; display: flex; align-items: center; gap: 22px; }
+  .url { display: inline-flex; align-items: center; gap: 12px; height: 58px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: #f7fbfd; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .url svg { width: 20px; height: 20px; }
+  .janji { font-size: 19px; color: var(--text); }
+  .kerumunan { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; color: var(--ink); }
+  .kerumunan svg.peep { position: absolute; overflow: visible; }
+
+  /* Kanan: bidang biru tua berisi potongan aplikasi */
+  .kanan { background: var(--ink); padding: 56px 48px; display: flex; flex-direction: column; gap: 20px; }
+  [data-ui] { background: var(--panel); border-radius: 20px; color: var(--text); }
+  .banding { padding: 22px 26px 22px; }
+  .judul-ui { font-size: 19px; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; align-items: baseline; }
+  .judul-ui span { font-size: 15px; font-weight: 500; color: var(--muted); }
+  .baris { margin-top: 14px; }
+  .dok { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.25; margin-bottom: 7px; }
+  .dok small { font-size: 15px; font-weight: 500; color: var(--muted); }
+  .sel { display: flex; gap: 6px; align-items: center; }
+  .sel b { width: 40px; height: 46px; display: grid; place-items: center; border-radius: 8px; background: var(--panel-2); font: 500 25px/1 "JetBrains Mono", monospace; color: var(--ink); }
+  .sel b.sp { background: transparent; width: 16px; }
+  .sel b.beda { background: var(--accent); color: var(--on-accent); }
+  .sel b.kurang { background: var(--accent); color: var(--on-accent); width: 22px; }
+  .chip { margin-left: 10px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; white-space: nowrap; }
+  .chip.acuan { background: var(--accent); color: var(--on-accent); }
+  .chip.beda { background: var(--warn-soft); color: var(--warn); }
+
+  .rute { padding: 22px 26px; flex: 1; display: flex; flex-direction: column; }
+  .langkah { margin-top: 12px; display: grid; grid-template-columns: 30px 1fr auto; gap: 14px; align-items: start; }
+  .langkah i { font-style: normal; width: 30px; height: 30px; border-radius: 999px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: 15px; font-weight: 700; }
+  .langkah p { font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .langkah p small { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .langkah .tarif { font-size: 15px; font-weight: 600; color: var(--ok); background: var(--ok-soft); border-radius: 999px; height: 28px; padding: 0 11px; display: inline-flex; align-items: center; white-space: nowrap; }
+  .bawa { margin-top: 16px; background: var(--panel-2); border-radius: 14px; padding: 14px 16px; }
+  .bawa p { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .bawa ul { list-style: none; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .bawa li { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--panel); font-size: 15px; font-weight: 500; color: var(--text); }
+  .bawa li::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--ok); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4'/%3E%3C/svg%3E"); }
+  .jalur { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; font-size: 15px; color: var(--text); background: none; }
+  .jalur strong { color: var(--ok); font-weight: 600; }
+</style>
+</head>
+<body>
+<!--PEEPS-->
+<div class="poster">
+  <section class="kiri">
+    <div class="bar">
+      <div class="merek">
+        <svg viewBox="-10 -10 120 120" aria-hidden="true">
+          <g transform="rotate(-18 50 50)">
+            <path d="M98 4H30A34 34 0 0 0 30 72H70A10 10 0 0 0 70 52H30A14 14 0 0 1 30 24H78Z" fill="#f6d46b" />
+            <path d="M98 4H30A34 34 0 0 0 30 72H70A10 10 0 0 0 70 52H30A14 14 0 0 1 30 24H78Z" transform="rotate(180 50 50)" fill="#1d2c36" />
+          </g>
+        </svg>
+        Satu Nama
+      </div>
+      <div class="acara">Techcomfest 2027 · SDG 16</div>
+    </div>
+    <h1>Satu huruf beda.<br />Kami tunjukkan jalannya.</h1>
+    <p class="isi">Bandingkan nama di Akta, KK, KTP-el, ijazah, dan BPJS. Lihat huruf yang beda, jalur yang tepat, dan kantor yang perlu didatangi.</p>
+    <div class="aksi">
+      <span class="url">satunama.web.id
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+      </span>
+      <span class="janji">Gratis · tanpa akun · tanpa NIK</span>
+    </div>
+    <div class="kerumunan" id="kerumunan"></div>
+  </section>
+
+  <section class="kanan">
+    <div data-ui class="banding">
+      <div class="judul-ui">Dibandingkan dengan Akta <span>2 dari 4 cocok</span></div>
+      <div class="baris">
+        <div class="dok">Akta Kelahiran · <small>acuan</small></div>
+        <div class="sel"><b>N</b><b>U</b><b>R</b><b class="sp"></b><b>H</b><b>I</b><b>D</b><b>A</b><b>Y</b><b>A</b><b>H</b></div>
+      </div>
+      <div class="baris">
+        <div class="dok">KTP-el · <small>spasi hilang</small></div>
+        <div class="sel"><b>N</b><b>U</b><b>R</b><b class="kurang">_</b><b>H</b><b>I</b><b>D</b><b>A</b><b>Y</b><b>A</b><b>H</b></div>
+      </div>
+      <div class="baris">
+        <div class="dok">Ijazah · <small>huruf terakhir beda</small></div>
+        <div class="sel"><b>N</b><b>U</b><b>R</b><b class="sp"></b><b>H</b><b>I</b><b>D</b><b>A</b><b>Y</b><b>A</b><b class="beda">T</b></div>
+      </div>
+    </div>
+
+    <div data-ui class="rute">
+      <div class="judul-ui">Urutan kantor <span>Jakarta Timur</span></div>
+      <div class="langkah">
+        <i>1</i>
+        <p>Sudin Dukcapil Jakarta Timur<small>Pembetulan KTP · proses 1–3 hari</small></p>
+        <span class="tarif">Rp 0</span>
+      </div>
+      <div class="langkah">
+        <i>2</i>
+        <p>Sudin Pendidikan Wilayah I Jakarta Timur<small>Surat keterangan kesalahan penulisan ijazah</small></p>
+      </div>
+      <div class="bawa">
+        <p>Bawa ke loket Dukcapil</p>
+        <ul><li>KTP-el asli</li><li>Kartu Keluarga asli</li><li>Akta Kelahiran asli</li></ul>
+      </div>
+      <div class="jalur"><span>Jalur: <strong>pembetulan, tanpa sidang</strong></span><span>2 kantor</span></div>
+    </div>
+  </section>
+</div>
+<script>
+  // Kerumunan warga (Open Peeps, sama dengan hero situs): tiga lapis, belakang lebih pudar.
+  const LAPIS = [
+    { y: 40, w: 108, o: 0.32, p: [["09", 600], ["03", 360], ["10", 70], ["12", 290], ["01", -30], ["02", 150, 1], ["05", 470], ["06", 720, 1], ["07", 830]] },
+    { y: 18, w: 140, o: 0.55, p: [["05", 110, 1], ["11", 420, 1], ["02", 540, 1], ["06", 230, 1], ["10", 650], ["12", 780], ["09", -40, 1]] },
+    { y: 0, w: 176, o: 1, p: [["04", 60], ["02", 480], ["03", -60], ["05", 300], ["06", 640, 1], ["08", 790, 1], ["07", 170, 1]] },
+  ];
+  const wadah = document.getElementById("kerumunan");
+  for (const l of LAPIS) {
+    const g = document.createElement("div");
+    g.style.cssText = `position:absolute;inset:0;opacity:${l.o}`;
+    for (const [id, x, balik] of l.p) {
+      const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      s.setAttribute("viewBox", "0 0 240 324");
+      s.setAttribute("class", "peep");
+      s.style.cssText = `left:${x}px;top:${l.y}px;width:${l.w}px;height:${(l.w * 324) / 240}px`;
+      s.innerHTML = `<use href="#peep-${id}"${balik ? ' transform="matrix(-1 0 0 1 240 0)"' : ""}/>`;
+      g.appendChild(s);
+    }
+    wadah.appendChild(g);
+  }
+</script>
+</body>
+</html>
