@@ -33,10 +33,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7fbfd" },
-    { media: "(prefers-color-scheme: dark)", color: "#121d24" },
-  ],
+  // Default terang untuk semua (lib/tema.ts); skrip tema menimpanya bila warga memilih mode gelap.
+  themeColor: "#f7fbfd",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

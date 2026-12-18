@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
+import { scrollToTarget } from "@/components/motion/scroll-target";
 import { ButtonLink, buttonClass } from "@/components/ui/Button";
 import { Chip, type ChipTone } from "@/components/ui/Chip";
 import { TandaLogo } from "@/components/ui/Logo";
@@ -123,6 +124,64 @@ function ComposePill({ className = "", style, scaled = false }: { className?: st
   );
 }
 
+/*
+ * Ke awal cerita (bab peta 21 kantor). Panggung Cerita menempel dan dijalankan gulir, jadi tujuannya posisi
+ * gulir di ±22% trek, bukan elemen. Tanpa panggung aktif (gerak dikurangi, tanpa JS) jatuh ke jangkar #cara-kerja.
+ */
+function keCerita(e?: React.MouseEvent) {
+  const trek = document.querySelector<HTMLElement>(".cerita-aktif [data-cerita-trek]");
+  if (!trek) return; // biarkan href="#cara-kerja" bekerja seperti biasa
+  e?.preventDefault();
+  // Lenis (opsi anchors) mendengar klik tautan "#..." di window lalu menggulir ke jangkarnya; hentikan di sini.
+  e?.stopPropagation();
+  const atas = window.scrollY + trek.getBoundingClientRect().top;
+  scrollToTarget(atas + (trek.offsetHeight - window.innerHeight) * 0.22);
+}
+
+/*
+ * Penanda gulir di dasar hero (keputusan pemilik proyek 18 Des 2026: pengunjung ragu harus menggulir atau menekan
+ * tombol). Memudar dalam 60 px gulir pertama; panah hanya bergerak bila gerak tidak dikurangi. Teks berwarna penuh
+ * (bukan opacity) agar kontras tetap lolos axe saat tampak.
+ */
+function PetunjukGulir() {
+  const [tampak, setTampak] = useState(1);
+  useEffect(() => {
+    let raf = 0;
+    const ukur = () => {
+      raf = 0;
+      setTampak(Math.max(0, 1 - window.scrollY / 60));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(ukur);
+    };
+    ukur();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+  return (
+    // Luar: posisi dan pudar saat digulir (opacity inline). Dalam: tampilan dan animasi masuk, supaya keduanya tidak berebut opacity.
+    <a
+      href="#cara-kerja"
+      onClick={keCerita}
+      tabIndex={tampak === 0 ? -1 : undefined}
+      aria-hidden={tampak === 0 ? true : undefined}
+      // Di bawah md ada TabBar 64 px + safe area (components/ui/TabBar.tsx): penanda duduk di atasnya.
+      className="group absolute inset-x-0 bottom-[calc(80px+env(safe-area-inset-bottom))] z-20 mx-auto w-fit md:bottom-[max(20px,env(safe-area-inset-bottom))]"
+      style={{ opacity: tampak, visibility: tampak === 0 ? "hidden" : undefined }}
+    >
+      <span className="petunjuk-gulir inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-panel px-4 text-[14px] font-medium text-text shadow-card transition-colors group-hover:border-steel">
+        Gulir untuk melihat caranya
+        <svg viewBox="0 0 16 16" className="petunjuk-panah size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" />
+        </svg>
+      </span>
+    </a>
+  );
+}
+
 export function Hero() {
   const reduce = useReducedMotion();
   const draw = (delay: number, duration = 0.9) =>
@@ -173,6 +232,14 @@ export function Hero() {
             <ButtonLink href="/cek" variant="secondary">
               Periksa namaku
             </ButtonLink>
+            {/* Jalan ketiga: belajar dulu. Tautan teks, tidak bersaing dengan dua tombol. */}
+            <a
+              href="#cara-kerja"
+              onClick={keCerita}
+              className="inline-flex min-h-11 items-center gap-1.5 px-2 text-[16px] font-medium text-text underline decoration-steel underline-offset-4 hover:decoration-text"
+            >
+              Lihat cara kerjanya <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
 
@@ -257,6 +324,7 @@ export function Hero() {
           <Crowd />
         </div>
       </div>
+      <PetunjukGulir />
     </div>
   );
 }

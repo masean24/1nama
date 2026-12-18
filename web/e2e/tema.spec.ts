@@ -17,6 +17,13 @@ test("tema gelap tersimpan dipasang sebelum isi halaman (tanpa kedip)", async ({
   expect(await page.evaluate(() => (window as unknown as { temaAwal: string | null }).temaAwal)).toBe("gelap");
 });
 
+test("tanpa pilihan tersimpan, situs terbuka terang walau sistem memakai mode gelap", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-tema", "terang");
+  expect(await page.locator('meta[name="theme-color"][data-tema-aktif]').getAttribute("content")).toBe("#f7fbfd");
+});
+
 test("pilihan tema bertahan antarhalaman dan setelah muat ulang", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");

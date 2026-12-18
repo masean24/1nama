@@ -29,6 +29,10 @@ export function SmoothScroll() {
     // Di ponsel/sentuh: biarkan gulir bawaan OS yang bekerja, tanpa mengunduh/menjalankan Lenis.
     if (mqCoarse.matches) {
       pasangPenggulir((target) => {
+        if (typeof target === "number") {
+          window.scrollTo({ top: target, behavior: "smooth" });
+          return;
+        }
         const el = typeof target === "string" ? document.querySelector(target) : target instanceof HTMLElement ? target : null;
         if (!el) return;
         const hasScrollMargin = parseFloat(getComputedStyle(el).scrollMarginTop) > 0;
