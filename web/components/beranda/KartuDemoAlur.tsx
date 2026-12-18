@@ -59,7 +59,7 @@ export function KartuDemoAlur() {
         </div>
 
         <figure className="mt-8 md:mt-10">
-          <div className="relative aspect-[4/5] max-h-[540px] w-full overflow-hidden rounded-card border border-line bg-bg shadow-card sm:aspect-[16/10] lg:aspect-[16/9] lg:max-h-[640px]">
+          <div className="relative -mx-2 aspect-[16/9] max-h-[640px] w-[calc(100%+1rem)] overflow-hidden rounded-[12px] border border-line bg-bg shadow-card sm:mx-0 sm:w-full sm:rounded-card">
             {dekat ? <DemoAlurCek /> : <div className="size-full bg-panel-2" aria-hidden="true" />}
           </div>
           <figcaption className="mt-3 text-[13px] text-muted">

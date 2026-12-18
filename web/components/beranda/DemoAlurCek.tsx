@@ -172,17 +172,20 @@ export default function DemoAlurCek() {
     };
 
     let settled = 0;
+    const layarSempit = (frameRef.current?.clientWidth ?? 1024) < 640;
     const look = (b: Box | null, s = 1) => {
       settled = Date.now() + CAMERA_MS;
       if (!b) {
         setCam({ x: 0, y: 0, s: 1 });
         return;
       }
-      const clamp = (v: number, span: number) => Math.min(0, Math.max(span - span * s, v));
+      // Di layar ponsel (< 640 px), dorong zoom sedikit lebih dekat (+15%) supaya teks dan kartu tetap mudah dibaca.
+      const sEfektif = layarSempit && s > 1 ? Math.min(2.35, Number((s * 1.15).toFixed(2))) : s;
+      const clamp = (v: number, span: number) => Math.min(0, Math.max(span - span * sEfektif, v));
       setCam({
-        x: clamp(W / 2 - (b.x + b.w / 2) * s, W),
-        y: clamp(H / 2 - (b.y + b.h / 2) * s, H),
-        s,
+        x: clamp(W / 2 - (b.x + b.w / 2) * sEfektif, W),
+        y: clamp(H / 2 - (b.y + b.h / 2) * sEfektif, H),
+        s: sEfektif,
       });
     };
 
