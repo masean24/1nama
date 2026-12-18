@@ -35,6 +35,10 @@
   --c-paper: #fffcf3;
   --c-paper-ink: #16222a;
   --c-band-card: #f9e6ad;
+  /* Pita tinta: seksi kontras gelap di beranda (Empat langkah). Di tema terang sama dengan brand-strong. */
+  --c-ink-band: #1d2c36;
+  --c-on-ink-band: #f7fbfd;
+  --c-ink-band-edge: transparent;
   --peep-fill: var(--c-bg);
   color-scheme: light;
 }
@@ -66,6 +70,11 @@
   --c-paper: #fffcf3;
   --c-paper-ink: #16222a;
   --c-band-card: #3a3418;
+  /* Pita tinta di tema gelap: bukan kebalikan (putih), tapi sumur lebih dalam dari bg, dibatasi garis tepi.
+     Teks #f7fbfd 17,7:1; panel di dalamnya diberi cincin edge karena bayangan tidak terlihat di latar gelap. */
+  --c-ink-band: #0b151b;
+  --c-on-ink-band: #f7fbfd;
+  --c-ink-band-edge: #2e4150;
   color-scheme: dark;
 }
 
@@ -98,6 +107,9 @@
   --color-paper: var(--c-paper);
   --color-paper-ink: var(--c-paper-ink);
   --color-band-card: var(--c-band-card);
+  --color-ink-band: var(--c-ink-band);
+  --color-on-ink-band: var(--c-on-ink-band);
+  --color-ink-band-edge: var(--c-ink-band-edge);
 
   --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jb), ui-monospace, monospace;
